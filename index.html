@@ -81,7 +81,7 @@ h1{margin-top:9px;font-size:30px;line-height:1.14;font-weight:700;letter-spacing
 .day i.half::after{content:"";position:absolute;left:7.4px;top:7.4px;width:5px;height:5px;border-radius:50%;background:#7C86D8}
 .day.today span{color:var(--indigo);font-weight:600}
 .day.today i{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(61,78,219,.10)}
-.day.today i::after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--indigo)}
+.day.today i:not(.on)::after{content:"";position:absolute;left:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--indigo)}
 .alertline{display:flex;align-items:center;gap:7px;width:100%;margin-top:13px;padding:9px 11px;border:0;border-radius:11px;
   background:var(--hot-soft);color:#B22F36;font-size:11.5px;font-weight:600;letter-spacing:-.01em;text-align:left}
 .alertline .chev{margin-left:auto;color:#D9888C}
@@ -540,7 +540,7 @@ function dueOf(ch){
     if (!ch.history.length) return { date: today, diff: 0, label: '기록 없음', tone: 'plain', over: false, sort: 0, doneToday: doneToday, never: true };
     return { date: null, diff: null, label: '주기 없음', tone: 'plain', over: false, sort: 9000, doneToday: doneToday };
   }
-  if (!last) return { date: today, diff: 0, label: 'D-day', tone: 'hot', over: false, sort: 0, doneToday: doneToday, never: true };
+  if (!last) return { date: today, diff: 0, label: '기록 없음', tone: 'plain', over: false, sort: 0, doneToday: doneToday, never: true };
   var next = addDaysStr(last, ch.cycleDays);
   var diff = dayDiff(today, next);
   var label = diff < 0 ? (-diff) + '일 지남' : diff === 0 ? 'D-day' : 'D-' + diff;
@@ -634,9 +634,9 @@ function weekStripHTML(){
   for (var i = 6; i >= 0; i--){
     var ds = addDaysStr(todayStr(), -i);
     var n = (map[ds] || []).length;
-    var cls = i === 0 ? 'today' : n >= 3 ? 'on' : n > 0 ? 'half' : 'miss';
+    var cls = i === 0 ? (n > 0 ? 'on' : '') : n >= 3 ? 'on' : n > 0 ? 'half' : 'miss';
     var label = i === 0 ? '오늘' : WD_KO[parseYmd(ds).getDay()];
-    h += '<div class="day"><span>' + label + '</span><i class="' + cls + '"></i></div>';
+    h += '<div class="day' + (i === 0 ? ' today' : '') + '"><span>' + label + '</span><i' + (cls ? ' class="' + cls + '"' : '') + '></i></div>';
   }
   return h;
 }
