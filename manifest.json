@@ -1,0 +1,18 @@
+{
+  "name": "살림 루틴",
+  "short_name": "살림 루틴",
+  "description": "오늘의 살림, 4탭 루틴, 달력·통계, 가족 공유까지 — 부부가 함께 쓰는 살림 루틴",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F4",
+  "theme_color": "#FAF8F4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
