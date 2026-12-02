@@ -1,0 +1,150 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>살림루틴 · 전체 카테고리 펼치기/접기 & 순서 시안</title>
+<style>
+:root{
+  --bg:#FBF8F3; --card:#FFFFFF; --ink:#1E2420; --sub:#6E756E; --line:#EAE4DA;
+  --accent:#2E6F5E; --accent-soft:#EAF3F0; --warm:#B86B43;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.phone{max-width:390px;margin:0 auto;min-height:100vh;padding:16px 14px 36px;background:var(--bg)}
+.top-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#EFEAE0;padding:4px;border-radius:14px;margin-bottom:12px}
+.top-tabs span{text-align:center;font-size:13px;font-weight:700;padding:8px 0;border-radius:10px;color:var(--sub)}
+.top-tabs span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+
+.ctrl-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:4px 2px 10px;
+}
+.order-note{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:5px 10px;border-radius:999px;
+}
+.toggle-all{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.toggle-all:active{transform:scale(.97)}
+
+.cats{display:flex;flex-direction:column;gap:10px}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cat-head{
+  width:100%;border:0;background:#fff;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;
+}
+.cat-left{display:flex;align-items:center;gap:10px}
+.cat-ord{
+  width:22px;height:22px;border-radius:7px;background:#F3EFE7;color:var(--sub);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;
+}
+.cat-title{font-size:15.5px;font-weight:800;letter-spacing:-0.01em}
+.cat-cnt{font-size:12px;font-weight:700;color:var(--sub);margin-left:4px}
+.chev{font-size:13px;color:var(--sub);transition:transform .18s}
+.cat-card.open .chev{transform:rotate(180deg)}
+
+.cat-body{display:none;border-top:1px solid #F2EDE4;padding:8px 14px 12px}
+.cat-card.open .cat-body{display:block}
+.chore{
+  display:flex;align-items:center;justify-content:space-between;padding:9px 2px;
+  border-bottom:1px dashed #F1ECE3;font-size:13.5px;font-weight:600;
+}
+.chore:last-child{border-bottom:0}
+.chore-left{display:flex;align-items:center;gap:9px}
+.dot{width:18px;height:18px;border-radius:6px;border:2px solid #CBD5E1;display:grid;place-items:center;font-size:11px;color:#fff}
+.chore.done .dot{background:var(--accent);border-color:var(--accent)}
+.chore.done span{color:var(--sub);text-decoration:line-through}
+.badge{font-size:11px;font-weight:700;padding:3px 7px;border-radius:7px;background:#F4F1EA;color:var(--sub)}
+.badge.today{background:var(--accent-soft);color:var(--accent)}
+
+.demo-box{
+  margin-top:14px;padding:12px 14px;border-radius:16px;background:#F4EFE6;border:1px dashed #D9D0C1;
+}
+.demo-box p{margin:0 0 8px;font-size:12px;color:var(--sub);font-weight:700}
+.demo-btns{display:flex;gap:6px;flex-wrap:wrap}
+.demo-btn{
+  border:1px solid #D5CCB9;background:#fff;border-radius:10px;padding:6px 10px;
+  font-size:12px;font-weight:700;cursor:pointer;color:var(--ink);
+}
+</style></head>
+<body>
+<div class="phone">
+  <div class="top-tabs">
+    <span class="on">전체</span><span>매일</span><span>주간</span><span>월간</span>
+  </div>
+
+  <div class="ctrl-bar">
+    <span class="order-note">⇅ 루틴 관리 순서대로 표시</span>
+    <button class="toggle-all" id="toggleAllBtn" onclick="toggleAll()">▾ 모두 접기</button>
+  </div>
+
+  <div class="cats" id="cats"></div>
+
+  <div class="demo-box">
+    <p>시안 체험: 루틴 관리에서 순서를 바꾸면 전체 화면도 바로 바뀌어요</p>
+    <div class="demo-btns">
+      <button class="demo-btn" onclick="setOrder(0)">기본 순서 (거실→주방→욕실)</button>
+      <button class="demo-btn" onclick="setOrder(1)">예시 변경 (욕실→주방→거실)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = [
+  [
+    { name:'거실', open:true, items:[['장난감·매트 정리','매일',true],['로봇청소기 돌리기','매일',false],['공기청정기 필터 닦기','주간',false]] },
+    { name:'주방', open:true, items:[['젖병 열탕 소독','매일',true],['싱크대 배수구 세척','매일',false],['냉장고 야채칸 정리','주간',false]] },
+    { name:'욕실', open:true, items:[['세면대·거울 물기 닦기','매일',false],['배수구 머리카락 비우기','매일',false]] },
+    { name:'세탁·침실', open:true, items:[['아기 빨래 돌리기','매일',true],['이불 먼지 털기','주간',false]] }
+  ],
+  [
+    { name:'욕실', open:true, items:[['세면대·거울 물기 닦기','매일',false],['배수구 머리카락 비우기','매일',false]] },
+    { name:'주방', open:true, items:[['젖병 열탕 소독','매일',true],['싱크대 배수구 세척','매일',false],['냉장고 야채칸 정리','주간',false]] },
+    { name:'세탁·침실', open:true, items:[['아기 빨래 돌리기','매일',true],['이불 먼지 털기','주간',false]] },
+    { name:'거실', open:true, items:[['장난감·매트 정리','매일',true],['로봇청소기 돌리기','매일',false],['공기청정기 필터 닦기','주간',false]] }
+  ]
+];
+let cats = PRESETS[0].map(c => ({...c}));
+
+function render(){
+  const allOpen = cats.every(c => c.open);
+  document.getElementById('toggleAllBtn').textContent = allOpen ? '▴ 모두 접기' : '▾ 모두 펼치기';
+  document.getElementById('cats').innerHTML = cats.map((c, idx) => `
+    <div class="cat-card ${c.open ? 'open' : ''}">
+      <button class="cat-head" onclick="toggleOne(${idx})">
+        <div class="cat-left">
+          <span class="cat-ord">${idx+1}</span>
+          <span class="cat-title">${c.name}</span>
+          <span class="cat-cnt">${c.items.length}</span>
+        </div>
+        <span class="chev">⌄</span>
+      </button>
+      <div class="cat-body">
+        ${c.items.map(it => `
+          <div class="chore ${it[2] ? 'done' : ''}">
+            <div class="chore-left"><span class="dot">${it[2] ? '✓' : ''}</span><span>${it[0]}</span></div>
+            <span class="badge ${it[1]==='매일'?'today':''}">${it[1]}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+window.toggleOne = function(i){ cats[i].open = !cats[i].open; render(); };
+window.toggleAll = function(){
+  const target = !cats.every(c => c.open);
+  cats.forEach(c => c.open = target);
+  render();
+};
+window.setOrder = function(k){
+  cats = PRESETS[k].map(c => ({...c}));
+  render();
+};
+render();
+</script>
+</body></html>
