@@ -273,7 +273,7 @@ ul.list{list-style:none}
     <p>F-3 미니멀 네이티브 톤 그대로, 두 가지만 더했습니다.</p>
     <ul>
       <li><b>≡ 드래그 손잡이</b> — 매일·주간·월간 모든 목록 오른쪽. 길게 누르지 않고 바로 끌면 됩니다.</li>
-      <li><b>▶ 영상 배지</b> — 참고 영상이 저장된 살림에만 표시. 누르면 영상이 열립니다.</li>
+      <li><b>참고 영상 링크</b> — 항목을 눌러 들어간 상세 화면에서 참고 영상 카드를 누르면 바로 열립니다.</li>
       <li><b>참고 영상 링크</b> — 살림 추가·수정 시트의 선택 입력칸.</li>
     </ul>
     <div class="tip"><b>직접 해 보기</b>행을 위아래로 끌어 보세요. 행을 누르면 수정 시트가 열려 영상 링크를 볼 수 있습니다.</div>
@@ -359,7 +359,6 @@ function rowHTML(it, sc, idx){
       '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg>' +
     '</button>' +
     '<div class="tx"><div class="tline"><span class="t">' + it.name + '</span>' +
-      (it.video ? '<button class="vbadge" data-video="' + it.id + '" aria-label="참고 영상 열기">' + PLAY + '영상</button>' : '') +
     '</div><div class="m">' + it.cat + ' · ' + it.meta + '</div></div>' +
     '<span class="st ' + it.st[1] + '">' + it.st[0] + '</span>' +
     '<button class="grip" data-grip="' + it.id + '" aria-label="순서 바꾸기 · 잡고 끌어서 이동">' + GRIP + '</button>' +
@@ -560,9 +559,9 @@ function videoFieldHTML(val){
       '<input id="vLink" type="url" inputmode="url" placeholder="https://youtu.be/…" value="' + (val || '') + '" data-linked="' + (val ? '1' : '') + '">' +
       (val ? '<button class="clear" id="vClear" aria-label="링크 지우기"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '') +
     '</div>' +
-    (val ? '<div class="vlinked"><span class="thumb">' + PLAY.replace('viewBox','width="11" height="11" viewBox') + '</span>' +
-            '<span class="tt">연결된 영상<span>목록에 ▶ 영상 배지가 표시돼요</span></span></div>'
-         : '<p class="hint">유튜브에서 본 살림 영상을 붙여두면 목록에 <b>▶ 영상</b> 배지가 생겨요.</p>') +
+    (val ? '<a class="vlinked" href="' + val + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="thumb">' + PLAY.replace('viewBox','width="11" height="11" viewBox') + '</span>' +
+            '<span class="tt">참고 영상 바로 보기 ↗<span>누르면 유튜브 등 참고 영상이 바로 열려요</span></span></a>'
+         : '<p class="hint">유튜브 등 참고 영상 링크를 넣어두면, 항목을 눌러 들어왔을 때 바로 열어볼 수 있어요.</p>') +
   '</div>';
 }
 function switchesHTML(d, w, m){
