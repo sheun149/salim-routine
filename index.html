@@ -435,7 +435,7 @@ var shareStatus = '이 기기에만 저장 중';
 var shareError = false;
 var lastSyncAt = 0;
 var view = 'today';
-var scope = 'all';
+var scope = 'daily';
 var filterCat = '';
 var folded = new Set();
 var detailId = null;
@@ -1032,7 +1032,7 @@ function switchView(v){
 
 /* ---------- 탭/칩 ---------- */
 function tabsHTML(){
-  var items = [['all', '전체'], ['daily', '매일'], ['week', '주간'], ['month', '월간']];
+  var items = [['daily', '매일'], ['week', '주간'], ['month', '월간'], ['all', '전체']];
   var h = '<div class="tabs" role="tablist">';
   items.forEach(function(x){
     h += '<button role="tab" aria-selected="' + (scope === x[0]) + '" class="' + (scope === x[0] ? 'on' : '') + '" data-act="scope" data-scope="' + x[0] + '">' + x[1] + '</button>';
@@ -1226,8 +1226,7 @@ function catBandHTML(cat, i, items){
 function allFeedHTML(){
   var cats = S.cats.filter(function(c){ return !filterCat || c.id === filterCat; });
   var allFolded = S.cats.length > 0 && S.cats.every(function(c){ return folded.has('cat:' + c.id); });
-  var h = '<div class="feedbar">';
-  h += '<span class="ordnote">' + ico('gripBars', 10) + '루틴 관리 순서대로</span>';
+  var h = '<div class="feedbar" style="justify-content:flex-end">';
   h += '<button class="toggleall" data-act="foldAll" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
   h += '</div>';
   h += '<div class="sheet">';
@@ -1263,8 +1262,7 @@ function dailyFeedHTML(){
 function weekFeedHTML(){
   var wr = weekRange(todayStr());
   var wm = S.chores.filter(function(c){ return c.weekend && (!filterCat || c.catId === filterCat); });
-  if (S.weekendOrder && S.weekendOrder.length) wm = applyOrder(wm, S.weekendOrder);
-  var items = [];
+  var cycleMap = {};
   S.chores.forEach(function(ch){
     if (ch.daily || ch.monthly || ch.weekend) return;
     if (filterCat && ch.catId !== filterCat) return;
@@ -1273,42 +1271,61 @@ function weekFeedHTML(){
     var doneWeek = ch.history.some(function(x){ return x >= wr[0] && x <= wr[1]; });
     var inWeek = d.date && d.date >= wr[0] && d.date <= wr[1];
     if (!inWeek && !d.over && !doneWeek) return;
-    items.push({ ch: ch, d: d, doneWeek: doneWeek });
+    cycleMap[ch.id] = { ch: ch, d: d, doneWeek: doneWeek };
   });
-  items.sort(function(a, b){ return (a.doneWeek ? 900 : a.d.sort) - (b.doneWeek ? 900 : b.d.sort); });
-  if (S.weekCycleOrder && S.weekCycleOrder.length){
-    var byId = {};
-    items.forEach(function(x){ byId[x.ch.id] = x; });
-    items = applyOrder(items.map(function(x){ return x.ch; }), S.weekCycleOrder)
-      .map(function(ch){ return byId[ch.id]; }).filter(Boolean);
-  }
-
-  var h = '';
-  if (wm.length){
-    var doneN = wm.filter(function(c){ return groupStatusOf(c, 'weekend').done; }).length;
-    h += '<div class="sheet"><div class="band"><span class="ic">' + ico('cup', 16, '', 1.8) + '</span>';
-    h += '<div class="cwrap"><div class="cname">주간 루틴</div><div class="cmeta">' + wm.length + '개 중 ' + doneN + '개 완료 · 이번 주에 한 번</div></div>';
-    h += '<div class="cnum"><span class="cnt b">남은 ' + (wm.length - doneN) + '</span></div></div><ul class="list" data-arr="weekendOrder">';
-    wm.forEach(function(ch){ h += rowHTML(ch, { slot: true, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') }); });
-    h += '</ul></div>';
-  }
-  h += '<div class="mhead"><span class="mt">이번 주 주기 살림</span><span class="mr">' + fmtShort(wr[0]) + ' – ' + fmtShort(wr[1]) + ' · ' + items.length + '개</span></div>';
-  if (!items.length){
-    h += '<div class="emptybox"><b>이번 주에 돌아오는 주기 살림이 없어요</b>다음 주에 이어서 하면 돼요.</div>';
-  } else {
-    h += '<div class="sheet"><ul class="list" data-arr="weekCycleOrder">';
-    items.forEach(function(x){
-      var done = x.doneWeek;
-      var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
-      var tone = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
-      h += '<li class="row' + (done ? ' done' : '') + '" data-id="' + x.ch.id + '">';
-      h += '<button class="cb" data-act="toggle" data-id="' + x.ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
-      h += '<div class="tx"><button class="tt" data-act="open" data-id="' + x.ch.id + '"><div class="t">' + esc(x.ch.name) + '</div><div class="m">' + esc(catNameOf(x.ch.catId)) + ' · ' + x.ch.cycleDays + '일 주기 · ' + (lastDone(x.ch) ? fmtShort(lastDone(x.ch)) + ' 완료' : '기록 없음') + '</div></button></div>';
-      h += '<span class="st ' + tone + '">' + label + '</span>';
-      h += '<button class="grip" data-grip="' + x.ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button></li>';
+  var cats = S.cats.filter(function(c){ return !filterCat || c.id === filterCat; });
+  var groups = [];
+  cats.forEach(function(cat){
+    var list = wm.filter(function(c){ return c.catId === cat.id; });
+    Object.keys(cycleMap).forEach(function(id){
+      if (cycleMap[id].ch.catId === cat.id) list.push(cycleMap[id].ch);
     });
-    h += '</ul></div>';
+    if (!list.length) return;
+    var saved = (S.weekendCatOrder && S.weekendCatOrder[cat.id]) || S.weekendOrder || [];
+    if (saved.length) list = applyOrder(list, saved);
+    groups.push({ cat: cat, list: list });
+  });
+  if (!groups.length){
+    return '<div class="emptybox"><b>이번 주에 할 살림이 없어요</b>' + (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>이나 주기를 정하면 여기에 카테고리별로 모여요.') + '</div>';
   }
+  var allFolded = groups.every(function(g){ return folded.has('wcat:' + g.cat.id); });
+  var h = '<div class="feedbar" style="justify-content:flex-end">';
+  h += '<button class="toggleall" data-act="foldAllWeek" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
+  h += '</div>';
+  groups.forEach(function(g, i){
+    var cat = g.cat, list = g.list;
+    var isFold = folded.has('wcat:' + cat.id);
+    var doneN = list.filter(function(ch){
+      return ch.weekend ? groupStatusOf(ch, 'weekend').done : (cycleMap[ch.id] && cycleMap[ch.id].doneWeek);
+    }).length;
+    var c = catColor(cat, i);
+    h += '<div class="sheet" style="margin-bottom:10px">';
+    h += '<div class="band" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
+    h += '<span class="ic" style="background:' + c.bg + ';color:' + c.fg + '">' + catIconSVG(cat, 16) + '</span>';
+    h += '<div class="cwrap"><div class="cname">' + esc(cat.name) + '</div><div class="cmeta">' + list.length + '개 중 ' + doneN + '개 완료</div></div>';
+    h += '<div class="cnum"><span class="cnt b">' + doneN + '/' + list.length + '</span>';
+    h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" aria-label="' + esc(cat.name) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button></div></div>';
+    if (!isFold){
+      h += '<ul class="list" data-arr="weekendCatOrder" data-cat="' + cat.id + '">';
+      list.forEach(function(ch){
+        if (ch.weekend){
+          h += rowHTML(ch, { slot: true, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') });
+        } else {
+          var x = cycleMap[ch.id];
+          var done = x.doneWeek;
+          var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
+          var tone = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
+          h += '<li class="row' + (done ? ' done' : '') + '" data-id="' + ch.id + '">';
+          h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
+          h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + ch.cycleDays + '일 주기 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') + '</div></button></div>';
+          h += '<span class="st ' + tone + '">' + label + '</span>';
+          h += '<button class="grip" data-grip="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button></li>';
+        }
+      });
+      h += '</ul>';
+    }
+    h += '</div>';
+  });
   h += '<p class="plannote">주간 루틴은 월요일이 지나면 새 주로 넘어가요.</p>';
   return h;
 }
@@ -1333,26 +1350,37 @@ function monthFeedHTML(){
       if (hit && g.items.indexOf(ch) < 0) g.items.push(ch);
     });
   });
-  var h = '';
-  groups.concat([every]).forEach(function(g){
+  var allGroups = groups.concat([every]);
+  var activeGroups = allGroups.filter(function(g){ return g.items.length > 0; });
+  var allFolded = activeGroups.length > 0 && activeGroups.every(function(g){ return folded.has('mwk:' + g.key); });
+  var h = '<div class="feedbar" style="justify-content:flex-end">';
+  h += '<button class="toggleall" data-act="foldAllMonth" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
+  h += '</div>';
+  allGroups.forEach(function(g){
     if (!g.items.length) return;
     var saved = (S.monthWeekOrder && S.monthWeekOrder[g.key]) || [];
     if (saved.length) g.items = applyOrder(g.items, saved);
   });
-  groups.concat([every]).forEach(function(g){
+  allGroups.forEach(function(g){
     var doneN = g.items.filter(function(c){ return groupStatusOf(c, 'monthly').done; }).length;
-    h += '<div class="mhead"><span class="mt">' + g.title + '</span><span class="mr">' + g.rng + '</span>';
+    var isFold = folded.has('mwk:' + g.key);
+    h += '<div class="mhead" data-act="foldKey" data-fkey="mwk:' + g.key + '" style="cursor:pointer"><span class="mt">' + g.title + '</span><span class="mr">' + g.rng + '</span>';
     if (g.cur) h += '<span class="todaytag">이번 주</span>';
     if (g.last) h += '<span class="todaytag lasttag">마지막</span>';
-    if (g.items.length) h += '<span class="mcnt">' + doneN + '/' + g.items.length + '</span>';
+    if (g.items.length){
+      h += '<span class="mcnt">' + doneN + '/' + g.items.length + '</span>';
+      h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="mwk:' + g.key + '" aria-label="' + esc(g.title) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button>';
+    }
     h += '</div>';
     if (!g.items.length){
       h += '<p class="mgempty">지정된 월간 루틴이 없어요</p>';
       return;
     }
-    h += '<div class="sheet" style="margin-top:8px"><ul class="list" data-arr="monthWeekOrder" data-wk="' + g.key + '">';
-    g.items.forEach(function(ch){ h += rowHTML(ch, { slot: true, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') }); });
-    h += '</ul></div>';
+    if (!isFold){
+      h += '<div class="sheet" style="margin-top:8px"><ul class="list" data-arr="monthWeekOrder" data-wk="' + g.key + '">';
+      g.items.forEach(function(ch){ h += rowHTML(ch, { slot: true, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') }); });
+      h += '</ul></div>';
+    }
   });
   h += '<p class="plannote">체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요.</p>';
   return h;
@@ -2063,6 +2091,9 @@ function endSlotDrag(){
   if (arr === 'monthWeekOrder'){
     if (!S.monthWeekOrder || typeof S.monthWeekOrder !== 'object') S.monthWeekOrder = {};
     S.monthWeekOrder[d.list.getAttribute('data-wk') || 'every'] = ids;
+  } else if (arr === 'weekendCatOrder'){
+    if (!S.weekendCatOrder || typeof S.weekendCatOrder !== 'object') S.weekendCatOrder = {};
+    S.weekendCatOrder[d.list.getAttribute('data-cat') || ''] = ids;
   } else if (arr){
     S[arr] = ids;
   }
@@ -2099,6 +2130,30 @@ document.addEventListener('click', function(e){
         else folded.add('cat:' + c.id);
       });
       S.folded = Array.from(folded); save(); render(); break;
+    }
+    case 'foldAllWeek': {
+      var wopen = t.getAttribute('data-mode') === 'open';
+      S.cats.forEach(function(c){
+        if (wopen) folded.delete('wcat:' + c.id);
+        else folded.add('wcat:' + c.id);
+      });
+      S.folded = Array.from(folded); save(); render(); break;
+    }
+    case 'foldAllMonth': {
+      var mopen = t.getAttribute('data-mode') === 'open';
+      ['1','2','3','4','5','every'].forEach(function(k){
+        if (mopen) folded.delete('mwk:' + k);
+        else folded.add('mwk:' + k);
+      });
+      S.folded = Array.from(folded); save(); render(); break;
+    }
+    case 'foldKey': {
+      var fkey = t.getAttribute('data-fkey');
+      if (fkey){
+        if (folded.has(fkey)) folded.delete(fkey); else folded.add(fkey);
+        S.folded = Array.from(folded); save(); render();
+      }
+      break;
     }
     case 'videoClear': {
       var vch = find(id);
