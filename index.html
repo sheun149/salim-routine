@@ -1298,10 +1298,10 @@ function weekFeedHTML(){
     var doneN = list.filter(function(ch){
       return ch.weekend ? groupStatusOf(ch, 'weekend').done : (cycleMap[ch.id] && cycleMap[ch.id].doneWeek);
     }).length;
-    var c = catColor(cat, i);
+    var tone = i % 2 === 0 ? '' : ' two';
     h += '<div class="sheet" style="margin-bottom:10px">';
-    h += '<div class="band" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
-    h += '<span class="ic" style="background:' + c.bg + ';color:' + c.fg + '">' + catIconSVG(cat, 16) + '</span>';
+    h += '<div class="band' + tone + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
+    h += '<span class="ic">' + ico(catIcon(cat.id), 16, '', 1.8) + '</span>';
     h += '<div class="cwrap"><div class="cname">' + esc(cat.name) + '</div><div class="cmeta">' + list.length + '개 중 ' + doneN + '개 완료</div></div>';
     h += '<div class="cnum"><span class="cnt b">' + doneN + '/' + list.length + '</span>';
     h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" aria-label="' + esc(cat.name) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button></div></div>';
