@@ -84,12 +84,56 @@ main{padding-bottom:calc(104px + var(--sb))}
 
 /* ═══════════════ 4탭 · 칩 ═══════════════ */
 .tabs{margin:16px 15px 0;display:flex;gap:3px;background:var(--cream);border-radius:13px;padding:3px}
-.tabs button{flex:1;border:0;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:-0.02em;color:#9C8B74;background:transparent;border-radius:10px;padding:7px 0}
+.tabs button{flex:1;border:0;font-family:inherit;font-size:11.6px;font-weight:600;letter-spacing:-0.03em;color:#9C8B74;background:transparent;border-radius:10px;padding:7px 0;white-space:nowrap}
 .tabs button.on{background:#FFFFFF;color:var(--sage);font-weight:800;box-shadow:0 2px 5px -2px rgba(96,72,44,.35)}
 .chips{display:flex;gap:6px;padding:12px 15px 0;font-size:10.5px;font-weight:600;color:#A89680;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{border-radius:999px;padding:4.5px 10px;letter-spacing:-0.01em;border:1px solid #F0E7D8;background:rgba(255,255,255,.72);white-space:nowrap;color:#A89680;font-size:10.5px;font-weight:600;flex:none}
 .chips button.on{background:#F6E9DF;border-color:var(--clay-line);color:#B2673F;font-weight:800}
+
+/* ═══════════════ 이번 주 탭 (월~일) ═══════════════ */
+.wknav{display:flex;align-items:center;gap:4px;margin:12px 15px 0;background:#fff;border:1px solid #EFE4D2;border-radius:13px;padding:4px 5px;box-shadow:0 1px 2px rgba(96,72,44,.05)}
+.wknav .wknbtn{width:30px;height:30px;border-radius:9px;color:#8C7250;display:grid;place-items:center;flex:none}
+.wknav .wknbtn:active{background:#FBF6ED}
+.wklab{flex:1;text-align:center;font-size:11.4px;font-weight:800;color:#3B2D1D;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wklab b{color:#B2673F;font-weight:800;margin-left:5px;font-size:10.4px}
+.wktop{display:flex;align-items:center;gap:6px;margin:10px 15px 0}
+.wkinfo{font-size:10.4px;font-weight:700;color:#A89680;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wktop .toggleall{margin-left:auto;padding:5px 9px;font-size:10px}
+.selbtn{display:inline-flex;align-items:center;gap:3px;border:1px solid #EBDCC6;background:#fff;color:#7A6446;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:-0.015em;flex:none;white-space:nowrap;box-shadow:0 1px 2px rgba(96,72,44,.06)}
+.selbtn.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.wkday{margin-top:13px}
+.wkday:first-child{margin-top:3px}
+.wkhead{display:flex;align-items:center;gap:6px;width:100%;padding:0 3px 7px;text-align:left;background:none;border:0;color:inherit}
+.wkhead .wktitle{font-size:13px;font-weight:800;color:#33291D;letter-spacing:-0.02em;display:flex;align-items:center;gap:5px}
+.wkhead .wkcnt{font-size:10.2px;font-weight:700;color:#AC9B85;font-variant-numeric:tabular-nums}
+.wkhead .cfol{margin-left:auto;width:22px;height:22px;border-radius:7px;color:#C2B29B;display:grid;place-items:center;flex:none}
+.wkhead .cfol svg{transition:transform .18s}
+.wkhead .cfol.folded svg{transform:rotate(-90deg)}
+.wkcard{background:#fff;border:1px solid #EBE4D6;border-radius:14px;overflow:hidden;margin-bottom:7px}
+.wkcard:last-child{margin-bottom:0}
+.wklist{list-style:none;padding:0 13px;margin:0}
+.grp-b2{position:relative;background:#FCFDFC;border:1px solid #DCE8E3;border-radius:14px;padding:0 13px 0 21px;margin-bottom:7px;overflow:hidden}
+.grp-b2:last-child{margin-bottom:0}
+.grp-b2::before{content:'';position:absolute;left:9px;top:11px;bottom:11px;width:4px;border-radius:99px;background:#78B3A2}
+.wkrow{grid-template-columns:23px minmax(0,1fr) auto;min-height:44px;padding:8px 0;border-top:1px dashed var(--hair)}
+.wklist li.wkrow:first-child{border-top:0}
+.wkrow .t{font-size:13.4px}
+.wkrow.sel{background:#F1F7F4}
+.wkrow.readonly .cb{opacity:.5}
+.selcb{width:21px;height:21px;border-radius:7px;border:1.6px solid #D8CEBE;background:#fff;display:grid;place-items:center;flex:none;color:#fff}
+.selcb.on{background:#5F6B45;border-color:#5F6B45}
+.who{font-size:9.6px;font-weight:800;border-radius:999px;padding:3.5px 7px;letter-spacing:-0.01em;white-space:nowrap;flex:none;line-height:1.2}
+.who.me{background:var(--sage-soft);color:#5F6B45}
+.who.hb{background:#EAF1FA;color:#2F629E}
+.who.both{background:#FBF1E1;color:#A86A1E}
+.row.hw{grid-template-columns:23px minmax(0,1fr) auto auto auto}
+.selbar{position:fixed;left:15px;right:15px;bottom:calc(80px + var(--sb));z-index:40;max-width:450px;margin:0 auto;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E4EBDD;border-radius:16px;padding:8px 10px;box-shadow:0 12px 26px -14px rgba(51,41,29,.45)}
+.selbar .sk{font-size:10.6px;font-weight:800;color:#5F6B45;letter-spacing:-0.01em;white-space:nowrap}
+.selbar .sp{flex:1}
+.selbar .btn{padding:8px 10px;font-size:10.6px;border-radius:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.duo .field{margin-top:0;min-width:0}
 
 /* ═══════════════ 피드 · 카테고리 시트 ═══════════════ */
 .feed{padding:0 15px}
@@ -416,7 +460,7 @@ body.sheet-open{overflow:hidden}
 /* ============================================================
    살림 루틴 · 단일 파일 PWA (F-3 v4)
    - 기존 웹앱(salimroutine.neocities.org)과 같은 데이터 구조(home-routine-v1)
-   - 4탭(전체·매일·주간·월간) · 주차 지정 · 터치 드래그 순서 변경
+   - 5탭(매일·이번 주·주간·월간·전체) · 월~일 주차 · 담당자/요일 · B2 그룹화
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
 
@@ -500,6 +544,109 @@ function monthlyWeeksLabel(ch){
   return out.join(' · ');
 }
 var WD_KO = ['일','월','화','수','목','금','토'];
+var WD_LONG = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+var WD_ORDER = ['1','2','3','4','5','6','0','x'];
+
+/* ---------- 이번 주 (월~일) ---------- */
+var weekShift = 0;            /* 0 = 이번 주, -1 = 지난 주, 1 = 다음 주 */
+var weekFolds = {};           /* 요일별 접기 상태 (wd -> bool) */
+var weekFoldsAuto = true;     /* 자동: 이번 주는 오늘 요일만 펼침 */
+var selMode = false;          /* 선택해서 묶기 모드 */
+var selIds = new Set();
+
+function shownWeek(){
+  var wr = weekRange(todayStr());
+  var mon = addDaysStr(wr[0], weekShift * 7);
+  return [mon, addDaysStr(mon, 6)];
+}
+/* 한 주가 속한 달·주차: 그 주의 목요일이 속한 달 기준 (예: 11/30~12/6 = 12월 1주차) */
+function weekMonthLabel(mon){
+  var th = addDaysStr(mon, 3), d = parseYmd(th);
+  return (d.getMonth() + 1) + '월 ' + chunkIdxOf(th, d.getFullYear(), d.getMonth()) + '주차';
+}
+function weekChunk(mon){
+  var th = addDaysStr(mon, 3), d = parseYmd(th);
+  var chunks = monthChunks(d.getFullYear(), d.getMonth());
+  var idx = chunkIdxOf(th, d.getFullYear(), d.getMonth());
+  return chunks.filter(function(c){ return c.idx === idx; })[0] || null;
+}
+function weekShownLabel(){ return weekShift === 0 ? '이번 주' : weekShift < 0 ? '지난 주' : '다음 주'; }
+function doneInRange(ch, a, b){
+  return (ch.history || []).some(function(d){ return d >= a && d <= b; });
+}
+var WHO_LABEL = { me: '나', husband: '남편', both: '함께' };
+var WHO_CLS = { me: 'me', husband: 'hb', both: 'both' };
+var WHO_DEFS = [['', '미지정'], ['me', '나'], ['husband', '남편'], ['both', '함께']];
+var WD_DEFS = [['', '미지정'], ['1', '월'], ['2', '화'], ['3', '수'], ['4', '목'], ['5', '금'], ['6', '토'], ['0', '일']];
+function whoLabel(w){ return WHO_LABEL[w] || ''; }
+function whoBadgeHTML(w){
+  if (!w || !WHO_LABEL[w]) return '';
+  return '<span class="who ' + WHO_CLS[w] + '">' + WHO_LABEL[w] + '</span>';
+}
+function optHTML(defs, cur){
+  cur = (cur === null || cur === undefined) ? '' : String(cur);
+  return defs.map(function(d){ return '<option value="' + d[0] + '"' + (cur === d[0] ? ' selected' : '') + '>' + d[1] + '</option>'; }).join('');
+}
+function dayKeyOf(ch){
+  var w = (ch.wd === null || ch.wd === undefined) ? '' : String(ch.wd);
+  return ['0','1','2','3','4','5','6'].indexOf(w) >= 0 ? w : 'x';
+}
+function weekDayDate(mon, wd){
+  if (wd === 'x') return '';
+  return addDaysStr(mon, wd === '0' ? 6 : parseInt(wd, 10) - 1);
+}
+function thisWeekChores(){
+  var mon = shownWeek()[0], to = addDaysStr(mon, 6), chunk = weekChunk(mon), out = [];
+  var wOrd = {}; (S.weekendOrder || []).forEach(function(id, i){ wOrd[id] = i; });
+  var mOrd = {}; (S.monthlyOrder || []).forEach(function(id, i){ mOrd[id] = i + 10000; });
+  S.chores.forEach(function(ch, i){
+    if (filterCat && ch.catId !== filterCat) return;
+    var kind = '';
+    if (ch.weekend) kind = 'weekend';
+    else if (ch.monthly){ if (monthlyInChunk(ch, chunk)) kind = 'monthly'; }
+    else if (ch.cycleDays && !ch.daily){
+      /* 주기가 돌아오는 날이 이 주에 있거나, 이 주에 이미 끝낸 살림 */
+      var nd = lastDone(ch) ? addDaysStr(lastDone(ch), ch.cycleDays) : todayStr();
+      if ((nd >= mon && nd <= to) || doneInRange(ch, mon, to)) kind = 'cycle';
+    }
+    if (!kind) return;
+    var ord = wOrd[ch.id] !== undefined ? wOrd[ch.id] : (mOrd[ch.id] !== undefined ? mOrd[ch.id] : 20000 + i);
+    out.push({ ch: ch, kind: kind, wd: dayKeyOf(ch), grp: ch.grp || '', ord: ord });
+  });
+  out.sort(function(a, b){ return a.ord - b.ord; });
+  return out;
+}
+function weekSections(){
+  var wr = shownWeek(), mon = wr[0], to = wr[1], map = {};
+  thisWeekChores().forEach(function(it){ (map[it.wd] = map[it.wd] || []).push(it); });
+  var secs = [];
+  WD_ORDER.forEach(function(wd){
+    if (!map[wd]) return;
+    var ds = weekDayDate(mon, wd);
+    var doneN = map[wd].filter(function(it){ return doneInRange(it.ch, mon, to); }).length;
+    secs.push({ wd: wd, ds: ds, items: map[wd], done: doneN, isToday: !!ds && ds === todayStr() });
+  });
+  return secs;
+}
+function weekAutoOpen(){
+  var secs = weekSections();
+  if (weekShift !== 0) return secs.map(function(s){ return s.wd; });
+  var todaySec = secs.filter(function(s){ return s.isToday; })[0];
+  if (todaySec) return [todaySec.wd];
+  return secs.length ? [secs[0].wd] : [];
+}
+function sectionOpen(sec){
+  if (weekFoldsAuto) return weekAutoOpen().indexOf(sec.wd) >= 0;
+  return weekFolds[sec.wd] !== false;
+}
+function materializeWeekFolds(){
+  if (!weekFoldsAuto) return;
+  weekFolds = {};
+  document.querySelectorAll('#view-today .wkday').forEach(function(el){
+    weekFolds[el.getAttribute('data-key')] = el.getAttribute('data-open') === '1';
+  });
+  weekFoldsAuto = false;
+}
 
 /* ---------- 기본 데이터 (기존 웹앱과 동일) ---------- */
 function defaults(){
@@ -556,6 +703,11 @@ function normalizeData(){
     if (typeof c.method !== 'string') c.method = '';
     if (typeof c.video !== 'string') c.video = '';
     else c.video = c.video.trim();
+    /* 담당자 · 요일 · 묶음 (v7) */
+    if (c.who !== 'me' && c.who !== 'husband' && c.who !== 'both') c.who = '';
+    c.wd = (c.wd === null || c.wd === undefined) ? '' : String(c.wd);
+    if (['', '0', '1', '2', '3', '4', '5', '6'].indexOf(c.wd) < 0) c.wd = '';
+    if (typeof c.grp !== 'string') c.grp = '';
     if (c.monthlyWeeks !== undefined && !Array.isArray(c.monthlyWeeks)) c.monthlyWeeks = [];
     if (Array.isArray(c.monthlyWeeks)){
       c.monthlyWeeks = c.monthlyWeeks.filter(function(w){ return w === 'last' || w === '1' || w === '2' || w === '3' || w === '4'; });
@@ -1032,7 +1184,7 @@ function switchView(v){
 
 /* ---------- 탭/칩 ---------- */
 function tabsHTML(){
-  var items = [['daily', '매일'], ['week', '주간'], ['month', '월간'], ['all', '전체']];
+  var items = [['daily', '매일'], ['thisweek', '이번 주'], ['week', '주간'], ['month', '월간'], ['all', '전체']];
   var h = '<div class="tabs" role="tablist">';
   items.forEach(function(x){
     h += '<button role="tab" aria-selected="' + (scope === x[0]) + '" class="' + (scope === x[0] ? 'on' : '') + '" data-act="scope" data-scope="' + x[0] + '">' + x[1] + '</button>';
@@ -1055,6 +1207,14 @@ function buildScopeSummary(sc){
     var dm0 = S.chores.filter(function(c){ return c.daily && (!filterCat || c.catId === filterCat); });
     var dd0 = dm0.filter(function(c){ return c.history.indexOf(todayStr()) >= 0; }).length;
     return { total: dm0.length, done: dd0, remaining: Math.max(0, dm0.length - dd0), percent: dm0.length ? Math.round(dd0 / dm0.length * 100) : 0, overdue: 0 };
+  }
+  if (sc === 'thisweek'){
+    var twr = shownWeek(), tn = 0, tdn = 0;
+    thisWeekChores().forEach(function(it){
+      tn++;
+      if (doneInRange(it.ch, twr[0], twr[1])) tdn++;
+    });
+    return { total: tn, done: tdn, remaining: Math.max(0, tn - tdn), percent: tn ? Math.round(tdn / tn * 100) : 0, overdue: 0 };
   }
   if (sc === 'week'){
     var wr = weekRange(todayStr()), n = 0, dn = 0;
@@ -1090,10 +1250,15 @@ function bannerHTML(sum){
   if (scope === 'daily'){
     eyebrow = '매일 · ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD_KO[d.getDay()] + '요일';
     title = '매일 살림'; note = '매일 ' + sum.total + '개';
+  } else if (scope === 'thisweek'){
+    var wr0 = shownWeek();
+    eyebrow = weekShownLabel() + ' · ' + fmtShort(wr0[0]) + '(' + WD_KO[parseYmd(wr0[0]).getDay()] + ') – ' + fmtShort(wr0[1]) + '(' + WD_KO[parseYmd(wr0[1]).getDay()] + ')';
+    title = weekMonthLabel(wr0[0]);
+    note = weekShownLabel() + ' ' + sum.total + '개';
   } else if (scope === 'week'){
     var wr = weekRange(todayStr());
-    eyebrow = '이번 주 · ' + fmtShort(wr[0]) + ' – ' + fmtShort(wr[1]);
-    title = '이번 주 살림'; note = '이번 주 ' + sum.total + '개';
+    eyebrow = '주간 · ' + fmtShort(wr[0]) + ' – ' + fmtShort(wr[1]);
+    title = '주간 루틴'; note = '이번 주 ' + sum.total + '개';
   } else if (scope === 'month'){
     var c = chunkOfToday();
     eyebrow = (d.getMonth() + 1) + '월 · ' + (c ? c.idx + '주차' : '이번 달');
@@ -1121,7 +1286,7 @@ function bannerHTML(sum){
     cap = sum.percent + '% 완료 · ' + (sum.remaining ? '남은 ' + sum.remaining + '개' : '모두 끝냈어요');
   }
 
-  var label = scope === 'daily' ? '매일' : scope === 'week' ? '이번 주' : scope === 'month' ? '이번 달' : '오늘';
+  var label = scope === 'daily' ? '매일' : scope === 'thisweek' ? weekShownLabel() : scope === 'week' ? '주간' : scope === 'month' ? '이번 달' : '오늘';
   var h = '<div class="banner">';
   h += '<img src="assets/hero-f-wide.jpg" alt="" fetchpriority="high">';
   h += '<div class="scrim"></div>';
@@ -1185,11 +1350,12 @@ function rowHTML(ch, opt){
   var st = dueState(ch);
   var flag = rowFlag(ch, st);
   var meta = opt.meta || metaOf(ch, st);
-  var h = '<li class="row' + (st.done ? ' done' : '') + '"' + (opt.drag ? ' data-drag-id="' + ch.id + '" data-cat="' + ch.catId + '"' : (opt.slot ? ' data-id="' + ch.id + '"' : '')) + '>';
+  var h = '<li class="row' + (st.done ? ' done' : '') + (ch.who ? ' hw' : '') + '"' + (opt.drag ? ' data-drag-id="' + ch.id + '" data-cat="' + ch.catId + '"' : (opt.slot ? ' data-id="' + ch.id + '"' : '')) + '>';
   h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (st.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (st.done ? 'true' : 'false') + '">';
   h += '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
   h += '<div class="tx">' + (flag ? '<i class="dotmark ' + flag + '" aria-hidden="true"></i>' : '');
   h += '<button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + esc(meta) + '</div></button></div>';
+  h += whoBadgeHTML(ch.who);
   h += '<span class="st ' + st.tone + '">' + st.label + '</span>';
   if (opt.drag) h += '<button class="grip" data-drag="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 15, '', 2) + '</button>';
   else if (opt.slot) h += '<button class="grip" data-grip="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button>';
@@ -1315,9 +1481,10 @@ function weekFeedHTML(){
           var done = x.doneWeek;
           var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
           var tone = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
-          h += '<li class="row' + (done ? ' done' : '') + '" data-id="' + ch.id + '">';
+          h += '<li class="row' + (done ? ' done' : '') + (ch.who ? ' hw' : '') + '" data-id="' + ch.id + '">';
           h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
           h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + ch.cycleDays + '일 주기 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') + '</div></button></div>';
+          h += whoBadgeHTML(ch.who);
           h += '<span class="st ' + tone + '">' + label + '</span>';
           h += '<button class="grip" data-grip="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button></li>';
         }
@@ -1386,6 +1553,91 @@ function monthFeedHTML(){
   return h;
 }
 
+/* ---------- 이번 주 탭 ---------- */
+var CB_CHECK = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg>';
+
+function weekBarHTML(){
+  var wr = shownWeek(), label = weekMonthLabel(wr[0]);
+  var secs = weekSections(), total = 0, done = 0;
+  secs.forEach(function(s){ total += s.items.length; done += s.done; });
+  var allOpen = secs.length > 0 && secs.every(function(s){ return sectionOpen(s); });
+  var h = '<div class="wknav">';
+  h += '<button class="wknbtn" data-act="weekPrev" aria-label="이전 주">' + ico('chevLeft', 16, '', 2.1) + '</button>';
+  h += '<div class="wklab">' + fmtShort(wr[0]) + '(' + WD_KO[parseYmd(wr[0]).getDay()] + ')~' + fmtShort(wr[1]) + '(' + WD_KO[parseYmd(wr[1]).getDay()] + ')<b>' + label + '</b></div>';
+  h += '<button class="wknbtn" data-act="weekNext" aria-label="다음 주">' + ico('chevRight', 16, '', 2.1) + '</button></div>';
+  h += '<div class="wktop"><span class="wkinfo">총 ' + total + '개 · 완료 ' + done + '개</span>';
+  h += '<button class="toggleall" data-act="wkFoldAll" data-mode="' + (allOpen ? 'close' : 'open') + '">' + (allOpen ? '▴ 모두 접기' : '▾ 모두 펼치기') + '</button>';
+  h += '<button class="selbtn' + (selMode ? ' on' : '') + '" data-act="selMode">☑ ' + (selMode ? '선택 취소' : '선택해서 묶기') + '</button></div>';
+  return h;
+}
+function wkRowHTML(it, mon, to){
+  var ch = it.ch, done = doneInRange(ch, mon, to);
+  var isCur = weekShift === 0;
+  var sel = selMode && selIds.has(ch.id);
+  var h = '<li class="row wkrow' + (done ? ' done' : '') + (sel ? ' sel' : '') + (isCur ? '' : ' readonly') + '" data-id="' + ch.id + '"' + (selMode ? ' data-act="selPick"' : '') + '>';
+  if (selMode){
+    h += '<span class="selcb' + (sel ? ' on' : '') + '" aria-hidden="true">' + (sel ? ico('check', 11, '', 3.2) : '') + '</span>';
+    h += '<div class="tx"><div class="t">' + esc(ch.name) + '</div></div>';
+  } else {
+    h += '<button class="cb" data-act="wkToggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
+    h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div></button></div>';
+  }
+  h += whoBadgeHTML(ch.who);
+  return h + '</li>';
+}
+function weekBodyHTML(sec, mon, to){
+  var out = [], singles = [], seen = {};
+  function flush(){ if (singles.length){ out.push({ grp: '', items: singles }); singles = []; } }
+  sec.items.forEach(function(it){
+    if (it.grp){
+      flush();
+      if (seen[it.grp]) return;
+      seen[it.grp] = 1;
+      out.push({ grp: it.grp, items: sec.items.filter(function(x){ return x.grp === it.grp; }) });
+    } else singles.push(it);
+  });
+  flush();
+  var h = '';
+  out.forEach(function(b){
+    h += '<div class="' + (b.grp ? 'grp-b2' : 'wkcard') + '"><ul class="list wklist">';
+    b.items.forEach(function(it){ h += wkRowHTML(it, mon, to); });
+    h += '</ul></div>';
+  });
+  return h;
+}
+function weekDaysHTML(){
+  var wr = shownWeek(), mon = wr[0], to = wr[1];
+  var secs = weekSections();
+  if (!secs.length){
+    return '<div class="emptybox"><b>' + weekShownLabel() + '에 할 살림이 없어요</b>' +
+      (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>이나 <b>월간 루틴</b>을 켜거나 주기를 정하면, 이 주에 할 살림이 요일별로 모여요.') +
+      '<br><br><button class="btn primary sm" data-act="addRoutine">살림 추가</button></div>';
+  }
+  var h = '';
+  secs.forEach(function(sec){
+    var open = sectionOpen(sec);
+    h += '<div class="wkday" data-key="' + sec.wd + '" data-open="' + (open ? '1' : '0') + '">';
+    h += '<button class="wkhead" data-act="foldDay" data-key="' + sec.wd + '" aria-expanded="' + open + '">';
+    h += '<span class="wktitle">' + (sec.wd === 'x' ? '요일 미정' : WD_LONG[parseInt(sec.wd, 10)] + ' · ' + fmtShort(sec.ds));
+    if (sec.isToday) h += '<span class="todaytag">오늘</span>';
+    h += '</span><span class="wkcnt">' + sec.items.length + '개</span>';
+    h += '<span class="cfol' + (open ? '' : ' folded') + '">' + ico('chevDown', 14, '', 2.2) + '</span></button>';
+    if (open) h += weekBodyHTML(sec, mon, to);
+    h += '</div>';
+  });
+  h += '<p class="plannote">한 주는 월요일~일요일 기준이에요. 담당자·요일은 항목을 눌러 바꿀 수 있어요.</p>';
+  return h;
+}
+function selBarHTML(){
+  var hasGrp = false;
+  selIds.forEach(function(id){ var c = find(id); if (c && c.grp) hasGrp = true; });
+  var h = '<div class="selbar"><span class="sk">' + selIds.size + '개 선택</span><span class="sp"></span>';
+  if (hasGrp) h += '<button class="btn ghost" data-act="ungroupSel">그룹 해제</button>';
+  h += '<button class="btn primary" data-act="groupSel">그룹화</button>';
+  h += '<button class="btn ghost" data-act="selCancel">취소</button></div>';
+  return h;
+}
+
 function renderToday(){
   var el = document.getElementById('view-today');
   if (!el || !S) return;
@@ -1393,9 +1645,11 @@ function renderToday(){
   var h = bannerHTML(sum);
   h += tabsHTML();
   h += chipsHTML();
+  if (scope === 'thisweek') h += weekBarHTML();
   h += '<div class="feed">';
   if (scope === 'all') h += allFeedHTML();
   else if (scope === 'daily') h += dailyFeedHTML();
+  else if (scope === 'thisweek') h += weekDaysHTML();
   else if (scope === 'week') h += weekFeedHTML();
   else h += monthFeedHTML();
   if (scope === 'all' && sum.complete && sum.total > 0){
@@ -1403,6 +1657,7 @@ function renderToday(){
     h += '<div class="cwrap"><div class="cname" style="font-size:13.5px">오늘 살림 끝</div><div class="cmeta">' + sum.total + '개 모두 끝냈어요 · 수고했어요</div></div></div></div>';
   }
   h += '</div>';
+  if (scope === 'thisweek' && selMode) h += selBarHTML();
   h += '<p class="footnote">가족 공유를 켜지 않으면 데이터는 이 기기에만 저장됩니다.</p>';
   el.innerHTML = h;
 }
@@ -1659,6 +1914,8 @@ function detailHTML(ch){
   h += '</div>';
   if (ch.monthly) h += monthPickHTML(ch.monthlyWeeks, 'editWeek', ch.id);
   h += '</div>';
+  h += '<div class="duo"><div class="field"><label>담당자</label><select data-edit="who" data-id="' + ch.id + '">' + optHTML(WHO_DEFS, ch.who) + '</select></div>';
+  h += '<div class="field"><label>요일</label><select data-edit="wd" data-id="' + ch.id + '">' + optHTML(WD_DEFS, dayKeyOf(ch) === 'x' ? '' : ch.wd) + '</select></div></div>';
   h += '<div class="field"><label>주기' + (ch.monthly ? ' <span class="lblopt">월간 루틴은 주차로 정해요</span>' : '') + '</label><div class="inline"><input type="number" min="0" inputmode="numeric" data-edit="cycleDays" data-id="' + ch.id + '" value="' + (ch.cycleDays || 0) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
   h += '<div class="field"><label>살림 방법 · 메모</label><textarea data-edit="method" data-id="' + ch.id + '" rows="3" placeholder="청소 순서, 쓰는 세제, 주의할 점">' + esc(ch.method || '') + '</textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label>' + videoFieldHTML(ch) + '</div>';
@@ -1777,6 +2034,8 @@ function openAddRoutine(catId, preset){
   h += '</div>';
   h += '<div id="nrWeeks" class="' + (preset === 'monthly' ? '' : 'hide') + '">' + monthPickHTML([], 'newWeek', null) + '</div>';
   h += '</div>';
+  h += '<div class="duo"><div class="field"><label>담당자</label><select id="nrWho">' + optHTML(WHO_DEFS, '') + '</select></div>';
+  h += '<div class="field"><label>요일</label><select id="nrWd">' + optHTML(WD_DEFS, '') + '</select></div></div>';
   h += '<div class="field"><label>살림 방법 · 메모</label><textarea id="nrMethod" rows="2" placeholder="청소 순서, 쓰는 세제 (선택)"></textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label><div class="vfield"><span class="play">' + ico('play', 11) + '</span>';
   h += '<input id="nrVideo" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"></div>';
@@ -1810,11 +2069,15 @@ function syncNewWeekChips(){
 
 function saveNewRoutine(){
   var n = document.getElementById('nrName'), c = document.getElementById('nrCat'), cy = document.getElementById('nrCycle'), me = document.getElementById('nrMethod'), vid = document.getElementById('nrVideo');
+  var whoEl = document.getElementById('nrWho'), wdEl = document.getElementById('nrWd');
   var name = n ? n.value.trim() : '';
   if (!name){ toast('이름을 입력하세요'); return; }
   var catId = c ? c.value : (S.cats[0] || {}).id || '';
   var cycle = Math.max(0, parseInt((cy ? cy.value : '0') || '0', 10) || 0);
   var ch = { id: 'h' + Date.now(), catId: catId, name: name, cycleDays: cycle, method: me ? me.value : '', video: normalizeVideo(vid ? vid.value : ''), history: [] };
+  ch.who = (whoEl && WHO_LABEL[whoEl.value]) ? whoEl.value : '';
+  ch.wd = (wdEl && ['0','1','2','3','4','5','6'].indexOf(wdEl.value) >= 0) ? wdEl.value : '';
+  ch.grp = '';
   document.querySelectorAll('#sheetRoot [data-new]').forEach(function(el){ ch[el.getAttribute('data-new')] = !!el.checked; });
   ch.monthlyWeeks = ch.monthly ? newWeeks.slice() : [];
   S.chores.push(ch);
@@ -2116,10 +2379,61 @@ document.addEventListener('click', function(e){
     case 'scope': {
       var nsc = t.getAttribute('data-scope');
       if (nsc !== scope){
+        var was = scope;
         scope = nsc;
+        selMode = false; selIds.clear();
+        if (nsc === 'thisweek' && was !== 'thisweek'){ weekShift = 0; weekFoldsAuto = true; }
         render();
         window.scrollTo(0, 0);
       }
+      break;
+    }
+    case 'weekPrev': weekShift--; weekFoldsAuto = true; selIds.clear(); render(); window.scrollTo(0, 0); break;
+    case 'weekNext': weekShift++; weekFoldsAuto = true; selIds.clear(); render(); window.scrollTo(0, 0); break;
+    case 'foldDay': {
+      var dk = t.getAttribute('data-key');
+      materializeWeekFolds();
+      weekFolds[dk] = !weekFolds[dk];
+      render();
+      break;
+    }
+    case 'wkFoldAll': {
+      materializeWeekFolds();
+      var wopen = t.getAttribute('data-mode') === 'open';
+      weekSections().forEach(function(s){ weekFolds[s.wd] = wopen; });
+      render();
+      break;
+    }
+    case 'wkToggle': {
+      if (weekShift !== 0){ toast('지난 주·다음 주는 보기만 볼 수 있어요'); break; }
+      toggleDone(id);
+      break;
+    }
+    case 'selMode': selMode = !selMode; selIds.clear(); render(); break;
+    case 'selPick': {
+      if (!id) break;
+      if (selIds.has(id)) selIds.delete(id); else selIds.add(id);
+      render();
+      break;
+    }
+    case 'selCancel': selMode = false; selIds.clear(); render(); break;
+    case 'groupSel': {
+      if (selIds.size < 2){ toast('두 개 이상 골라 주세요'); break; }
+      var gdays = {}, gtouch = false;
+      selIds.forEach(function(sid){ var dc = find(sid); if (dc){ gdays[dayKeyOf(dc)] = 1; gtouch = true; } });
+      if (gtouch && Object.keys(gdays).length > 1){ toast('같은 요일 항목끼리만 묶을 수 있어요'); break; }
+      var gid = 'g' + Date.now(), gn = 0;
+      selIds.forEach(function(sid){ var gc = find(sid); if (gc){ gc.grp = gid; gn++; } });
+      selMode = false; selIds.clear();
+      save(); render(); toast(gn + '개를 한 묶음으로 묶었어요');
+      break;
+    }
+    case 'ungroupSel': {
+      if (!selIds.size){ toast('묶음을 풀 항목을 골라 주세요'); break; }
+      var un = 0;
+      selIds.forEach(function(sid){ var uc = find(sid); if (uc && uc.grp){ uc.grp = ''; un++; } });
+      selMode = false; selIds.clear();
+      save(); render(); toast(un ? '묶음을 풀었어요' : '묶인 항목이 없어요');
       break;
     }
     case 'filter': filterCat = t.getAttribute('data-cat'); render(); break;
@@ -2335,6 +2649,8 @@ document.addEventListener('change', function(e){
     return;
   }
   if (f === 'catId'){ ch.catId = el.value; save(); render(); refreshDetail(); }
+  else if (f === 'who'){ ch.who = WHO_LABEL[el.value] ? el.value : ''; save(); render(); refreshDetail(); }
+  else if (f === 'wd'){ var wv = String(el.value); ch.wd = ['0','1','2','3','4','5','6'].indexOf(wv) >= 0 ? wv : ''; save(); render(); refreshDetail(); }
   else if (f === 'daily' || f === 'weekend' || f === 'monthly'){ ch[f] = !!el.checked; save(); render(); refreshDetail(); }
 });
 

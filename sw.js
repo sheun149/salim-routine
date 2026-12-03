@@ -2,13 +2,14 @@
    - 화면(HTML)은 네트워크 우선 → 새로 배포하면 바로 반영
    - 아이콘·폰트·배너는 캐시 우선 → 두 번째부터 빠르게
    - 캐시 이름의 버전을 올리면 예전 캐시는 자동 삭제 */
-var VERSION = 'salim-routine-2026-12-02-v6';
+var VERSION = 'salim-routine-2026-12-03-v7';
 var CORE = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './apple-touch-icon.png',
   './assets/hero-f-wide.jpg'
 ];
