@@ -477,6 +477,12 @@ body.sheet-open{overflow:hidden}
 <noscript><p style="padding:24px;text-align:center;font-size:13px">이 앱을 쓰려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
 
 <script>
+window.__errs = [];
+window.addEventListener('error', function(e){ window.__errs.push('error: ' + (e.message || e.error)); });
+window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
+(function(){ var ce = console.error; console.error = function(){ window.__errs.push('console.error: ' + Array.prototype.join.call(arguments, ' ')); return ce.apply(console, arguments); }; })();
+</script>
+<script>
 /* ============================================================
    살림 루틴 · 단일 파일 PWA (F-3 v4)
    - 기존 웹앱(salimroutine.neocities.org)과 같은 데이터 구조(home-routine-v1)
