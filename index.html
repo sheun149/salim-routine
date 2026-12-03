@@ -615,19 +615,15 @@ function weekDayDate(mon, wd){
   return addDaysStr(mon, wd === '0' ? 6 : parseInt(wd, 10) - 1);
 }
 function thisWeekChores(){
-  var mon = shownWeek()[0], to = addDaysStr(mon, 6), chunk = weekChunk(mon), out = [];
+  var mon = shownWeek()[0], chunk = weekChunk(mon), out = [];
   var wOrd = {}; (S.weekendOrder || []).forEach(function(id, i){ wOrd[id] = i; });
   var mOrd = {}; (S.monthlyOrder || []).forEach(function(id, i){ mOrd[id] = i + 10000; });
   S.chores.forEach(function(ch, i){
     if (filterCat && ch.catId !== filterCat) return;
     var kind = '';
+    /* v8b — '이번 주' 탭은 주간 루틴 · 이번 주차 월간 루틴만 (일반 주기 항목 자동 끌어오기 제거) */
     if (ch.weekend) kind = 'weekend';
     else if (ch.monthly){ if (monthlyInChunk(ch, chunk)) kind = 'monthly'; }
-    else if (ch.cycleDays && !ch.daily){
-      /* 주기가 돌아오는 날이 이 주에 있거나, 이 주에 이미 끝낸 살림 */
-      var nd = lastDone(ch) ? addDaysStr(lastDone(ch), ch.cycleDays) : todayStr();
-      if ((nd >= mon && nd <= to) || doneInRange(ch, mon, to)) kind = 'cycle';
-    }
     if (!kind) return;
     var ord = wOrd[ch.id] !== undefined ? wOrd[ch.id] : (mOrd[ch.id] !== undefined ? mOrd[ch.id] : 20000 + i);
     out.push({ ch: ch, kind: kind, wd: dayKeyOf(ch), grp: ch.grp || '', ord: ord });
@@ -1249,16 +1245,13 @@ function buildScopeSummary(sc){
     return { total: tn, done: tdn, remaining: Math.max(0, tn - tdn), percent: tn ? Math.round(tdn / tn * 100) : 0, overdue: 0 };
   }
   if (sc === 'week'){
-    var wr = weekRange(todayStr()), n = 0, dn = 0;
+    /* v8b — 주간 탭 배너 건수도 주간 루틴 스위치 항목만 */
+    var n = 0, dn = 0;
     S.chores.forEach(function(ch){
-      if (ch.daily || ch.monthly) return;
+      if (!ch.weekend) return;
       if (filterCat && ch.catId !== filterCat) return;
-      var doneWeek = ch.history.some(function(x){ return x >= wr[0] && x <= wr[1]; });
-      if (ch.weekend){ n++; if (doneWeek) dn++; return; }
-      if (!ch.cycleDays && ch.history.length) return;
-      var d = dueOf(ch);
-      var inWeek = d.date && d.date >= wr[0] && d.date <= wr[1];
-      if (inWeek || d.over || doneWeek){ n++; if (doneWeek) dn++; }
+      n++;
+      if (groupStatusOf(ch, 'weekend').done) dn++;
     });
     return { total: n, done: dn, remaining: Math.max(0, n - dn), percent: n ? Math.round(dn / n * 100) : 0, overdue: 0 };
   }
@@ -1458,33 +1451,19 @@ function dailyFeedHTML(){
   return h;
 }
 function weekFeedHTML(){
-  var wr = weekRange(todayStr());
+  /* v8b — 주간 탭은 '주간 루틴' 스위치를 켠 항목만 (일반 주기 항목 자동 끌어오기 제거) */
   var wm = S.chores.filter(function(c){ return c.weekend && (!filterCat || c.catId === filterCat); });
-  var cycleMap = {};
-  S.chores.forEach(function(ch){
-    if (ch.daily || ch.monthly || ch.weekend) return;
-    if (filterCat && ch.catId !== filterCat) return;
-    if (!ch.cycleDays && ch.history.length) return;
-    var d = dueOf(ch);
-    var doneWeek = ch.history.some(function(x){ return x >= wr[0] && x <= wr[1]; });
-    var inWeek = d.date && d.date >= wr[0] && d.date <= wr[1];
-    if (!inWeek && !d.over && !doneWeek) return;
-    cycleMap[ch.id] = { ch: ch, d: d, doneWeek: doneWeek };
-  });
   var cats = S.cats.filter(function(c){ return !filterCat || c.id === filterCat; });
   var groups = [];
   cats.forEach(function(cat){
     var list = wm.filter(function(c){ return c.catId === cat.id; });
-    Object.keys(cycleMap).forEach(function(id){
-      if (cycleMap[id].ch.catId === cat.id) list.push(cycleMap[id].ch);
-    });
     if (!list.length) return;
     var saved = (S.weekendCatOrder && S.weekendCatOrder[cat.id]) || S.weekendOrder || [];
     if (saved.length) list = applyOrder(list, saved);
     groups.push({ cat: cat, list: list });
   });
   if (!groups.length){
-    return '<div class="emptybox"><b>이번 주에 할 살림이 없어요</b>' + (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>이나 주기를 정하면 여기에 카테고리별로 모여요.') + '</div>';
+    return '<div class="emptybox"><b>이번 주에 할 살림이 없어요</b>' + (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>을 켜면 여기에 카테고리별로 모여요.') + '</div>';
   }
   var allFolded = groups.every(function(g){ return folded.has('wcat:' + g.cat.id); });
   var h = '<div class="feedbar" style="justify-content:flex-end">';
@@ -1493,9 +1472,7 @@ function weekFeedHTML(){
   groups.forEach(function(g, i){
     var cat = g.cat, list = g.list;
     var isFold = folded.has('wcat:' + cat.id);
-    var doneN = list.filter(function(ch){
-      return ch.weekend ? groupStatusOf(ch, 'weekend').done : (cycleMap[ch.id] && cycleMap[ch.id].doneWeek);
-    }).length;
+    var doneN = list.filter(function(ch){ return groupStatusOf(ch, 'weekend').done; }).length;
     var tone = i % 2 === 0 ? '' : ' two';
     h += '<div class="wkcat">';
     h += '<div class="band wkcathd' + tone + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
@@ -1507,15 +1484,8 @@ function weekFeedHTML(){
       /* v8 — 이번 주에서 묶은 grp를 주간에서도 같은 흰 카드로 (단독은 개별 카드) */
       h += '<div class="wkstack" data-arr="weekendCatOrder" data-cat="' + cat.id + '">';
       h += wkBlocksHTML(list, function(ch){
-        if (ch.weekend){
-          var wdone = groupStatusOf(ch, 'weekend').done;
-          return wkItemRowHTML(ch, { done: wdone, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: wdone ? '이번 주 완료' : '이번 주', tone: wdone ? 'done' : 'week' });
-        }
-        var x = cycleMap[ch.id];
-        var done = x.doneWeek;
-        var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
-        var t2 = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
-        return wkItemRowHTML(ch, { done: done, meta: ch.cycleDays + '일 주기 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: label, tone: t2 });
+        var wdone = groupStatusOf(ch, 'weekend').done;
+        return wkItemRowHTML(ch, { done: wdone, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: wdone ? '이번 주 완료' : '이번 주', tone: wdone ? 'done' : 'week' });
       });
       h += '</div>';
     }
@@ -1680,7 +1650,7 @@ function weekDaysHTML(){
   var secs = weekSections();
   if (!secs.length){
     return '<div class="emptybox"><b>' + weekShownLabel() + '에 할 살림이 없어요</b>' +
-      (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>이나 <b>월간 루틴</b>을 켜거나 주기를 정하면, 이 주에 할 살림이 요일별로 모여요.') +
+      (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>을 켜거나 <b>월간 루틴</b>을 켜면, 이 주에 할 살림이 요일별로 모여요.') +
       '<br><br><button class="btn primary sm" data-act="addRoutine">살림 추가</button></div>';
   }
   var h = '';
