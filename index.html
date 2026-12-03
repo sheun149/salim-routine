@@ -103,20 +103,20 @@ main{padding-bottom:calc(104px + var(--sb))}
 .selbtn{display:inline-flex;align-items:center;gap:3px;border:1px solid #EBDCC6;background:#fff;color:#7A6446;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:-0.015em;flex:none;white-space:nowrap;box-shadow:0 1px 2px rgba(96,72,44,.06)}
 .selbtn.on{background:var(--sage);border-color:var(--sage);color:#fff}
 .wkday{margin-top:10px}
-.wkday:first-child{margin-top:0}
+.wkday:first-child{margin-top:12px}
 .wkhead{display:flex;align-items:center;gap:6px;width:100%;padding:0 3px 7px;text-align:left;background:none;border:0;color:inherit}
 .wkhead .wktitle{font-size:13px;font-weight:800;color:#33291D;letter-spacing:-0.02em;display:flex;align-items:center;gap:5px}
 .wkhead .wkcnt{font-size:10.2px;font-weight:700;color:#AC9B85;font-variant-numeric:tabular-nums}
 .wkhead .cfol{margin-left:auto;width:22px;height:22px;border-radius:7px;color:#C2B29B;display:grid;place-items:center;flex:none}
 .wkhead .cfol svg{transition:transform .18s}
 .wkhead .cfol.folded svg{transform:rotate(-90deg)}
-.wkcard{background:#fff;border:1px solid #EBE4D6;border-radius:14px;overflow:hidden;margin-bottom:7px}
+.wkcard{background:#fff;border:1px solid #F3ECE0;border-radius:14px;overflow:hidden;margin-bottom:7px}
 .wkcard:last-child{margin-bottom:0}
 .wklist{list-style:none;padding:0 13px;margin:0}
 /* v8: 묶인 항목도 일반 항목과 똑같은 흰색 카드 하나 (선·색 없음) */
-.grpcard{background:#FFFFFF;border:1px solid #EBE4D6;border-radius:14px;margin-bottom:7px;overflow:hidden}
+.grpcard{background:#FFFFFF;border:1px solid #F3ECE0;border-radius:14px;margin-bottom:7px;overflow:hidden}
 .grpcard:last-child{margin-bottom:0}
-.wkrow{grid-template-columns:23px minmax(0,1fr) auto;min-height:44px;padding:8px 0;border-top:1px dashed var(--hair)}
+.wkrow{min-height:44px;padding:8px 0;border-top:1px dashed var(--hair)}
 .wklist li.wkrow:first-child{border-top:0}
 .wkrow .t{font-size:13.4px}
 .wkrow.sel{background:#F1F7F4}
@@ -127,7 +127,7 @@ main{padding-bottom:calc(104px + var(--sb))}
 .who.me{background:var(--sage-soft);color:#5F6B45}
 .who.hb{background:#EAF1FA;color:#2F629E}
 .who.both{background:#FBF1E1;color:#A86A1E}
-.row.hw{grid-template-columns:23px minmax(0,1fr) auto auto auto}
+.row.g{grid-template-columns:14px 23px minmax(0,1fr) auto auto;column-gap:9px}
 .selbar{position:fixed;left:15px;right:15px;bottom:calc(80px + var(--sb));z-index:40;max-width:450px;margin:0 auto;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E4EBDD;border-radius:16px;padding:8px 10px;box-shadow:0 12px 26px -14px rgba(51,41,29,.45)}
 .selbar .sk{font-size:10.6px;font-weight:800;color:#5F6B45;letter-spacing:-0.01em;white-space:nowrap}
 .selbar .sp{flex:1}
@@ -183,7 +183,7 @@ ul.list li.row:first-child{border-top:0}
 .grip{width:16px;height:32px;border:0;background:none;color:#D9CCB9;display:flex;align-items:center;justify-content:center;padding:0;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:6px}
 .grip:active{color:var(--sage);background:var(--sage-soft)}
 /* 전체 탭 — 펼치기·접기 · 순서 안내 */
-.feedbar{display:flex;align-items:center;gap:8px;margin:7px 2px 0}
+.feedbar{display:flex;align-items:center;gap:8px;margin:8px 2px 0}
 .ordnote{display:inline-flex;align-items:center;gap:4px;font-size:9.6px;font-weight:700;color:#71804E;background:var(--sage-soft);border-radius:999px;padding:4px 8px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toggleall{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;border:1px solid #EBDCC6;background:#fff;color:#7A6446;border-radius:999px;padding:5px 10px;font-size:10.4px;font-weight:800;letter-spacing:-0.015em;box-shadow:0 1px 2px rgba(96,72,44,.06);white-space:nowrap}
 .toggleall:active{transform:scale(.97);background:#FBF6ED}
@@ -430,36 +430,52 @@ body.sheet-open{overflow:hidden}
 .wkstack .wkcard{margin-bottom:7px}
 .wkstack .wkcard:last-child{margin-bottom:0}
 .wkcard.dragging{opacity:.32}
-/* 이번 주 · 주간 · 월간 항목 왼쪽 ⋮⋮ 손잡이 */
-.wkrow.g{grid-template-columns:14px 23px minmax(0,1fr) auto;gap:8px}
-.wkrow.g.lb{grid-template-columns:14px 23px minmax(0,1fr) auto auto}
-.wkrow.nog{grid-template-columns:23px minmax(0,1fr) auto}
+/* v10 — 손잡이는 어느 탭에서나 왼쪽 (그리드 규칙은 v10 블록에서 통일) */
 .wkrow .grip{width:14px;height:30px;color:#CFC4B1}
 .wkrow .grip:active{color:var(--sage);background:var(--sage-soft)}
-/* 주간 카테고리: 흰 카드 대신 머리 띠 + 아래에 흰 카드 더미 */
-.wkcat{margin-bottom:9px}
-.wkcat .wkcathd{border:1px solid #EFE4D2;border-radius:16px;background:var(--band)}
-.wkcat .band.two{border-top:1px solid #EFE4D2;padding-top:10px;background:var(--band2)}
-.wkcat .wkstack{margin-top:7px}
 .ghint{margin:-4px 0 12px;font-size:9.8px;font-weight:600;color:#8C9A6E;background:#F4F7EC;border-radius:9px;padding:7px 9px;letter-spacing:-0.01em;line-height:1.5}
 
 /* ═══════════════ v9 — 아내 배지 · 전 탭 선택 묶기 · 주간/월간 구분 배지 ═══════════════ */
-/* 이번 주 항목 이름 아래 주간/월간 구분 배지 */
-.tx .km{margin-top:3.5px;line-height:1}
-.kindpill{display:inline-block;font-size:9px;font-weight:800;border-radius:6px;padding:2px 6px;letter-spacing:-0.01em;line-height:1.25}
-.kindpill.wk{background:#F4EFE6;color:#7A6A56}
-.kindpill.mo{background:#F3ECE8;color:#8E5438}
-/* 매일·전체 탭 등 일반 행의 선택 모드 */
-.row.nog{grid-template-columns:23px minmax(0,1fr) auto}
-.row.nog.sel{background:#F1F7F4}
-.row.blkrow{grid-template-columns:23px minmax(0,1fr) auto auto auto}
+/* 이번 주 항목 이름 아래 주간/월간 안내 (작은 회색 글씨) */
+.tx .km{display:none}
 .feedbar .wkinfo{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ═══════════════ v10 — 실행(오늘) · 편성 분리 / 손잡이 왼쪽 통일 / 박스 다이어트 ═══════════════ */
+/* 편성 화면 헤더 */
+.phrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px}
+.phead .phrow h1{margin-top:0;font-size:21px}
+.padd{display:inline-flex;align-items:center;gap:4px;height:33px;padding:0 13px;border-radius:999px;flex:none;
+  background:var(--sage);color:#fff;font-size:11px;font-weight:800;letter-spacing:-0.02em;
+  box-shadow:0 6px 14px -11px rgba(95,107,69,.85)}
+.padd:active{transform:scale(.97)}
+/* 모든 목록 행: [⋮⋮] [체크] [제목·메타] [담당자] [상태] */
+.row.g{grid-template-columns:14px 23px minmax(0,1fr) auto auto;column-gap:9px}
+.row.g .grip{width:14px;height:30px;color:#CFC4B1}
+.row.g .grip:active{color:var(--sage);background:var(--sage-soft)}
+.row.g.sel{background:#F1F7F4}
+.wslot{width:0;height:0;display:block;flex:none}
+/* 카테고리 머리 — 박스 없이 점 + 이름 + 개수 */
+.cathead{display:flex;align-items:center;gap:7px;width:100%;padding:0 4px 7px;margin:13px 0 0;
+  background:none;border:0;text-align:left;color:inherit;cursor:pointer}
+.cathead .cd{width:6px;height:6px;border-radius:50%;flex:none}
+.cathead .ct{font-size:12.5px;font-weight:800;letter-spacing:-0.025em;color:#3B2D1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cathead .cc{font-size:9.8px;font-weight:700;color:#B4A691;font-variant-numeric:tabular-nums;flex:none}
+.cathead .cn{font-size:9.4px;font-weight:800;color:#B2673F;letter-spacing:-0.01em;flex:none}
+.cathead .cfol{margin-left:auto;width:22px;height:22px;border-radius:7px;color:#C2B29B;display:grid;place-items:center;flex:none}
+.cathead .cfol svg{transition:transform .18s}
+.cathead .cfol.folded svg{transform:rotate(-90deg)}
+.feedbar + .cathead,.feedbar + .mhead{margin-top:12px}
+.catempty{padding:0 4px 11px;font-size:10px;color:#B4A691;letter-spacing:-0.01em}
+.catempty .lnk{font-size:10px;font-weight:800;color:var(--sage);text-decoration:underline;text-underline-offset:2px}
+/* 완료 안내 */
+.donenote{display:flex;align-items:center;gap:7px;margin-top:14px;padding:12px 13px;border-radius:14px;
+  background:var(--sage-soft);color:#5F6B45;font-size:11.5px;font-weight:700;letter-spacing:-0.02em}
 </style>
 </head>
 <body>
 <div class="app">
   <main>
     <section class="view on" id="view-today" aria-label="오늘의 살림"></section>
+    <section class="view" id="view-plan" aria-label="루틴 편성"></section>
     <section class="view" id="view-calendar" aria-label="달력과 통계"></section>
     <section class="view" id="view-settings" aria-label="연동과 설정"></section>
   </main>
@@ -470,6 +486,10 @@ body.sheet-open{overflow:hidden}
     <button class="tab on" data-act="tab" data-view="today" aria-label="오늘">
       <span class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M8.3 12.2l2.7 2.7 4.8-5.2"/></svg></span>
       <span>오늘</span>
+    </button>
+    <button class="tab" data-act="tab" data-view="plan" aria-label="루틴 편성">
+      <span class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2h10.2M9.4 12h10.2M9.4 17.8h6.4"/><circle cx="4.9" cy="6.2" r="1.45"/><circle cx="4.9" cy="12" r="1.45"/><circle cx="4.9" cy="17.8" r="1.45"/></svg></span>
+      <span>루틴 편성</span>
     </button>
     <button class="tab" data-act="tab" data-view="calendar" aria-label="달력과 통계">
       <span class="ni"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.2" width="16.8" height="15.2" rx="3.2"/><path d="M3.6 9.6h16.8M8 3.4v3.6M16 3.4v3.6"/></svg></span>
@@ -511,6 +531,7 @@ var shareError = false;
 var lastSyncAt = 0;
 var view = 'today';
 var scope = 'daily';
+var lastScope = { today: 'daily', plan: 'all' };   /* v10 — 화면별 마지막 하위 탭 */
 var filterCat = '';
 var folded = new Set();
 var detailId = null;
@@ -540,22 +561,35 @@ function daysInMonth(y, m0){ return new Date(y, m0 + 1, 0).getDate(); }
 function isWeekend(s){ var w = parseYmd(s).getDay(); return w === 0 || w === 6; }
 function weekRange(base){ var dow = parseYmd(base).getDay(); var monOff = (dow + 6) % 7; var mon = addDaysStr(base, -monOff); return [mon, addDaysStr(mon, 6)]; }
 /* 주차: 1~4주차 = 1~7 / 8~14 / 15~21 / 22~28일, 마지막주 = 29일~말일 */
+function mondayOf(ds){
+  var d = parseYmd(ds);
+  return addDaysStr(ds, -((d.getDay() + 6) % 7));
+}
+/* 주차: 월~일 한 주 기준. 1주차 = 1일이 속한 주(월~일)부터 (최대 5개) */
 function monthChunks(y, m0){
-  var days = daysInMonth(y, m0), chunks = [];
-  for (var i = 0; i < 4; i++){
-    var a = i * 7 + 1, b = Math.min(a + 6, days);
-    if (a > days) break;
-    chunks.push({ idx: i + 1, start: ymd2(y, m0, a), end: ymd2(y, m0, b), last: false });
+  var first = ymd2(y, m0, 1), lastDay = ymd2(y, m0, daysInMonth(y, m0));
+  var mon = mondayOf(first), weeks = [];
+  while (mon <= lastDay){
+    weeks.push({ start: mon, end: addDaysStr(mon, 6) });
+    mon = addDaysStr(mon, 7);
   }
-  if (days > 28) chunks.push({ idx: 5, start: ymd2(y, m0, 29), end: ymd2(y, m0, days), last: true });
-  if (chunks.length) chunks[chunks.length - 1].last = true;
-  return chunks;
+  /* 여섯 주가 걸치는 달은 마지막 두 주를 '마지막주' 하나로 합쳐 다섯 개로 */
+  if (weeks.length > 5){
+    weeks[4] = { start: weeks[4].start, end: weeks[weeks.length - 1].end };
+    weeks = weeks.slice(0, 5);
+  }
+  return weeks.map(function(w, i){
+    return { idx: i + 1, start: w.start, end: w.end, last: i === weeks.length - 1 };
+  });
 }
 function chunkIdxOf(ds, y, m0){
   var d = parseYmd(ds);
   if (d.getFullYear() !== y || d.getMonth() !== m0) return 0;
-  var day = d.getDate();
-  return day <= 28 ? Math.ceil(day / 7) : 5;
+  var chunks = monthChunks(y, m0);
+  for (var i = 0; i < chunks.length; i++){
+    if (ds >= chunks[i].start && ds <= chunks[i].end) return chunks[i].idx;
+  }
+  return 0;
 }
 function monthlyWeeksOf(ch){ return Array.isArray(ch.monthlyWeeks) ? ch.monthlyWeeks : []; }
 function monthlyInChunk(ch, c){
@@ -630,8 +664,9 @@ function thisWeekChores(){
   var mon = shownWeek()[0], chunk = weekChunk(mon), out = [];
   var wOrd = {}; (S.weekendOrder || []).forEach(function(id, i){ wOrd[id] = i; });
   var mOrd = {}; (S.monthlyOrder || []).forEach(function(id, i){ mOrd[id] = i + 10000; });
+  var fc = effCat();
   S.chores.forEach(function(ch, i){
-    if (filterCat && ch.catId !== filterCat) return;
+    if (fc && ch.catId !== fc) return;
     var kind = '';
     /* v8b — '이번 주' 탭은 주간 루틴 · 이번 주차 월간 루틴만 (일반 주기 항목 자동 끌어오기 제거) */
     if (ch.weekend) kind = 'weekend';
@@ -1198,11 +1233,12 @@ function importCode(){
 
 /* ---------- 렌더 공통 ---------- */
 function render(){
-  ['today', 'calendar', 'settings'].forEach(function(v){
+  ['today', 'plan', 'calendar', 'settings'].forEach(function(v){
     var el = document.getElementById('view-' + v);
     if (el) el.classList.toggle('on', v === view);
   });
   if (view === 'today') renderToday();
+  else if (view === 'plan') renderPlan();
   else if (view === 'calendar') renderCalendar();
   else renderSettings();
   renderTabs();
@@ -1216,22 +1252,28 @@ function renderTabs(){
   }
 }
 function switchView(v){
-  if (v !== 'today' && v !== 'calendar' && v !== 'settings') return;
-  var changed = v !== view;
+  if (['today', 'plan', 'calendar', 'settings'].indexOf(v) < 0) return;
+  if (v === view) return;
+  lastScope[view] = scope;
   view = v;
+  if (v === 'today' || v === 'plan') scope = lastScope[v] || (v === 'today' ? 'daily' : 'all');
+  selMode = false; selIds.clear();
   render();
-  if (changed) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
 /* ---------- 탭/칩 ---------- */
-function tabsHTML(){
-  var items = [['daily', '매일'], ['thisweek', '이번 주'], ['week', '주간'], ['month', '월간'], ['all', '전체']];
+var TODAY_TABS = [['daily', '매일'], ['thisweek', '이번 주']];
+var PLAN_TABS = [['daily', '매일'], ['week', '주간'], ['month', '월간'], ['all', '전체']];
+function tabsHTML(items){
   var h = '<div class="tabs" role="tablist">';
   items.forEach(function(x){
     h += '<button role="tab" aria-selected="' + (scope === x[0]) + '" class="' + (scope === x[0] ? 'on' : '') + '" data-act="scope" data-scope="' + x[0] + '">' + x[1] + '</button>';
   });
   return h + '</div>';
 }
+/* 카테고리 필터는 루틴 편성 전용 — 오늘 탭에서는 편성에서 남은 필터를 무시한다 */
+function effCat(){ return view === 'today' ? '' : filterCat; }
 function chipsHTML(){
   var h = '<div class="chips">';
   h += '<button class="' + (filterCat === '' ? 'on' : '') + '" data-act="filter" data-cat="">전체</button>';
@@ -1243,9 +1285,10 @@ function chipsHTML(){
 
 /* ---------- 오늘 탭 ---------- */
 function buildScopeSummary(sc){
+  var fc = effCat();
   if (sc === 'all') return buildTodayPlan();
   if (sc === 'daily'){
-    var dm0 = S.chores.filter(function(c){ return c.daily && (!filterCat || c.catId === filterCat); });
+    var dm0 = S.chores.filter(function(c){ return c.daily && (!fc || c.catId === fc); });
     var dd0 = dm0.filter(function(c){ return c.history.indexOf(todayStr()) >= 0; }).length;
     return { total: dm0.length, done: dd0, remaining: Math.max(0, dm0.length - dd0), percent: dm0.length ? Math.round(dd0 / dm0.length * 100) : 0, overdue: 0 };
   }
@@ -1262,13 +1305,13 @@ function buildScopeSummary(sc){
     var n = 0, dn = 0;
     S.chores.forEach(function(ch){
       if (!ch.weekend) return;
-      if (filterCat && ch.catId !== filterCat) return;
+      if (fc && ch.catId !== fc) return;
       n++;
       if (groupStatusOf(ch, 'weekend').done) dn++;
     });
     return { total: n, done: dn, remaining: Math.max(0, n - dn), percent: n ? Math.round(dn / n * 100) : 0, overdue: 0 };
   }
-  var members = S.chores.filter(function(c){ return c.monthly && (!filterCat || c.catId === filterCat); });
+  var members = S.chores.filter(function(c){ return c.monthly && (!fc || c.catId === fc); });
   var dm = members.filter(function(c){ return groupStatusOf(c, 'monthly').done; }).length;
   return { total: members.length, done: dm, remaining: Math.max(0, members.length - dm), percent: members.length ? Math.round(dm / members.length * 100) : 0, overdue: 0 };
 }
@@ -1331,8 +1374,7 @@ function bannerHTML(sum){
   h += '<div class="bhead"><div>';
   h += '<div class="eyebrow"><i></i>' + esc(eyebrow) + '</div>';
   h += '<h1>' + esc(title) + '</h1>';
-  h += '</div><div class="bact"><span class="bnote">' + esc(note) + '</span>';
-  h += '<button class="badd" data-act="addRoutine" aria-label="살림 추가">' + ico('plus', 15, '', 2.1) + '</button></div></div>';
+  h += '</div><div class="bact"><span class="bnote">' + esc(note) + '</span></div></div>';
   h += '<button class="overbar" data-act="overdue" aria-label="밀린 살림 보기">';
   h += '<div><div class="gl">' + label + '</div><div class="gnum"><b>' + sum.done + '</b><span>/' + sum.total + '</span></div></div>';
   h += '<div class="gmid"><div class="strip">' + strip + '</div><div class="gcap">' + esc(cap) + '</div></div>';
@@ -1383,22 +1425,31 @@ function metaOf(ch, st){
   parts.push(lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음');
   return parts.join(' · ');
 }
+function gripHTML(kind, id, icon){
+  return '<button class="grip" ' + kind + '="' + id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico(icon, 14, '', 2) + '</button>';
+}
+function whoSlotHTML(w){
+  var b = whoBadgeHTML(w);
+  return b || '<span class="wslot" aria-hidden="true"></span>';
+}
 function rowHTML(ch, opt){
   opt = opt || {};
   if (opt.sel) return selPickRowHTML(ch, opt.meta || metaOf(ch, dueState(ch)));
   var st = dueState(ch);
   var flag = rowFlag(ch, st);
   var meta = opt.meta || metaOf(ch, st);
-  var h = '<li class="row' + (st.done ? ' done' : '') + (ch.who ? ' hw' : '') + '"' + (opt.drag ? ' data-drag-id="' + ch.id + '" data-cat="' + ch.catId + '"' : (opt.slot ? ' data-id="' + ch.id + '"' : '')) + '>';
+  var h = '<li class="row g' + (st.done ? ' done' : '') + '"' + (opt.drag ? ' data-drag-id="' + ch.id + '" data-cat="' + ch.catId + '"' : (opt.slot ? ' data-id="' + ch.id + '"' : '')) + '>';
+  /* v10 — ⋮⋮ 손잡이는 어느 탭에서나 맨 왼쪽 */
+  if (opt.drag) h += gripHTML('data-drag', ch.id, 'gripDots');
+  else if (opt.slot) h += gripHTML('data-grip', ch.id, 'gripBars');
+  else if (opt.blk) h += gripHTML('data-blk', ch.id, 'gripDots');
+  else h += '<span class="grip" aria-hidden="true"></span>';
   h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (st.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (st.done ? 'true' : 'false') + '">';
   h += '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
   h += '<div class="tx">' + (flag ? '<i class="dotmark ' + flag + '" aria-hidden="true"></i>' : '');
   h += '<button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + esc(meta) + '</div></button></div>';
-  h += whoBadgeHTML(ch.who);
+  h += whoSlotHTML(ch.who);
   h += '<span class="st ' + st.tone + '">' + st.label + '</span>';
-  if (opt.drag) h += '<button class="grip" data-drag="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 15, '', 2) + '</button>';
-  else if (opt.slot) h += '<button class="grip" data-grip="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button>';
-  else if (opt.blk) h += '<button class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 15, '', 2) + '</button>';
   h += '</li>';
   return h;
 }
@@ -1408,59 +1459,66 @@ function selBtnHTML(){
 /* 선택 모드의 일반 행 (매일·전체 탭) — 항목을 누르면 선택/해제 */
 function selPickRowHTML(ch, meta){
   var sel = selIds.has(ch.id);
-  var h = '<li class="row nog' + (sel ? ' sel' : '') + '" data-act="selPick" data-id="' + ch.id + '">';
+  var h = '<li class="row g selrow' + (sel ? ' sel' : '') + '" data-act="selPick" data-id="' + ch.id + '">';
+  h += '<span class="grip" aria-hidden="true"></span>';
   h += '<span class="selcb' + (sel ? ' on' : '') + '" aria-hidden="true">' + (sel ? ico('check', 11, '', 3.2) : '') + '</span>';
   h += '<div class="tx"><div class="t">' + esc(ch.name) + '</div>' + (meta ? '<div class="m">' + esc(meta) + '</div>' : '') + '</div>';
-  h += whoBadgeHTML(ch.who);
+  h += whoSlotHTML(ch.who);
   return h + '</li>';
 }
-function catBandHTML(cat, i, items){
-  var due = perCatDue();
-  var doneN = items.filter(function(ch){ return dueState(ch).done; }).length;
-  var isFold = folded.has('cat:' + cat.id);
-  var tone = i % 2 === 0 ? '' : ' two';
-  var h = '<div class="band wkcathd' + tone + '">';
-  h += '<span class="ic">' + ico(catIcon(cat.id), 16, '', 1.8) + '</span>';
-  h += '<div class="cwrap"><div class="cname">' + esc(cat.name) + '</div>';
-  h += '<div class="cmeta">' + items.length + '개 중 ' + doneN + '개 완료</div></div>';
-  h += '<div class="cnum">';
-  if (due[cat.id]) h += '<span class="cnt' + (i % 2 ? ' b' : '') + '">오늘 ' + due[cat.id] + '</span>';
-  h += '<span class="cbtns">';
-  h += '<button class="cadd" data-act="addInCat" data-cat="' + cat.id + '" aria-label="' + esc(cat.name) + ' 살림 추가">' + ico('plus', 13, '', 2.2) + '</button>';
-  h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldCat" data-id="' + cat.id + '" aria-label="' + esc(cat.name) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button>';
-  h += '</span></div></div>';
-  if (!isFold){
-    if (items.length){
-      h += '<div class="wkstack" style="margin-top:7px">';
-      h += wkBlocksHTML(items, function(ch){
-        if (selMode) return selPickRowHTML(ch, metaOf(ch, dueState(ch)));
-        return rowHTML(ch, { drag: true });
-      });
-      h += '</div>';
-    } else {
-      h += '<div class="wkcard"><div class="emptylist" style="padding:16px 13px">아직 이 카테고리에 살림이 없어요 · 오른쪽 + 로 추가</div></div>';
-    }
-  }
-  h = '<div class="catblock wkcat" data-sheetcat="' + cat.id + '">' + h + '</div>';
-  return h;
+function catHeadHTML(cat, items, doneN, foldKey, o){
+  o = o || {};
+  var isFold = folded.has(foldKey);
+  var h = '<div class="cathead" data-act="foldKey" data-fkey="' + foldKey + '" role="button" tabindex="0" aria-expanded="' + (!isFold) + '">';
+  h += '<span class="cd" style="background:' + catColor(cat.id) + '"></span>';
+  h += '<span class="ct">' + esc(cat.name) + '</span>';
+  h += '<span class="cc">' + doneN + '/' + items.length + '</span>';
+  if (o.todayN) h += '<span class="cn">오늘 ' + o.todayN + '</span>';
+  h += '<span class="cfol' + (isFold ? ' folded' : '') + '">' + ico('chevDown', 13, '', 2.3) + '</span>';
+  return h + '</div>';
 }
 function allFeedHTML(){
-  var cats = S.cats.filter(function(c){ return !filterCat || c.id === filterCat; });
+  var fc = effCat();
+  var cats = S.cats.filter(function(c){ return !fc || c.id === fc; });
   var allFolded = S.cats.length > 0 && S.cats.every(function(c){ return folded.has('cat:' + c.id); });
+  var due = perCatDue();
   var h = '<div class="feedbar" style="justify-content:flex-end;gap:6px">';
   h += '<button class="toggleall" data-act="foldAll" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
   h += selBtnHTML();
   h += '</div>';
   if (!cats.length){
-    h += '<div class="emptybox"><b>' + (filterCat ? '이 카테고리에 살림이 없어요' : '아직 살림이 없어요') + '</b>오른쪽 + 로 첫 살림을 추가해 보세요.</div>';
+    h += '<div class="emptybox"><b>' + (effCat() ? '이 카테고리에 살림이 없어요' : '아직 살림이 없어요') + '</b>위의 <strong>+ 살림 추가</strong>로 첫 살림을 더해 보세요.</div>';
   }
-  cats.forEach(function(cat, i){ h += catBandHTML(cat, i, choresOfCat(cat.id)); });
+  cats.forEach(function(cat){
+    var items = choresOfCat(cat.id);
+    var doneN = items.filter(function(ch){ return dueState(ch).done; }).length;
+    var isFold = folded.has('cat:' + cat.id);
+    h += '<div class="catblock catsec" data-sheetcat="' + cat.id + '">';
+    h += catHeadHTML(cat, items, doneN, 'cat:' + cat.id, { todayN: due[cat.id] });
+    if (!isFold){
+      if (!items.length){
+        h += '<div class="catempty">아직 이 카테고리에 살림이 없어요 <button class="lnk" data-act="addInCat" data-cat="' + cat.id + '">+ 추가</button></div>';
+      } else {
+        h += '<div class="wkstack">';
+        h += wkBlocksHTML(items, function(ch){
+          if (selMode) return selPickRowHTML(ch, metaOf(ch, dueState(ch)));
+          return rowHTML(ch, { drag: true });
+        });
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+  });
   return h;
 }
 function dailyFeedHTML(){
-  var members = S.chores.filter(function(c){ return c.daily && (!filterCat || c.catId === filterCat); });
+  var fc = effCat();
+  var members = S.chores.filter(function(c){ return c.daily && (!fc || c.catId === fc); });
   if (!members.length){
-    return '<div class="emptybox"><b>매일 루틴이 아직 없어요</b>살림을 추가할 때 <b>매일 루틴</b>을 켜면 매일 탭에 모여요.<br><br><button class="btn primary sm" data-act="addDaily">매일 루틴 추가</button></div>';
+    return '<div class="emptybox"><b>매일 루틴이 아직 없어요</b>루틴 편성에서 살림을 더할 때 <strong>매일 루틴</strong>을 켜면 여기에 모여요.' +
+      (view === 'plan'
+        ? '<br><br><button class="btn primary sm" data-act="addDaily">매일 루틴 추가</button>'
+        : '<br><br><button class="btn ghost sm" data-act="goPlan" data-scope="daily">루틴 편성으로 가기</button>') + '</div>';
   }
   var doneN = members.filter(function(c){ return c.history.indexOf(todayStr()) >= 0; }).length;
   if (S.dailyOrder && S.dailyOrder.length) members = applyOrder(members, S.dailyOrder);
@@ -1482,9 +1540,10 @@ function dailyFeedHTML(){
   return h;
 }
 function weekFeedHTML(){
-  /* v8b — 주간 탭은 '주간 루틴' 스위치를 켠 항목만 (일반 주기 항목 자동 끌어오기 제거) */
-  var wm = S.chores.filter(function(c){ return c.weekend && (!filterCat || c.catId === filterCat); });
-  var cats = S.cats.filter(function(c){ return !filterCat || c.id === filterCat; });
+  /* 주간 탭은 '주간 루틴' 스위치를 켠 항목만 */
+  var fc = effCat();
+  var wm = S.chores.filter(function(c){ return c.weekend && (!fc || c.catId === fc); });
+  var cats = S.cats.filter(function(c){ return !fc || c.id === fc; });
   var groups = [];
   cats.forEach(function(cat){
     var list = wm.filter(function(c){ return c.catId === cat.id; });
@@ -1494,31 +1553,27 @@ function weekFeedHTML(){
     groups.push({ cat: cat, list: list });
   });
   if (!groups.length){
-    return '<div class="emptybox"><b>이번 주에 할 살림이 없어요</b>' + (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>을 켜면 여기에 카테고리별로 모여요.') + '</div>';
+    return '<div class="emptybox"><b>이번 주에 할 살림이 없어요</b>' + (effCat() ? '다른 카테고리를 골라 보세요.' : '살림을 더할 때 <strong>주간 루틴</strong>을 켜면 여기에 카테고리별로 모여요.') +
+      '<br><br><button class="btn primary sm" data-act="addWeekend">주간 루틴 추가</button></div>';
   }
   var allFolded = groups.every(function(g){ return folded.has('wcat:' + g.cat.id); });
   var h = '<div class="feedbar" style="justify-content:flex-end;gap:6px">';
   h += '<button class="toggleall" data-act="foldAllWeek" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
   h += selBtnHTML();
   h += '</div>';
-  groups.forEach(function(g, i){
+  groups.forEach(function(g){
     var cat = g.cat, list = g.list;
     var isFold = folded.has('wcat:' + cat.id);
     var doneN = list.filter(function(ch){ return groupStatusOf(ch, 'weekend').done; }).length;
-    var tone = i % 2 === 0 ? '' : ' two';
-    h += '<div class="wkcat">';
-    h += '<div class="band wkcathd' + tone + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
-    h += '<span class="ic">' + ico(catIcon(cat.id), 16, '', 1.8) + '</span>';
-    h += '<div class="cwrap"><div class="cname">' + esc(cat.name) + '</div><div class="cmeta">' + list.length + '개 중 ' + doneN + '개 완료</div></div>';
-    h += '<div class="cnum"><span class="cnt b">' + doneN + '/' + list.length + '</span>';
-    h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" aria-label="' + esc(cat.name) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button></div></div>';
+    h += '<div class="catsec">';
+    h += catHeadHTML(cat, list, doneN, 'wcat:' + cat.id);
     if (!isFold){
-      /* v8 — 이번 주에서 묶은 grp를 주간에서도 같은 흰 카드로 (단독은 개별 카드) */
       h += '<div class="wkstack" data-arr="weekendCatOrder" data-cat="' + cat.id + '">';
       h += wkBlocksHTML(list, function(ch){
         if (selMode) return selPickRowHTML(ch, '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'));
         var wdone = groupStatusOf(ch, 'weekend').done;
-        return wkItemRowHTML(ch, { done: wdone, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: wdone ? '이번 주 완료' : '이번 주', tone: wdone ? 'done' : 'week' });
+        var wdTxt = (ch.wd !== '' && WD_KO[parseInt(ch.wd, 10)]) ? WD_KO[parseInt(ch.wd, 10)] + '요일 · ' : '';
+        return wkItemRowHTML(ch, { done: wdone, meta: '주간 · ' + wdTxt + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: wdone ? '이번 주 완료' : '이번 주', tone: wdone ? 'done' : 'week' });
       });
       h += '</div>';
     }
@@ -1531,9 +1586,10 @@ function monthFeedHTML(){
   var now = new Date(), y = now.getFullYear(), m0 = now.getMonth();
   var chunks = monthChunks(y, m0);
   var curI = chunkIdxOf(todayStr(), y, m0);
-  var members = S.chores.filter(function(c){ return c.monthly && (!filterCat || c.catId === filterCat); });
+  var fc = effCat();
+  var members = S.chores.filter(function(c){ return c.monthly && (!fc || c.catId === fc); });
   if (!members.length){
-    return '<div class="emptybox"><b>이번 달 월간 루틴이 없어요</b>' + (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>월간 루틴</b>을 켜고 1~4주차나 매주를 고르면 여기에 주차별로 모여요.') +
+    return '<div class="emptybox"><b>이번 달 월간 루틴이 없어요</b>' + (effCat() ? '다른 카테고리를 골라 보세요.' : '살림을 더할 때 <strong>월간 루틴</strong>을 켜고 주차를 고르면 여기에 주차별로 모여요.') +
       '<br><br><button class="btn primary sm" data-act="addMonthly">월간 루틴 추가</button></div>';
   }
   var groups = chunks.map(function(c){
@@ -1548,35 +1604,26 @@ function monthFeedHTML(){
       if (hit && g.items.indexOf(ch) < 0) g.items.push(ch);
     });
   });
-  var allGroups = groups.concat([every]);
-  var activeGroups = allGroups.filter(function(g){ return g.items.length > 0; });
-  var allFolded = activeGroups.length > 0 && activeGroups.every(function(g){ return folded.has('mwk:' + g.key); });
+  var active = groups.concat([every]).filter(function(g){ return g.items.length > 0; });
+  var allFolded = active.length > 0 && active.every(function(g){ return folded.has('mwk:' + g.key); });
   var h = '<div class="feedbar" style="justify-content:flex-end;gap:6px">';
   h += '<button class="toggleall" data-act="foldAllMonth" data-mode="' + (allFolded ? 'open' : 'close') + '">' + (allFolded ? '▾ 모두 펼치기' : '▴ 모두 접기') + '</button>';
   h += selBtnHTML();
   h += '</div>';
-  allGroups.forEach(function(g){
-    if (!g.items.length) return;
+  active.forEach(function(g){
     var saved = (S.monthWeekOrder && S.monthWeekOrder[g.key]) || [];
     if (saved.length) g.items = applyOrder(g.items, saved);
   });
-  allGroups.forEach(function(g){
+  active.forEach(function(g){
     var doneN = g.items.filter(function(c){ return groupStatusOf(c, 'monthly').done; }).length;
     var isFold = folded.has('mwk:' + g.key);
     h += '<div class="mhead" data-act="foldKey" data-fkey="mwk:' + g.key + '" style="cursor:pointer"><span class="mt">' + g.title + '</span><span class="mr">' + g.rng + '</span>';
     if (g.cur) h += '<span class="todaytag">이번 주</span>';
     if (g.last) h += '<span class="todaytag lasttag">마지막</span>';
-    if (g.items.length){
-      h += '<span class="mcnt">' + doneN + '/' + g.items.length + '</span>';
-      h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="mwk:' + g.key + '" aria-label="' + esc(g.title) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button>';
-    }
+    h += '<span class="mcnt">' + doneN + '/' + g.items.length + '</span>';
+    h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="mwk:' + g.key + '" aria-label="' + esc(g.title) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button>';
     h += '</div>';
-    if (!g.items.length){
-      h += '<p class="mgempty">지정된 월간 루틴이 없어요</p>';
-      return;
-    }
     if (!isFold){
-      /* v8 — 이번 주에서 묶은 grp를 월간 주차 안에서도 같은 흰 카드로 */
       h += '<div class="wkstack" data-arr="monthWeekOrder" data-wk="' + g.key + '" style="margin-top:7px">';
       h += wkBlocksHTML(g.items, function(ch){
         if (selMode) return selPickRowHTML(ch, catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'));
@@ -1586,7 +1633,7 @@ function monthFeedHTML(){
       h += '</div>';
     }
   });
-  h += '<p class="plannote">체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요.</p>';
+  h += '<p class="plannote">주차는 월요일~일요일 기준이에요. 체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요.</p>';
   return h;
 }
 
@@ -1608,12 +1655,12 @@ function weekBarHTML(){
   h += '</div>';
   return h;
 }
-function weekKindBadgeHTML(it){
+function weekKindMeta(it){
   if (!it) return '';
-  if (it.kind === 'weekend') return '<span class="kindpill wk">주간 루틴</span>';
+  if (it.kind === 'weekend') return '주간 루틴';
   if (it.kind === 'monthly'){
     var c = weekChunk(shownWeek()[0]);
-    return '<span class="kindpill mo">' + (c ? '월간 · ' + c.idx + '주차' : '월간 루틴') + '</span>';
+    return c ? '월간 · ' + c.idx + '주차' : '월간 루틴';
   }
   return '';
 }
@@ -1621,29 +1668,30 @@ function wkRowHTML(it, mon, to){
   var ch = it.ch, done = doneInRange(ch, mon, to);
   var isCur = weekShift === 0;
   var sel = selMode && selIds.has(ch.id);
-  var h = '<li class="row wkrow' + (selMode ? ' nog' : ' g') + (done ? ' done' : '') + (sel ? ' sel' : '') + (isCur ? '' : ' readonly') + (ch.who ? ' hw' : '') + '" data-id="' + ch.id + '"' + (selMode ? ' data-act="selPick"' : '') + '>';
+  var h = '<li class="row wkrow g' + (done ? ' done' : '') + (sel ? ' sel' : '') + (isCur ? '' : ' readonly') + '" data-id="' + ch.id + '"' + (selMode ? ' data-act="selPick"' : '') + '>';
   if (selMode){
+    h += '<span class="grip" aria-hidden="true"></span>';
     h += '<span class="selcb' + (sel ? ' on' : '') + '" aria-hidden="true">' + (sel ? ico('check', 11, '', 3.2) : '') + '</span>';
     h += '<div class="tx"><div class="t">' + esc(ch.name) + '</div></div>';
+    h += whoSlotHTML(ch.who);
   } else {
-    /* v8 — 왼쪽 ⋮⋮ 손잡이를 잡고 끌어 순서 바꾸기 (같은 요일/카드 안) */
-    if (isCur) h += '<button class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 14, '', 2) + '</button>';
+    if (isCur) h += gripHTML('data-blk', ch.id, 'gripDots');
     else h += '<span class="grip" aria-hidden="true"></span>';
     h += '<button class="cb" data-act="wkToggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
-    var kbadge = weekKindBadgeHTML(it);
-    h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (kbadge ? '<div class="km">' + kbadge + '</div>' : '') + '</button></div>';
+    var kmeta = weekKindMeta(it);
+    h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (kmeta ? '<div class="m">' + esc(kmeta) + '</div>' : '') + '</button></div>';
+    h += whoSlotHTML(ch.who);
   }
-  h += whoBadgeHTML(ch.who);
   return h + '</li>';
 }
 /* 이번 주 · 주간 · 월간에서 같이 쓰는 항목 행 (왼쪽 ⋮⋮ 드래그 손잡이 + 메타/상태) */
 function wkItemRowHTML(ch, o){
   o = o || {};
-  var h = '<li class="row wkrow g' + (ch.who ? ' hw' : '') + (o.label ? ' lb' : '') + (o.done ? ' done' : '') + '" data-id="' + ch.id + '">';
-  h += '<button class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 14, '', 2) + '</button>';
+  var h = '<li class="row wkrow g' + (o.done ? ' done' : '') + '" data-id="' + ch.id + '">';
+  h += gripHTML('data-blk', ch.id, 'gripDots');
   h += '<button class="cb" data-act="' + (o.act || 'toggle') + '" data-id="' + ch.id + '" aria-label="' + (o.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (o.done ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
   h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (o.meta ? '<div class="m">' + esc(o.meta) + '</div>' : '') + '</button></div>';
-  h += whoBadgeHTML(ch.who);
+  h += whoSlotHTML(ch.who);
   if (o.label) h += '<span class="st ' + o.tone + '">' + esc(o.label) + '</span>';
   return h + '</li>';
 }
@@ -1696,8 +1744,8 @@ function weekDaysHTML(){
   var secs = weekSections();
   if (!secs.length){
     return '<div class="emptybox"><b>' + weekShownLabel() + '에 할 살림이 없어요</b>' +
-      (filterCat ? '다른 카테고리를 골라 보세요.' : '살림을 추가할 때 <b>주간 루틴</b>을 켜거나 <b>월간 루틴</b>을 켜면, 이 주에 할 살림이 요일별로 모여요.') +
-      '<br><br><button class="btn primary sm" data-act="addRoutine">살림 추가</button></div>';
+      (effCat() ? '다른 카테고리를 골라 보세요.' : '루틴 편성에서 <strong>주간 루틴</strong>을 켜거나 <strong>월간 루틴</strong>의 주차를 정하면, 이 주에 할 살림이 요일별로 모여요.') +
+      '<br><br><button class="btn ghost sm" data-act="goPlan" data-scope="week">루틴 편성으로 가기</button></div>';
   }
   var h = '';
   secs.forEach(function(sec){
@@ -1729,22 +1777,39 @@ function renderToday(){
   if (!el || !S) return;
   var sum = buildScopeSummary(scope);
   var h = bannerHTML(sum);
-  h += tabsHTML();
-  h += chipsHTML();
+  h += tabsHTML(TODAY_TABS);
+  /* 오늘 탭에는 카테고리 필터 칩을 두지 않아요 (루틴 편성 전용) */
   if (scope === 'thisweek') h += weekBarHTML();
   h += '<div class="feed">';
-  if (scope === 'all') h += allFeedHTML();
-  else if (scope === 'daily') h += dailyFeedHTML();
-  else if (scope === 'thisweek') h += weekDaysHTML();
-  else if (scope === 'week') h += weekFeedHTML();
-  else h += monthFeedHTML();
-  if (scope === 'all' && sum.complete && sum.total > 0){
-    h += '<div class="sheet"><div class="band"><span class="ic">' + ico('check', 15, '', 2.4) + '</span>';
-    h += '<div class="cwrap"><div class="cname" style="font-size:13.5px">오늘 살림 끝</div><div class="cmeta">' + sum.total + '개 모두 끝냈어요 · 수고했어요</div></div></div></div>';
-  }
+  h += (scope === 'thisweek') ? weekDaysHTML() : dailyFeedHTML();
+  h += doneNoteHTML(sum);
   h += '</div>';
   if (selMode) h += selBarHTML();
   h += '<p class="footnote">가족 공유를 켜지 않으면 데이터는 이 기기에만 저장됩니다.</p>';
+  el.innerHTML = h;
+}
+function doneNoteHTML(sum){
+  if (!sum || !sum.total || sum.done < sum.total) return '';
+  return '<div class="donenote">' + ico('check', 14, '', 2.6) + '<span>' + (scope === 'daily' ? '오늘 매일 살림 끝' : '이번 주 살림 끝') + ' · ' + sum.total + '개 모두 끝냈어요</span></div>';
+}
+/* 루틴 편성 — 실행과 분리된 설계 화면 */
+function renderPlan(){
+  var el = document.getElementById('view-plan');
+  if (!el || !S) return;
+  var h = '<header class="phead"><div class="eyebrow"><i></i>ROUTINE PLANNER</div>';
+  h += '<div class="phrow"><h1>루틴 편성</h1>';
+  h += '<button class="padd" data-act="addRoutine">' + ico('plus', 13, '', 2.3) + ' 살림 추가</button></div>';
+  h += '<p class="psub">' + S.chores.length + '개 살림 · ' + S.cats.length + '개 카테고리 · 요일과 담당자를 정해요</p></header>';
+  h += tabsHTML(PLAN_TABS);
+  h += chipsHTML();
+  h += '<div class="feed">';
+  if (scope === 'week') h += weekFeedHTML();
+  else if (scope === 'month') h += monthFeedHTML();
+  else if (scope === 'all') h += allFeedHTML();
+  else h += dailyFeedHTML();
+  h += '</div>';
+  if (selMode) h += selBarHTML();
+  h += '<p class="footnote">여기서 정한 매일 · 주간 · 월간 루틴이 <b>오늘</b> 탭에 모여요.</p>';
   el.innerHTML = h;
 }
 
@@ -1915,21 +1980,6 @@ function renderSettings(){
   h += '<p class="note">SQL 안의 <b>우리집</b> 을 실제 방 코드로 바꾸면 그 방만 열립니다. 방 코드를 바꾸면 SQL도 같이 고쳐 주세요.</p>';
   h += '<p class="note">※ anon key는 이 페이지 소스에 그대로 담깁니다. 페이지 주소를 아는 사람은 데이터에 접근할 수 있으니, 가족만 쓰는 주소로 두고 집안일 외 민감한 정보는 적지 마세요.</p>';
   h += '</details>';
-  h += '</section>';
-
-  h += '<section class="block">';
-  h += '<div class="bh"><span class="bt">루틴 관리</span><span class="pill" style="margin-left:auto">' + S.cats.length + '개 묶음 · ' + S.chores.length + '개 살림</span></div>';
-  S.cats.forEach(function(c, i){
-    var n = choresOfCat(c.id).length;
-    h += '<button class="catrow" data-act="openCat" data-id="' + c.id + '"><span class="catdot" style="background:' + catColor(c.id) + '"></span>';
-    h += '<span class="cn">' + esc(c.name) + '</span><span class="cc">' + n + '개</span>';
-    h += '<span style="display:flex;align-items:center;gap:0;margin-right:2px">';
-    h += '<span class="tool" role="button" tabindex="0" data-act="catUp" data-id="' + c.id + '"' + (i === 0 ? ' aria-disabled="true" style="opacity:.3"' : '') + ' aria-label="카테고리 위로">' + ico('chevUp', 12) + '</span>';
-    h += '<span class="tool" role="button" tabindex="0" data-act="catDn" data-id="' + c.id + '"' + (i === S.cats.length - 1 ? ' aria-disabled="true" style="opacity:.3"' : '') + ' aria-label="카테고리 아래로">' + ico('chevDown', 12) + '</span>';
-    h += '</span>';
-    h += ico('chevRight', 15, 'arrow') + '</button>';
-  });
-  h += '<button class="addline" data-act="addCat">' + ico('plus', 13) + ' 카테고리 추가</button>';
   h += '</section>';
 
   h += '<section class="block">';
@@ -2147,7 +2197,7 @@ function monthPickHTML(ws, act, id){
     var on = d[0] === 'every' ? every : ws.indexOf(d[0]) >= 0;
     h += '<button type="button" class="wkchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-week="' + d[0] + '"' + (id ? ' data-id="' + id + '"' : '') + '>' + d[1] + '</button>';
   });
-  h += '</div><p class="hint">여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, <b>마지막주</b>는 29일 이후예요.</p></div>';
+  h += '</div><p class="hint">여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, 주차는 <b>월요일~일요일</b> 기준이에요.</p></div>';
   return h;
 }
 function syncNewWeekChips(){
@@ -2683,6 +2733,17 @@ document.addEventListener('click', function(e){
     case 'addRoutine': openAddRoutine(); break;
     case 'addDaily': openAddRoutine(null, 'daily'); break;
     case 'addMonthly': openAddRoutine(null, 'monthly'); break;
+    case 'addWeekend': openAddRoutine(null, 'weekend'); break;
+    case 'goPlan': {
+      var gs = t.getAttribute('data-scope') || 'all';
+      if (PLAN_TABS.map(function(x){ return x[0]; }).indexOf(gs) < 0) gs = 'all';
+      lastScope[view] = scope;
+      view = 'plan';
+      scope = gs; lastScope.plan = gs;
+      selMode = false; selIds.clear();
+      render(); window.scrollTo(0, 0);
+      break;
+    }
     case 'addInCat': openAddRoutine(t.getAttribute('data-cat')); break;
     case 'newWeek': {
       var nw = t.getAttribute('data-week');
