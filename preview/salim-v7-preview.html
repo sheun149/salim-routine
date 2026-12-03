@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>살림루틴 v7 시안 · 담당자 · 주간/월간 통합 · 그룹화</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --bg:#FBF8F3;
+    --surface:#FFFFFF;
+    --surface-2:#F4EFE6;
+    --line:#EBE4D6;
+    --ink:#2C261F;
+    --muted:#877C6D;
+    --accent:#2E6F5E;
+    --accent-soft:#E7F2EE;
+    --husband:#2F629E;
+    --husband-soft:#EAF1FA;
+    --both:#A86A1E;
+    --both-soft:#FBF1E1;
+    --month:#7B4FA3;
+    --month-soft:#F3ECF9;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:#EFECE6;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);}
+  .phone{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;padding-bottom:84px;}
+  .top{padding:16px 18px 10px;background:var(--bg);position:sticky;top:0;z-index:10;}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:6px;}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .title-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px;}
+  h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.02em;}
+  .week-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
+  .seg-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;background:var(--surface-2);padding:4px;border-radius:12px;}
+  .seg-tab{text-align:center;padding:7px 0;font-size:12.5px;font-weight:700;border-radius:9px;color:var(--muted);}
+  .seg-tab.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(44,38,31,.08);}
+
+  /* View controls */
+  .controls{padding:4px 18px 10px;display:flex;flex-direction:column;gap:8px;}
+  .view-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);padding:4px;border-radius:11px;}
+  .vbtn{border:0;background:transparent;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;}
+  .vbtn.on{background:var(--accent);color:#fff;}
+  .filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;}
+  .fchip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;}
+  .fchip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+
+  /* Summary banner */
+  .summary{margin:0 18px 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;}
+  .summary b{color:var(--accent);font-weight:800;}
+  .summary .right{color:var(--muted);font-size:12px;}
+
+  /* Cards & Groups */
+  .list{padding:0 18px;display:flex;flex-direction:column;gap:12px;}
+  .gcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .ghead{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:#FCFBF8;border-bottom:1px solid var(--line);cursor:pointer;}
+  .gtitle{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;}
+  .gemoji{font-size:16px;}
+  .gsub{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:2px;}
+  .gcount{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;}
+
+  .row{padding:11px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #F3EFE7;cursor:pointer;}
+  .row:last-child{border-bottom:0;}
+  .chk{width:21px;height:21px;border-radius:7px;border:2px solid #CFC6B7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;}
+  .chk.done{background:var(--accent);border-color:var(--accent);}
+  .rmain{flex:1;min-width:0;}
+  .rname{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+  .rname.done{text-decoration:line-through;color:var(--muted);}
+  .rmeta{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;}
+  .tag-m{font-size:10.5px;font-weight:700;color:var(--month);background:var(--month-soft);padding:2px 6px;border-radius:5px;}
+  .tag-w{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--surface-2);padding:2px 6px;border-radius:5px;}
+  .tag-day{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:5px;}
+  .tag-day.unset{color:#9E9282;background:#F5F2EC;}
+
+  /* Assignee pill right next to item */
+  .who{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;flex-shrink:0;}
+  .who.me{background:var(--accent-soft);color:var(--accent);}
+  .who.hb{background:var(--husband-soft);color:var(--husband);}
+  .who.both{background:var(--both-soft);color:var(--both);}
+
+  /* Day view strip */
+  .day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 18px 12px;}
+  .dcell{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:7px 2px;text-align:center;cursor:pointer;}
+  .dcell.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .dcell .dl{font-size:12px;font-weight:800;}
+  .dcell .dc{font-size:10px;margin-top:2px;opacity:.8;}
+
+  /* Bottom Sheet */
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(44,38,31,.38);z-index:30;display:none;align-items:flex-end;justify-content:center;}
+  .sheet-backdrop.open{display:flex;}
+  .sheet{width:100%;max-width:390px;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px 26px;box-shadow:0 -8px 30px rgba(0,0,0,.15);}
+  .s-handle{width:38px;height:4px;background:#D8D0C3;border-radius:99px;margin:0 auto 12px;}
+  .s-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .s-head h2{margin:0;font-size:17px;font-weight:800;}
+  .s-close{border:0;background:var(--surface-2);width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;}
+  .field{margin-bottom:14px;}
+  .flabel{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;display:block;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{border:1px solid var(--line);background:var(--surface);padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;}
+  .chip.on{border-color:var(--accent);background:var(--accent);color:#fff;}
+  .chip.hb.on{border-color:var(--husband);background:var(--husband);color:#fff;}
+  .chip.both.on{border-color:var(--both);background:var(--both);color:#fff;}
+  .day-chips{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .dchip{border:1px solid var(--line);background:var(--surface);padding:8px 0;border-radius:9px;font-size:12px;font-weight:700;text-align:center;cursor:pointer;}
+  .dchip.on{border-color:var(--accent);background:var(--accent);color:#fff;}
+  .save-btn{width:100%;border:0;background:var(--accent);color:#fff;padding:13px;border-radius:13px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:4px;}
+
+  /* Bottom Nav */
+  .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0 14px;z-index:20;}
+  .bitem{text-align:center;font-size:11px;font-weight:700;color:var(--muted);}
+  .bitem.on{color:var(--accent);}
+  .bitem .bi{font-size:18px;display:block;margin-bottom:2px;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="eyebrow"><span class="dot"></span>SALIM ROUTINE · V7 시안</div>
+    <div class="title-row">
+      <h1>12월 1주차 할 일</h1>
+      <button class="week-pill" onclick="toggleWeek()">1주차 (12/1~7) ▾</button>
+    </div>
+    <div class="seg-tabs">
+      <div class="seg-tab">매일</div>
+      <div class="seg-tab on">주간</div>
+      <div class="seg-tab">월간</div>
+      <div class="seg-tab">전체</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="view-switch">
+      <button id="btnGroup" class="vbtn on" onclick="setMode('group')">📦 한 번에 묶어 보기</button>
+      <button id="btnDay" class="vbtn" onclick="setMode('day')">📅 요일별로 보기</button>
+    </div>
+    <div class="filter-row">
+      <button class="fchip on" onclick="setWho('all',this)">전체 (9)</button>
+      <button class="fchip" onclick="setWho('me',this)">나 (4)</button>
+      <button class="fchip" onclick="setWho('hb',this)">남편 (3)</button>
+      <button class="fchip" onclick="setWho('both',this)">함께 (2)</button>
+    </div>
+  </div>
+
+  <div class="summary">
+    <span>주간 6개 + <b>1주차 월간 3개</b> 모았어요</span>
+    <span class="right">완료 3 / 9</span>
+  </div>
+
+  <div id="dayStrip" class="day-strip" style="display:none;"></div>
+  <div id="listArea" class="list"></div>
+
+  <div class="bnav">
+    <div class="bitem on"><span class="bi">✓</span>오늘 · 루틴</div>
+    <div class="bitem"><span class="bi">📅</span>달력 · 통계</div>
+    <div class="bitem"><span class="bi">⚙</span>연동 · 설정</div>
+  </div>
+</div>
+
+<!-- Edit / Assign Sheet -->
+<div id="sheetBackdrop" class="sheet-backdrop" onclick="closeSheet(event)">
+  <div class="sheet" onclick="event.stopPropagation()">
+    <div class="s-handle"></div>
+    <div class="s-head">
+      <h2 id="sTitle">항목 설정</h2>
+      <button class="s-close" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="field">
+      <span class="flabel">담당자 지정</span>
+      <div class="chips" id="sWho">
+        <span class="chip on" data-w="me" onclick="pickWho('me')">나</span>
+        <span class="chip hb" data-w="hb" onclick="pickWho('hb')">남편</span>
+        <span class="chip both" data-w="both" onclick="pickWho('both')">함께</span>
+      </div>
+    </div>
+    <div class="field">
+      <span class="flabel">이번 주 할 요일</span>
+      <div class="day-chips" id="sDays"></div>
+    </div>
+    <div class="field">
+      <span class="flabel">한 번에 처리할 묶음</span>
+      <div class="chips" id="sGroup"></div>
+    </div>
+    <button class="save-btn" onclick="saveSheet()">적용하기</button>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  { id:'laundry', emoji:'🫧', name:'세탁 · 침구 몰아치기', sub:'세탁기 돌릴 때 한 번에' },
+  { id:'bath', emoji:'🚿', name:'욕실 · 물청소 한 번에', sub:'물기·세제 쓸 때 같이' },
+  { id:'trash', emoji:'🗑️', name:'쓰레기 · 현관 돌기', sub:'외출/퇴근 동선에' },
+  { id:'kitchen', emoji:'🍳', name:'주방 딥클린', sub:'주말에 싹 정리' }
+];
+const DAYS = ['월','화','수','목','금','토','일'];
+const ITEMS = [
+  { id:1, name:'침구·베개커버 교체', freq:'주간', group:'laundry', day:'토', who:'me', done:true },
+  { id:2, name:'고양이 방석·담요 빨래', freq:'월간 · 1주차', group:'laundry', day:'토', who:'me', done:false },
+  { id:3, name:'세탁기 통세척', freq:'월간 · 1주차', group:'laundry', day:'일', who:'hb', done:false },
+  { id:4, name:'욕실 배수구·타일 솔질', freq:'주간', group:'bath', day:'토', who:'hb', done:true },
+  { id:5, name:'거울·세면대 물때 닦기', freq:'주간', group:'bath', day:'수', who:'me', done:true },
+  { id:6, name:'칫솔·샤워타월 삶기/교체', freq:'월간 · 1주차', group:'bath', day:'미지정', who:'both', done:false },
+  { id:7, name:'분리수거 · 음식물 비우기', freq:'주간', group:'trash', day:'화', who:'hb', done:false },
+  { id:8, name:'현관 먼지 쓸기 · 신발장 정리', freq:'주간', group:'trash', day:'목', who:'me', done:false },
+  { id:9, name:'냉장고 유통기한 정리', freq:'주간', group:'kitchen', day:'일', who:'both', done:false }
+];
+
+let mode = 'group';
+let whoFilter = 'all';
+let dayFilter = '전체';
+let editing = null;
+let tmpWho = 'me', tmpDay = '토', tmpGroup = 'laundry';
+
+function whoBadge(w){
+  if(w==='me') return '<span class="who me">나</span>';
+  if(w==='hb') return '<span class="who hb">남편</span>';
+  return '<span class="who both">함께</span>';
+}
+
+function render(){
+  const ds = document.getElementById('dayStrip');
+  if(mode==='day'){
+    ds.style.display='grid';
+    ds.innerHTML = DAYS.map(d=>{
+      const cnt = ITEMS.filter(x=>x.day===d && (whoFilter==='all'||x.who===whoFilter)).length;
+      return `<div class="dcell ${dayFilter===d?'on':''}" onclick="pickDayFilter('${d}')"><div class="dl">${d}</div><div class="dc">${cnt}건</div></div>`;
+    }).join('');
+  } else {
+    ds.style.display='none';
+  }
+
+  const list = document.getElementById('listArea');
+  const filtered = ITEMS.filter(x => whoFilter==='all' || x.who===whoFilter);
+
+  if(mode==='group'){
+    list.innerHTML = GROUPS.map(g=>{
+      const rows = filtered.filter(x=>x.group===g.id);
+      if(!rows.length) return '';
+      const doneN = rows.filter(r=>r.done).length;
+      return `<div class="gcard">
+        <div class="ghead">
+          <div class="gtitle"><span class="gemoji">${g.emoji}</span>${g.name}<span class="gsub">· ${g.sub}</span></div>
+          <span class="gcount">${doneN}/${rows.length}</span>
+        </div>
+        ${rows.map(r=>rowHTML(r)).join('')}
+      </div>`;
+    }).join('');
+  } else {
+    const order = dayFilter==='전체' ? [...DAYS, '미지정'] : [dayFilter];
+    list.innerHTML = order.map(d=>{
+      const rows = filtered.filter(x=>x.day===d);
+      if(!rows.length) return '';
+      const doneN = rows.filter(r=>r.done).length;
+      return `<div class="gcard">
+        <div class="ghead">
+          <div class="gtitle"><span class="gemoji">${d==='미지정'?'📌':'📅'}</span>${d==='미지정'?'요일 미지정 (눌러서 배정)':d+'요일 할 일'}</div>
+          <span class="gcount">${doneN}/${rows.length}</span>
+        </div>
+        ${rows.map(r=>rowHTML(r, true)).join('')}
+      </div>`;
+    }).join('');
+  }
+}
+
+function rowHTML(r, showGroup){
+  const isMonth = r.freq.includes('월간');
+  const g = GROUPS.find(x=>x.id===r.group);
+  return `<div class="row" onclick="openSheet(${r.id})">
+    <div class="chk ${r.done?'done':''}" onclick="toggleDone(event,${r.id})">${r.done?'✓':''}</div>
+    <div class="rmain">
+      <div class="rname ${r.done?'done':''}">${r.name}</div>
+      <div class="rmeta">
+        <span class="${isMonth?'tag-m':'tag-w'}">${r.freq}</span>
+        ${showGroup?`<span class="tag-w">${g.emoji} ${g.name.split('·')[0].trim()}</span>`:`<span class="tag-day ${r.day==='미지정'?'unset':''}">${r.day==='미지정'?'요일 미지정':r.day+'요일'}</span>`}
+      </div>
+    </div>
+    ${whoBadge(r.who)}
+  </div>`;
+}
+
+function toggleDone(e,id){
+  e.stopPropagation();
+  const it = ITEMS.find(x=>x.id===id);
+  it.done = !it.done;
+  render();
+}
+function setMode(m){
+  mode = m;
+  dayFilter = '전체';
+  document.getElementById('btnGroup').classList.toggle('on', m==='group');
+  document.getElementById('btnDay').classList.toggle('on', m==='day');
+  render();
+}
+function setWho(w,el){
+  whoFilter = w;
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  render();
+}
+function pickDayFilter(d){
+  dayFilter = (dayFilter===d) ? '전체' : d;
+  render();
+}
+function openSheet(id){
+  editing = ITEMS.find(x=>x.id===id);
+  tmpWho = editing.who; tmpDay = editing.day; tmpGroup = editing.group;
+  document.getElementById('sTitle').textContent = editing.name;
+  syncSheet();
+  document.getElementById('sheetBackdrop').classList.add('open');
+}
+function syncSheet(){
+  document.querySelectorAll('#sWho .chip').forEach(c=>c.classList.toggle('on', c.dataset.w===tmpWho));
+  document.getElementById('sDays').innerHTML = DAYS.map(d=>`<div class="dchip ${tmpDay===d?'on':''}" onclick="tmpDay='${d}';syncSheet()">${d}</div>`).join('');
+  document.getElementById('sGroup').innerHTML = GROUPS.map(g=>`<span class="chip ${tmpGroup===g.id?'on':''}" onclick="tmpGroup='${g.id}';syncSheet()">${g.emoji} ${g.name.split('·')[0].trim()}</span>`).join('');
+}
+function pickWho(w){ tmpWho=w; syncSheet(); }
+function saveSheet(){
+  if(editing){ editing.who=tmpWho; editing.day=tmpDay; editing.group=tmpGroup; }
+  closeSheet(); render();
+}
+function closeSheet(){ document.getElementById('sheetBackdrop').classList.remove('open'); }
+render();
+
+// URL hash support for direct capture of states
+if(location.hash==='#day'){ setMode('day'); }
+if(location.hash==='#sheet'){ openSheet(6); }
+</script>
+</body>
+</html>
