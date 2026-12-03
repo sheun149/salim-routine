@@ -83,27 +83,27 @@ main{padding-bottom:calc(104px + var(--sb))}
 .overbar .gright .l3{font-size:11.5px;font-weight:800;color:var(--clay);letter-spacing:-0.03em;margin-top:1px}
 
 /* ═══════════════ 4탭 · 칩 ═══════════════ */
-.tabs{margin:16px 15px 0;display:flex;gap:3px;background:var(--cream);border-radius:13px;padding:3px}
+.tabs{margin:10px 15px 0;display:flex;gap:3px;background:var(--cream);border-radius:13px;padding:3px}
 .tabs button{flex:1;border:0;font-family:inherit;font-size:11.6px;font-weight:600;letter-spacing:-0.03em;color:#9C8B74;background:transparent;border-radius:10px;padding:7px 0;white-space:nowrap}
 .tabs button.on{background:#FFFFFF;color:var(--sage);font-weight:800;box-shadow:0 2px 5px -2px rgba(96,72,44,.35)}
-.chips{display:flex;gap:6px;padding:12px 15px 0;font-size:10.5px;font-weight:600;color:#A89680;overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;gap:6px;padding:7px 15px 0;font-size:10.5px;font-weight:600;color:#A89680;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{border-radius:999px;padding:4.5px 10px;letter-spacing:-0.01em;border:1px solid #F0E7D8;background:rgba(255,255,255,.72);white-space:nowrap;color:#A89680;font-size:10.5px;font-weight:600;flex:none}
 .chips button.on{background:#F6E9DF;border-color:var(--clay-line);color:#B2673F;font-weight:800}
 
 /* ═══════════════ 이번 주 탭 (월~일) ═══════════════ */
-.wknav{display:flex;align-items:center;gap:4px;margin:12px 15px 0;background:#fff;border:1px solid #EFE4D2;border-radius:13px;padding:4px 5px;box-shadow:0 1px 2px rgba(96,72,44,.05)}
+.wknav{display:flex;align-items:center;gap:4px;margin:7px 15px 0;background:#fff;border:1px solid #EFE4D2;border-radius:13px;padding:4px 5px;box-shadow:0 1px 2px rgba(96,72,44,.05)}
 .wknav .wknbtn{width:30px;height:30px;border-radius:9px;color:#8C7250;display:grid;place-items:center;flex:none}
 .wknav .wknbtn:active{background:#FBF6ED}
 .wklab{flex:1;text-align:center;font-size:11.4px;font-weight:800;color:#3B2D1D;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wklab b{color:#B2673F;font-weight:800;margin-left:5px;font-size:10.4px}
-.wktop{display:flex;align-items:center;gap:6px;margin:10px 15px 0}
+.wktop{display:flex;align-items:center;gap:6px;margin:6px 15px 0}
 .wkinfo{font-size:10.4px;font-weight:700;color:#A89680;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .wktop .toggleall{margin-left:auto;padding:5px 9px;font-size:10px}
 .selbtn{display:inline-flex;align-items:center;gap:3px;border:1px solid #EBDCC6;background:#fff;color:#7A6446;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:-0.015em;flex:none;white-space:nowrap;box-shadow:0 1px 2px rgba(96,72,44,.06)}
 .selbtn.on{background:var(--sage);border-color:var(--sage);color:#fff}
-.wkday{margin-top:13px}
-.wkday:first-child{margin-top:3px}
+.wkday{margin-top:10px}
+.wkday:first-child{margin-top:0}
 .wkhead{display:flex;align-items:center;gap:6px;width:100%;padding:0 3px 7px;text-align:left;background:none;border:0;color:inherit}
 .wkhead .wktitle{font-size:13px;font-weight:800;color:#33291D;letter-spacing:-0.02em;display:flex;align-items:center;gap:5px}
 .wkhead .wkcnt{font-size:10.2px;font-weight:700;color:#AC9B85;font-variant-numeric:tabular-nums}
@@ -113,9 +113,9 @@ main{padding-bottom:calc(104px + var(--sb))}
 .wkcard{background:#fff;border:1px solid #EBE4D6;border-radius:14px;overflow:hidden;margin-bottom:7px}
 .wkcard:last-child{margin-bottom:0}
 .wklist{list-style:none;padding:0 13px;margin:0}
-.grp-b2{position:relative;background:#FCFDFC;border:1px solid #DCE8E3;border-radius:14px;padding:0 13px 0 21px;margin-bottom:7px;overflow:hidden}
-.grp-b2:last-child{margin-bottom:0}
-.grp-b2::before{content:'';position:absolute;left:9px;top:11px;bottom:11px;width:4px;border-radius:99px;background:#78B3A2}
+/* v8: 묶인 항목도 일반 항목과 똑같은 흰색 카드 하나 (선·색 없음) */
+.grpcard{background:#FFFFFF;border:1px solid #EBE4D6;border-radius:14px;margin-bottom:7px;overflow:hidden}
+.grpcard:last-child{margin-bottom:0}
 .wkrow{grid-template-columns:23px minmax(0,1fr) auto;min-height:44px;padding:8px 0;border-top:1px dashed var(--hair)}
 .wklist li.wkrow:first-child{border-top:0}
 .wkrow .t{font-size:13.4px}
@@ -137,7 +137,7 @@ main{padding-bottom:calc(104px + var(--sb))}
 
 /* ═══════════════ 피드 · 카테고리 시트 ═══════════════ */
 .feed{padding:0 15px}
-.sheet{background:var(--card);border-radius:24px;margin-top:14px;overflow:hidden;box-shadow:var(--sheet-sh)}
+.sheet{background:var(--card);border-radius:24px;margin-top:8px;overflow:hidden;box-shadow:var(--sheet-sh)}
 .band{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--band)}
 .band.two{background:var(--band2);padding-top:13px;border-top:1px solid rgba(240,231,216,.9)}
 .ic{width:28px;height:28px;border-radius:9px;background:#F4E9D9;display:grid;place-items:center;color:#A5763F;flex:none}
@@ -183,7 +183,7 @@ ul.list li.row:first-child{border-top:0}
 .grip{width:16px;height:32px;border:0;background:none;color:#D9CCB9;display:flex;align-items:center;justify-content:center;padding:0;flex:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:6px}
 .grip:active{color:var(--sage);background:var(--sage-soft)}
 /* 전체 탭 — 펼치기·접기 · 순서 안내 */
-.feedbar{display:flex;align-items:center;gap:8px;margin:13px 2px 0}
+.feedbar{display:flex;align-items:center;gap:8px;margin:7px 2px 0}
 .ordnote{display:inline-flex;align-items:center;gap:4px;font-size:9.6px;font-weight:700;color:#71804E;background:var(--sage-soft);border-radius:999px;padding:4px 8px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toggleall{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;border:1px solid #EBDCC6;background:#fff;color:#7A6446;border-radius:999px;padding:5px 10px;font-size:10.4px;font-weight:800;letter-spacing:-0.015em;box-shadow:0 1px 2px rgba(96,72,44,.06);white-space:nowrap}
 .toggleall:active{transform:scale(.97);background:#FBF6ED}
@@ -219,7 +219,7 @@ body.dragging-on{-webkit-user-select:none;user-select:none}
 .emptylist b{display:block;color:var(--ink2);font-size:13.5px;font-weight:700;margin-bottom:4px}
 .emptybox{margin-top:14px;padding:22px 18px;border:1px dashed #E7D9C2;border-radius:20px;text-align:center;color:var(--mute);font-size:11.5px;line-height:1.7;letter-spacing:-0.01em;background:rgba(255,255,255,.5)}
 .emptybox b{display:block;color:var(--ink2);font-size:13.5px;font-weight:800;margin-bottom:5px;letter-spacing:-0.02em}
-.mhead{padding:0 4px;margin:16px 0 0;display:flex;align-items:baseline;gap:7px}
+.mhead{padding:0 4px;margin:11px 0 0;display:flex;align-items:baseline;gap:7px}
 .mhead .mt{font-size:11px;font-weight:800;letter-spacing:-0.01em;color:#9C8B74}
 .mhead .mr{margin-left:auto;font-size:10px;font-weight:600;color:var(--mute2);font-variant-numeric:tabular-nums}
 .mhead .mcnt{font-size:10px;font-weight:700;color:var(--sage);background:var(--sage-soft);border-radius:99px;padding:2px 6px;font-variant-numeric:tabular-nums}
@@ -423,6 +423,25 @@ body.sheet-open{overflow:hidden}
   .row{gap:9px}
   .cname{font-size:13.5px}
 }
+
+/* ═══════════════ v8 — 흰색 카드 묶음 · 이번 주 드래그 · 여백 ═══════════════ */
+/* 카드 더미: 단독 항목도, 같은 grp로 묶인 항목도 각각 흰색 카드 하나 */
+.wkstack{display:flex;flex-direction:column}
+.wkstack .wkcard{margin-bottom:7px}
+.wkstack .wkcard:last-child{margin-bottom:0}
+.wkcard.dragging{opacity:.32}
+/* 이번 주 · 주간 · 월간 항목 왼쪽 ⋮⋮ 손잡이 */
+.wkrow.g{grid-template-columns:14px 23px minmax(0,1fr) auto;gap:8px}
+.wkrow.g.lb{grid-template-columns:14px 23px minmax(0,1fr) auto auto}
+.wkrow.nog{grid-template-columns:23px minmax(0,1fr) auto}
+.wkrow .grip{width:14px;height:30px;color:#CFC4B1}
+.wkrow .grip:active{color:var(--sage);background:var(--sage-soft)}
+/* 주간 카테고리: 흰 카드 대신 머리 띠 + 아래에 흰 카드 더미 */
+.wkcat{margin-bottom:9px}
+.wkcat .wkcathd{border:1px solid #EFE4D2;border-radius:16px;background:var(--band)}
+.wkcat .band.two{border-top:1px solid #EFE4D2;padding-top:10px;background:var(--band2)}
+.wkcat .wkstack{margin-top:7px}
+.ghint{margin:-4px 0 12px;font-size:9.8px;font-weight:600;color:#8C9A6E;background:#F4F7EC;border-radius:9px;padding:7px 9px;letter-spacing:-0.01em;line-height:1.5}
 </style>
 </head>
 <body>
@@ -622,6 +641,16 @@ function weekSections(){
   var secs = [];
   WD_ORDER.forEach(function(wd){
     if (!map[wd]) return;
+    /* v8 — 이번 주 탭에서 끌어 바꾼 요일별 순서 (S.weekDayOrder) */
+    var saved = (S.weekDayOrder && S.weekDayOrder[wd]) || [];
+    if (saved.length){
+      var oMap = {};
+      map[wd].forEach(function(x){ oMap[x.ch.id] = x; });
+      var head = [];
+      saved.forEach(function(id){ if (oMap[id]){ head.push(oMap[id]); delete oMap[id]; } });
+      map[wd].forEach(function(x){ if (oMap[x.ch.id]) head.push(x); });
+      map[wd] = head;
+    }
     var ds = weekDayDate(mon, wd);
     var doneN = map[wd].filter(function(it){ return doneInRange(it.ch, mon, to); }).length;
     secs.push({ wd: wd, ds: ds, items: map[wd], done: doneN, isToday: !!ds && ds === todayStr() });
@@ -728,6 +757,9 @@ function normalizeData(){
   S.monthlyOrder = Array.isArray(S.monthlyOrder) ? S.monthlyOrder : [];
   S.weekCycleOrder = Array.isArray(S.weekCycleOrder) ? S.weekCycleOrder : [];
   if (!S.monthWeekOrder || typeof S.monthWeekOrder !== 'object' || Array.isArray(S.monthWeekOrder)) S.monthWeekOrder = {};
+  /* v8 — 이번 주 요일별 드래그 순서 · 주간 카테고리별 순서 */
+  if (!S.weekDayOrder || typeof S.weekDayOrder !== 'object' || Array.isArray(S.weekDayOrder)) S.weekDayOrder = {};
+  if (!S.weekendCatOrder || typeof S.weekendCatOrder !== 'object' || Array.isArray(S.weekendCatOrder)) S.weekendCatOrder = {};
   S.folded = Array.isArray(S.folded) ? S.folded : [];
   return migrated;
 }
@@ -1465,31 +1497,27 @@ function weekFeedHTML(){
       return ch.weekend ? groupStatusOf(ch, 'weekend').done : (cycleMap[ch.id] && cycleMap[ch.id].doneWeek);
     }).length;
     var tone = i % 2 === 0 ? '' : ' two';
-    h += '<div class="sheet" style="margin-bottom:10px">';
-    h += '<div class="band' + tone + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
+    h += '<div class="wkcat">';
+    h += '<div class="band wkcathd' + tone + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" style="cursor:pointer">';
     h += '<span class="ic">' + ico(catIcon(cat.id), 16, '', 1.8) + '</span>';
     h += '<div class="cwrap"><div class="cname">' + esc(cat.name) + '</div><div class="cmeta">' + list.length + '개 중 ' + doneN + '개 완료</div></div>';
     h += '<div class="cnum"><span class="cnt b">' + doneN + '/' + list.length + '</span>';
     h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="wcat:' + cat.id + '" aria-label="' + esc(cat.name) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button></div></div>';
     if (!isFold){
-      h += '<ul class="list" data-arr="weekendCatOrder" data-cat="' + cat.id + '">';
-      list.forEach(function(ch){
+      /* v8 — 이번 주에서 묶은 grp를 주간에서도 같은 흰 카드로 (단독은 개별 카드) */
+      h += '<div class="wkstack" data-arr="weekendCatOrder" data-cat="' + cat.id + '">';
+      h += wkBlocksHTML(list, function(ch){
         if (ch.weekend){
-          h += rowHTML(ch, { slot: true, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') });
-        } else {
-          var x = cycleMap[ch.id];
-          var done = x.doneWeek;
-          var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
-          var tone = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
-          h += '<li class="row' + (done ? ' done' : '') + (ch.who ? ' hw' : '') + '" data-id="' + ch.id + '">';
-          h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
-          h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + ch.cycleDays + '일 주기 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') + '</div></button></div>';
-          h += whoBadgeHTML(ch.who);
-          h += '<span class="st ' + tone + '">' + label + '</span>';
-          h += '<button class="grip" data-grip="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripBars', 15, '', 2) + '</button></li>';
+          var wdone = groupStatusOf(ch, 'weekend').done;
+          return wkItemRowHTML(ch, { done: wdone, meta: '주간 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: wdone ? '이번 주 완료' : '이번 주', tone: wdone ? 'done' : 'week' });
         }
+        var x = cycleMap[ch.id];
+        var done = x.doneWeek;
+        var label = done ? '이번 주 완료' : (x.d.over ? (-x.d.diff) + '일 지남' : x.d.diff === 0 ? '오늘' : x.d.label);
+        var t2 = done ? 'done' : (x.d.over ? 'late' : x.d.diff === 0 ? 'today' : x.d.diff === 1 ? 'd1' : x.d.diff === 2 ? 'd2' : 'd3');
+        return wkItemRowHTML(ch, { done: done, meta: ch.cycleDays + '일 주기 · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: label, tone: t2 });
       });
-      h += '</ul>';
+      h += '</div>';
     }
     h += '</div>';
   });
@@ -1544,9 +1572,13 @@ function monthFeedHTML(){
       return;
     }
     if (!isFold){
-      h += '<div class="sheet" style="margin-top:8px"><ul class="list" data-arr="monthWeekOrder" data-wk="' + g.key + '">';
-      g.items.forEach(function(ch){ h += rowHTML(ch, { slot: true, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') }); });
-      h += '</ul></div>';
+      /* v8 — 이번 주에서 묶은 grp를 월간 주차 안에서도 같은 흰 카드로 */
+      h += '<div class="wkstack" data-arr="monthWeekOrder" data-wk="' + g.key + '" style="margin-top:7px">';
+      h += wkBlocksHTML(g.items, function(ch){
+        var mdone = groupStatusOf(ch, 'monthly').done;
+        return wkItemRowHTML(ch, { done: mdone, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: mdone ? '이번 달 완료' : '이번 달', tone: mdone ? 'done' : 'month' });
+      });
+      h += '</div>';
     }
   });
   h += '<p class="plannote">체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요.</p>';
@@ -1574,20 +1606,54 @@ function wkRowHTML(it, mon, to){
   var ch = it.ch, done = doneInRange(ch, mon, to);
   var isCur = weekShift === 0;
   var sel = selMode && selIds.has(ch.id);
-  var h = '<li class="row wkrow' + (done ? ' done' : '') + (sel ? ' sel' : '') + (isCur ? '' : ' readonly') + '" data-id="' + ch.id + '"' + (selMode ? ' data-act="selPick"' : '') + '>';
+  var h = '<li class="row wkrow' + (selMode ? ' nog' : ' g') + (done ? ' done' : '') + (sel ? ' sel' : '') + (isCur ? '' : ' readonly') + (ch.who ? ' hw' : '') + '" data-id="' + ch.id + '"' + (selMode ? ' data-act="selPick"' : '') + '>';
   if (selMode){
     h += '<span class="selcb' + (sel ? ' on' : '') + '" aria-hidden="true">' + (sel ? ico('check', 11, '', 3.2) : '') + '</span>';
     h += '<div class="tx"><div class="t">' + esc(ch.name) + '</div></div>';
   } else {
+    /* v8 — 왼쪽 ⋮⋮ 손잡이를 잡고 끌어 순서 바꾸기 (같은 요일/카드 안) */
+    if (isCur) h += '<button class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 14, '', 2) + '</button>';
+    else h += '<span class="grip" aria-hidden="true"></span>';
     h += '<button class="cb" data-act="wkToggle" data-id="' + ch.id + '" aria-label="' + (done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
     h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div></button></div>';
   }
   h += whoBadgeHTML(ch.who);
   return h + '</li>';
 }
+/* 이번 주 · 주간 · 월간에서 같이 쓰는 항목 행 (왼쪽 ⋮⋮ 드래그 손잡이 + 메타/상태) */
+function wkItemRowHTML(ch, o){
+  o = o || {};
+  var h = '<li class="row wkrow g' + (ch.who ? ' hw' : '') + (o.label ? ' lb' : '') + (o.done ? ' done' : '') + '" data-id="' + ch.id + '">';
+  h += '<button class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 14, '', 2) + '</button>';
+  h += '<button class="cb" data-act="' + (o.act || 'toggle') + '" data-id="' + ch.id + '" aria-label="' + (o.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (o.done ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
+  h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (o.meta ? '<div class="m">' + esc(o.meta) + '</div>' : '') + '</button></div>';
+  h += whoBadgeHTML(ch.who);
+  if (o.label) h += '<span class="st ' + o.tone + '">' + esc(o.label) + '</span>';
+  return h + '</li>';
+}
+/* 같은 grp 항목은 흰 카드 하나로, 단독 항목은 각각 흰 카드 하나로 */
+function wkBlocksHTML(items, rowFn){
+  var out = [], seen = {};
+  function membersOf(g){ return items.filter(function(x){ return x.grp === g; }); }
+  items.forEach(function(ch){
+    var g = (ch.grp && membersOf(ch.grp).length > 1) ? ch.grp : '';
+    if (g){
+      if (seen[g]) return;
+      seen[g] = 1;
+      out.push({ grp: g, items: membersOf(g) });
+    } else out.push({ grp: '', items: [ch] });
+  });
+  var h = '';
+  out.forEach(function(b){
+    h += '<div class="wkcard' + (b.grp ? ' grpcard' : '') + '" data-block="1" data-ids="' + b.items.map(function(x){ return x.id; }).join(',') + '"' + (b.grp ? ' data-grp="' + esc(b.grp) + '"' : '') + '>';
+    h += '<ul class="list wklist">';
+    b.items.forEach(function(ch){ h += rowFn(ch); });
+    h += '</ul></div>';
+  });
+  return h;
+}
 function weekBodyHTML(sec, mon, to){
-  var out = [], singles = [], seen = {};
-  function flush(){ if (singles.length){ out.push({ grp: '', items: singles }); singles = []; } }
+  var out = [], seen = {};
   function membersOf(g){
     return sec.items.filter(function(x){ return x.grp === g; });
   }
@@ -1595,20 +1661,19 @@ function weekBodyHTML(sec, mon, to){
     /* 이 요일에 혼자 남은 묶음은 보통 항목처럼 보여줍니다 */
     var g = (it.grp && membersOf(it.grp).length > 1) ? it.grp : '';
     if (g){
-      flush();
       if (seen[g]) return;
       seen[g] = 1;
       out.push({ grp: g, items: membersOf(g) });
-    } else singles.push(it);
+    } else out.push({ grp: '', items: [it] });
   });
-  flush();
-  var h = '';
+  var h = '<div class="wkstack" data-wkday="' + sec.wd + '">';
   out.forEach(function(b){
-    h += '<div class="' + (b.grp ? 'grp-b2' : 'wkcard') + '"><ul class="list wklist">';
+    h += '<div class="wkcard' + (b.grp ? ' grpcard' : '') + '" data-block="1" data-ids="' + b.items.map(function(x){ return x.ch.id; }).join(',') + '"' + (b.grp ? ' data-grp="' + esc(b.grp) + '"' : '') + '>';
+    h += '<ul class="list wklist">';
     b.items.forEach(function(it){ h += wkRowHTML(it, mon, to); });
     h += '</ul></div>';
   });
-  return h;
+  return h + '</div>';
 }
 function weekDaysHTML(){
   var wr = shownWeek(), mon = wr[0], to = wr[1];
@@ -1921,6 +1986,10 @@ function detailHTML(ch){
   h += '</div>';
   h += '<div class="duo"><div class="field"><label>담당자</label><select data-edit="who" data-id="' + ch.id + '">' + optHTML(WHO_DEFS, ch.who) + '</select></div>';
   h += '<div class="field"><label>요일</label><select data-edit="wd" data-id="' + ch.id + '">' + optHTML(WD_DEFS, dayKeyOf(ch) === 'x' ? '' : ch.wd) + '</select></div></div>';
+  if (ch.grp){
+    var gN = S.chores.filter(function(c3){ return c3.grp === ch.grp; }).length;
+    h += '<p class="ghint">묶음으로 묶인 항목이에요 · 요일을 바꾸면 같은 묶음 ' + gN + '개가 함께 옮겨져요.</p>';
+  }
   h += '<div class="field"><label>주기' + (ch.monthly ? ' <span class="lblopt">월간 루틴은 주차로 정해요</span>' : '') + '</label><div class="inline"><input type="number" min="0" inputmode="numeric" data-edit="cycleDays" data-id="' + ch.id + '" value="' + (ch.cycleDays || 0) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
   h += '<div class="field"><label>살림 방법 · 메모</label><textarea data-edit="method" data-id="' + ch.id + '" rows="3" placeholder="청소 순서, 쓰는 세제, 주의할 점">' + esc(ch.method || '') + '</textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label>' + videoFieldHTML(ch) + '</div>';
@@ -2275,9 +2344,100 @@ function endDrag(){
 document.addEventListener('pointerdown', function(e){
   var g = e.target.closest ? e.target.closest('[data-drag]') : null;
   if (g){ startDrag(e, g); return; }
+  var gb = e.target.closest ? e.target.closest('[data-blk]') : null;
+  if (gb){ startBlockDrag(e, gb); return; }
   var gs = e.target.closest ? e.target.closest('[data-grip]') : null;
   if (gs) startSlotDrag(e, gs);
 });
+
+/* ---------- v8 — 카드(묶음) 단위 끌어서 순서 바꾸기: 이번 주 · 주간 · 월간 ---------- */
+var blkDrag = null;
+function startBlockDrag(e, grip){
+  var block = grip.closest ? grip.closest('[data-block]') : null;
+  var stack = block ? block.parentNode : null;
+  if (!block || !stack) return;
+  e.preventDefault();
+  var rect = block.getBoundingClientRect();
+  var ghost = block.cloneNode(true);
+  ghost.classList.add('drag-ghost');
+  ghost.style.position = 'fixed';
+  ghost.style.left = rect.left + 'px';
+  ghost.style.top = rect.top + 'px';
+  ghost.style.width = rect.width + 'px';
+  ghost.style.margin = '0';
+  ghost.style.zIndex = '95';
+  ghost.style.pointerEvents = 'none';
+  ghost.style.background = '#fff';
+  ghost.style.borderRadius = '14px';
+  ghost.style.boxShadow = '0 14px 30px -10px rgba(51,41,29,.34)';
+  document.body.appendChild(ghost);
+  block.classList.add('dragging');
+  document.body.classList.add('dragging-on');
+  blkDrag = { block: block, stack: stack, ghost: ghost, startY: e.clientY, moved: false };
+  window.addEventListener('pointermove', onBlockMove, { passive: false });
+  window.addEventListener('pointerup', endBlockDrag);
+  window.addEventListener('pointercancel', endBlockDrag);
+  buzz(6);
+}
+function onBlockMove(e){
+  if (!blkDrag) return;
+  e.preventDefault();
+  var d = blkDrag;
+  var dy = e.clientY - d.startY;
+  if (Math.abs(dy) > 3) d.moved = true;
+  d.ghost.style.transform = 'translateY(' + dy + 'px)';
+  if (e.clientY < 96) window.scrollBy(0, -9);
+  else if (e.clientY > window.innerHeight - 96) window.scrollBy(0, 9);
+  var blocks = [];
+  Array.prototype.forEach.call(d.stack.children, function(el){
+    if (el === d.block) return;
+    if (!el.hasAttribute || !el.hasAttribute('data-block')) return;
+    blocks.push(el);
+  });
+  var target = null;
+  for (var i = 0; i < blocks.length; i++){
+    var r = blocks[i].getBoundingClientRect();
+    if (e.clientY < r.top + r.height / 2){ target = blocks[i]; break; }
+  }
+  if (target){
+    if (d.block.nextElementSibling !== target) d.stack.insertBefore(d.block, target);
+  } else if (blocks.length){
+    var last = blocks[blocks.length - 1];
+    if (last.nextElementSibling !== d.block) d.stack.insertBefore(d.block, last.nextElementSibling);
+  }
+}
+function endBlockDrag(){
+  if (!blkDrag) return;
+  window.removeEventListener('pointermove', onBlockMove);
+  window.removeEventListener('pointerup', endBlockDrag);
+  window.removeEventListener('pointercancel', endBlockDrag);
+  var d = blkDrag; blkDrag = null;
+  if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+  d.block.classList.remove('dragging');
+  document.body.classList.remove('dragging-on');
+  if (!d.moved) return;
+  var ids = [];
+  Array.prototype.forEach.call(d.stack.children, function(el){
+    if (!el.hasAttribute || !el.hasAttribute('data-block')) return;
+    String(el.getAttribute('data-ids') || '').split(',').forEach(function(id){ if (id) ids.push(id); });
+  });
+  if (!ids.length) return;
+  var wd = d.stack.getAttribute('data-wkday');
+  var arr = d.stack.getAttribute('data-arr') || '';
+  if (wd !== null && wd !== undefined){
+    if (!S.weekDayOrder || typeof S.weekDayOrder !== 'object') S.weekDayOrder = {};
+    S.weekDayOrder[wd] = ids;
+  } else if (arr === 'weekendCatOrder'){
+    if (!S.weekendCatOrder || typeof S.weekendCatOrder !== 'object') S.weekendCatOrder = {};
+    S.weekendCatOrder[d.stack.getAttribute('data-cat') || ''] = ids;
+  } else if (arr === 'monthWeekOrder'){
+    if (!S.monthWeekOrder || typeof S.monthWeekOrder !== 'object') S.monthWeekOrder = {};
+    S.monthWeekOrder[d.stack.getAttribute('data-wk') || 'every'] = ids;
+  }
+  buzz(12);
+  save(); render();
+  toast('순서를 바꿨어요');
+}
 
 /* ---------- 매일·주간·월간 목록 안에서 끌어 순서 바꾸기 ---------- */
 var slotDrag = null;
@@ -2655,7 +2815,17 @@ document.addEventListener('change', function(e){
   }
   if (f === 'catId'){ ch.catId = el.value; save(); render(); refreshDetail(); }
   else if (f === 'who'){ ch.who = WHO_LABEL[el.value] ? el.value : ''; save(); render(); refreshDetail(); }
-  else if (f === 'wd'){ var wv = String(el.value); ch.wd = ['0','1','2','3','4','5','6'].indexOf(wv) >= 0 ? wv : ''; save(); render(); refreshDetail(); }
+  else if (f === 'wd'){
+    var wv = String(el.value), nwd = ['0','1','2','3','4','5','6'].indexOf(wv) >= 0 ? wv : '';
+    ch.wd = nwd;
+    /* v8 — 묶음(grp) 항목은 요일을 바꾸면 같은 묶음이 통째로 같이 옮겨져요 */
+    var moved = 0;
+    if (ch.grp){
+      S.chores.forEach(function(c2){ if (c2 !== ch && c2.grp === ch.grp){ c2.wd = nwd; moved++; } });
+    }
+    save(); render(); refreshDetail();
+    if (moved) toast('묶음 ' + (moved + 1) + '개를 ' + (nwd ? WD_LONG[parseInt(nwd, 10)] + '로' : '요일 미지정으로') + ' 같이 옮겼어요');
+  }
   else if (f === 'daily' || f === 'weekend' || f === 'monthly'){ ch[f] = !!el.checked; save(); render(); refreshDetail(); }
 });
 

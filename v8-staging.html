@@ -441,7 +441,6 @@ body.sheet-open{overflow:hidden}
 .wkcat .wkcathd{border:1px solid #EFE4D2;border-radius:16px;background:var(--band)}
 .wkcat .band.two{border-top:1px solid #EFE4D2;padding-top:10px;background:var(--band2)}
 .wkcat .wkstack{margin-top:7px}
-.wkgrpnote{margin:-2px 4px 9px;font-size:9.6px;font-weight:600;color:#B4A691;letter-spacing:-0.01em}
 .ghint{margin:-4px 0 12px;font-size:9.8px;font-weight:600;color:#8C9A6E;background:#F4F7EC;border-radius:9px;padding:7px 9px;letter-spacing:-0.01em;line-height:1.5}
 </style>
 </head>
@@ -2831,7 +2830,7 @@ document.addEventListener('change', function(e){
       S.chores.forEach(function(c2){ if (c2 !== ch && c2.grp === ch.grp){ c2.wd = nwd; moved++; } });
     }
     save(); render(); refreshDetail();
-    if (moved) toast('묶음 ' + (moved + 1) + '개를 ' + (nwd ? WD_LONG[parseInt(nwd, 10)] : '요일 미정') + '으로 같이 옮겼어요');
+    if (moved) toast('묶음 ' + (moved + 1) + '개를 ' + (nwd ? WD_LONG[parseInt(nwd, 10)] + '로' : '요일 미지정으로') + ' 같이 옮겼어요');
   }
   else if (f === 'daily' || f === 'weekend' || f === 'monthly'){ ch[f] = !!el.checked; save(); render(); refreshDetail(); }
 });
