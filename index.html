@@ -1588,12 +1588,17 @@ function wkRowHTML(it, mon, to){
 function weekBodyHTML(sec, mon, to){
   var out = [], singles = [], seen = {};
   function flush(){ if (singles.length){ out.push({ grp: '', items: singles }); singles = []; } }
+  function membersOf(g){
+    return sec.items.filter(function(x){ return x.grp === g; });
+  }
   sec.items.forEach(function(it){
-    if (it.grp){
+    /* 이 요일에 혼자 남은 묶음은 보통 항목처럼 보여줍니다 */
+    var g = (it.grp && membersOf(it.grp).length > 1) ? it.grp : '';
+    if (g){
       flush();
-      if (seen[it.grp]) return;
-      seen[it.grp] = 1;
-      out.push({ grp: it.grp, items: sec.items.filter(function(x){ return x.grp === it.grp; }) });
+      if (seen[g]) return;
+      seen[g] = 1;
+      out.push({ grp: g, items: membersOf(g) });
     } else singles.push(it);
   });
   flush();
