@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>살림루틴 v7 최종 시안 · 요일별 이번 주 & B2 그룹화</title>
+<title>살림루틴 v8 시안 · 흰색 카드 그룹화 & 여백 축소</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
@@ -23,159 +23,211 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;background:#EFECE6;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);}
-  .phone{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;padding-bottom:84px;}
-  .top{padding:16px 18px 10px;background:var(--bg);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(235,228,214,.6);}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:6px;}
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
-  .title-row{display:flex;align-items:center;justify-content:space-between;margin-top:4px;}
+  .phone{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;padding-bottom:80px;}
+  .hero{padding:14px 18px 10px;background:linear-gradient(180deg,#ECE3D3 0%,#FBF8F3 100%);}
+  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.04em;color:#8E5438;}
+  .title-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px;}
   h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-.02em;}
-  .week-nav{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;font-weight:700;color:var(--ink);}
-  .week-nav span.arr{color:var(--muted);padding:0 3px;cursor:pointer;}
+  .add-btn{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--ink);}
 
-  .seg-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;background:var(--surface-2);padding:4px;border-radius:12px;}
-  .seg-tab{text-align:center;padding:7px 2px;font-size:12px;font-weight:700;border-radius:9px;color:var(--muted);white-space:nowrap;}
-  .seg-tab.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(44,38,31,.08);}
+  /* 탭 및 여백 대폭 축소 */
+  .tabs-wrap{padding:6px 18px 4px;background:var(--bg);}
+  .seg-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface-2);padding:3px;border-radius:12px;}
+  .seg-tab{text-align:center;padding:6px 2px;font-size:12px;font-weight:700;border-radius:9px;color:var(--muted);white-space:nowrap;cursor:pointer;}
+  .seg-tab.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(44,38,31,.08);}
 
-  .toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 4px;}
-  .tinfo{font-size:12px;font-weight:700;color:var(--muted);}
-  .sel-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;font-family:inherit;}
+  .week-bar{margin:6px 18px 4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;}
+  .week-bar span.arr{color:var(--muted);padding:0 4px;}
+  .week-bar small{color:#A1623D;font-weight:800;margin-left:4px;}
 
-  .days{padding:6px 18px;display:flex;flex-direction:column;gap:14px;}
-  .day-block{display:flex;flex-direction:column;gap:7px;}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 6px;}
+  .tinfo{font-size:11.5px;font-weight:700;color:var(--muted);}
+  .tbtns{display:flex;gap:6px;}
+  .sel-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;font-family:inherit;}
+
+  .days{padding:2px 18px;display:flex;flex-direction:column;gap:12px;}
+  .day-block{display:flex;flex-direction:column;gap:6px;}
   .day-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px;}
   .day-title{font-size:13.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;}
-  .day-title .today-badge{font-size:10.5px;font-weight:800;color:#fff;background:var(--accent);padding:2px 7px;border-radius:999px;}
-  .day-cnt{font-size:11.5px;font-weight:700;color:var(--muted);}
+  .day-title .today-badge{font-size:10px;font-weight:800;color:#4B5E3C;background:#E5ECDC;padding:2px 7px;border-radius:999px;}
+  .day-cnt{font-size:11px;font-weight:700;color:var(--muted);}
 
-  .single-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-  /* B2: 연한 파스텔 띠 + 연한 미색 배경 */
-  .grp-b2{background:#FCFDFC;border:1px solid #DCE8E3;border-radius:14px;overflow:hidden;position:relative;padding-left:8px;}
-  .grp-b2::before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:4px;border-radius:99px;background:#78B3A2;}
-
-  .row{padding:11px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(235,228,214,.55);}
+  /* 일반 단독 항목도 흰색 카드 1개, 묶인 그룹도 똑같은 흰색 카드 1개 안에 여러 행 */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .row{padding:10px 12px;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(235,228,214,.55);}
   .row:last-child{border-bottom:0;}
-  .chk{width:20px;height:20px;border-radius:6px;border:2px solid #CFC6B7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;background:#fff;}
-  .chk.done{background:var(--accent);border-color:var(--accent);}
-  .rname{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .drag{color:#C3B9A8;font-size:14px;letter-spacing:-1px;flex-shrink:0;cursor:grab;user-select:none;padding:2px 2px;}
+  .chk{width:20px;height:20px;border-radius:50%;border:1.8px solid #CFC6B7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:#fff;}
+  .chk.done{background:#5C7448;border-color:#5C7448;}
+  .rname{flex:1;min-width:0;font-size:13.8px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .rname.done{text-decoration:line-through;color:var(--muted);}
-  .who{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;flex-shrink:0;}
-  .who.me{background:var(--accent-soft);color:var(--accent);}
+  .who{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;flex-shrink:0;}
+  .who.me{background:#E8F0E2;color:#4E653C;}
   .who.hb{background:var(--husband-soft);color:var(--husband);}
   .who.both{background:var(--both-soft);color:var(--both);}
 
+  .cat-label{font-size:12.5px;font-weight:800;color:var(--muted);padding:2px 2px 0;}
+
   .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0 14px;z-index:20;}
   .bitem{text-align:center;font-size:11px;font-weight:700;color:var(--muted);}
-  .bitem.on{color:var(--accent);}
+  .bitem.on{color:#4E653C;}
   .bitem .bi{font-size:18px;display:block;margin-bottom:2px;}
 </style>
 </head>
 <body>
 <div class="phone">
-  <div class="top">
-    <div class="eyebrow"><span class="dot"></span>SALIM ROUTINE · V7 최종 시안</div>
+  <div class="hero">
+    <div class="eyebrow">● V8 시안 · 여백 축소 + 흰색 카드 그룹화</div>
     <div class="title-row">
       <h1>12월 1주차</h1>
-      <div class="week-nav"><span class="arr">‹</span>11/30(월)~12/6(일)<span class="arr">›</span></div>
+      <div class="add-btn">+</div>
     </div>
+  </div>
+
+  <div class="tabs-wrap">
     <div class="seg-tabs">
       <div class="seg-tab">매일</div>
-      <div class="seg-tab on">이번 주</div>
-      <div class="seg-tab">주간</div>
+      <div class="seg-tab on" onclick="showTab('thisweek',this)">이번 주</div>
+      <div class="seg-tab" onclick="showTab('week',this)">주간</div>
       <div class="seg-tab">월간</div>
       <div class="seg-tab">전체</div>
     </div>
   </div>
 
-  <div class="toolbar">
-    <span class="tinfo">총 8개 · 완료 2개</span>
-    <button class="sel-btn">☑ 선택해서 묶기</button>
+  <div id="view-thisweek">
+    <div class="week-bar">
+      <span class="arr">‹</span>
+      <span>11/30(월)~12/6(일) <small>12월 1주차</small></span>
+      <span class="arr">›</span>
+    </div>
+
+    <div class="toolbar">
+      <span class="tinfo">총 6개 · 완료 1개</span>
+      <div class="tbtns">
+        <button class="sel-btn">▴ 모두 접기</button>
+        <button class="sel-btn">☑ 선택해서 묶기</button>
+      </div>
+    </div>
+
+    <div class="days">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title">목요일 · 12/3 <span class="today-badge">오늘</span></div>
+          <div class="day-cnt">1개</div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk"></div>
+            <div class="rname">전자레인지 · 오븐 안쪽 청소</div>
+            <span class="who me">나</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title">토요일 · 12/5</div>
+          <div class="day-cnt">5개</div>
+        </div>
+        <!-- 그룹화된 항목 2개: 선/색 없이 하나의 흰색 카드에 묶임 -->
+        <div class="card">
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk done">✓</div>
+            <div class="rname done">침구·베개커버 교체</div>
+            <span class="who me">나</span>
+          </div>
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk"></div>
+            <div class="rname">고양이 방석·담요 빨래</div>
+            <span class="who me">나</span>
+          </div>
+        </div>
+        <!-- 그룹화된 항목 2개 -->
+        <div class="card">
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk"></div>
+            <div class="rname">욕실 배수구·타일 솔질</div>
+            <span class="who hb">남편</span>
+          </div>
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk"></div>
+            <div class="rname">칫솔·샤워타월 삶기/교체</div>
+            <span class="who both">함께</span>
+          </div>
+        </div>
+        <!-- 묶이지 않은 단독 항목은 개별 흰색 카드 -->
+        <div class="card">
+          <div class="row">
+            <span class="drag">⋮⋮</span>
+            <div class="chk"></div>
+            <div class="rname">분리수거 · 음식물 비우기</div>
+            <span class="who hb">남편</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="days">
-    <div class="day-block">
-      <div class="day-head">
-        <div class="day-title">화요일 · 12/1</div>
-        <div class="day-cnt">1개</div>
+  <div id="view-week" style="display:none;padding:6px 18px;flex-direction:column;gap:10px;">
+    <div class="cat-label">거실 · 침실</div>
+    <div class="card">
+      <div class="row">
+        <span class="drag">⋮⋮</span>
+        <div class="chk done">✓</div>
+        <div class="rname done">침구·베개커버 교체</div>
+        <span class="who me">나</span>
       </div>
-      <div class="single-card">
-        <div class="row">
-          <div class="chk done">✓</div>
-          <div class="rname done">분리수거 · 음식물 비우기</div>
-          <span class="who hb">남편</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="day-block">
-      <div class="day-head">
-        <div class="day-title">목요일 · 12/3 <span class="today-badge">오늘</span></div>
-        <div class="day-cnt">1개</div>
-      </div>
-      <div class="single-card">
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">현관 먼지 쓸기 · 신발장 정리</div>
-          <span class="who me">나</span>
-        </div>
+      <div class="row">
+        <span class="drag">⋮⋮</span>
+        <div class="chk"></div>
+        <div class="rname">고양이 방석·담요 빨래</div>
+        <span class="who me">나</span>
       </div>
     </div>
-
-    <div class="day-block">
-      <div class="day-head">
-        <div class="day-title">토요일 · 12/5</div>
-        <div class="day-cnt">4개</div>
+    <div class="cat-label">욕실</div>
+    <div class="card">
+      <div class="row">
+        <span class="drag">⋮⋮</span>
+        <div class="chk"></div>
+        <div class="rname">욕실 배수구·타일 솔질</div>
+        <span class="who hb">남편</span>
       </div>
-      <div class="grp-b2">
-        <div class="row">
-          <div class="chk done">✓</div>
-          <div class="rname done">침구·베개커버 교체</div>
-          <span class="who me">나</span>
-        </div>
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">고양이 방석·담요 빨래</div>
-          <span class="who me">나</span>
-        </div>
-      </div>
-      <div class="grp-b2">
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">욕실 배수구·타일 솔질</div>
-          <span class="who hb">남편</span>
-        </div>
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">칫솔·샤워타월 삶기/교체</div>
-          <span class="who both">함께</span>
-        </div>
+      <div class="row">
+        <span class="drag">⋮⋮</span>
+        <div class="chk"></div>
+        <div class="rname">칫솔·샤워타월 삶기/교체</div>
+        <span class="who both">함께</span>
       </div>
     </div>
-
-    <div class="day-block">
-      <div class="day-head">
-        <div class="day-title">일요일 · 12/6</div>
-        <div class="day-cnt">2개</div>
-      </div>
-      <div class="single-card">
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">세탁기 통세척</div>
-          <span class="who hb">남편</span>
-        </div>
-        <div class="row">
-          <div class="chk"></div>
-          <div class="rname">냉장고 유통기한 정리</div>
-          <span class="who both">함께</span>
-        </div>
+    <div class="card">
+      <div class="row">
+        <span class="drag">⋮⋮</span>
+        <div class="chk"></div>
+        <div class="rname">세면대 배수구 닦기</div>
+        <span class="who me">나</span>
       </div>
     </div>
   </div>
 
   <div class="bnav">
-    <div class="bitem on"><span class="bi">✓</span>오늘 · 루틴</div>
+    <div class="bitem on"><span class="bi">✓</span>오늘</div>
     <div class="bitem"><span class="bi">📅</span>달력 · 통계</div>
     <div class="bitem"><span class="bi">⚙</span>연동 · 설정</div>
   </div>
 </div>
+
+<script>
+function showTab(name, el){
+  document.querySelectorAll('.seg-tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('view-thisweek').style.display = name==='thisweek' ? 'block' : 'none';
+  document.getElementById('view-week').style.display = name==='week' ? 'flex' : 'none';
+}
+</script>
 </body>
 </html>
