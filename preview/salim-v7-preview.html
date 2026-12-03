@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>살림루틴 v7 시안 2차 · 이번 주 탭 · 선택 그룹화</title>
+<title>살림루틴 v7 시안 3차 · 제목 없는 시각적 그룹화 3안</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
@@ -25,7 +25,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;background:#EFECE6;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);}
-  .phone{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;padding-bottom:92px;}
+  .phone{max-width:390px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;position:relative;padding-bottom:84px;}
   .top{padding:16px 18px 10px;background:var(--bg);position:sticky;top:0;z-index:10;}
   .eyebrow{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:6px;}
   .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
@@ -33,69 +33,56 @@
   h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-.02em;}
   .week-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink);}
 
-  /* 5 Segmented Tabs: 매일 · 이번 주 · 주간 · 월간 · 전체 */
   .seg-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;background:var(--surface-2);padding:4px;border-radius:12px;}
   .seg-tab{text-align:center;padding:7px 2px;font-size:12px;font-weight:700;border-radius:9px;color:var(--muted);white-space:nowrap;}
   .seg-tab.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(44,38,31,.08);}
 
-  /* Action bar: 요일별 / 전체 보기 + 선택해서 묶기 */
-  .toolbar{padding:4px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .day-toggle{display:inline-flex;background:var(--surface-2);padding:3px;border-radius:10px;gap:2px;}
-  .dtbtn{border:0;background:transparent;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;}
-  .dtbtn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);}
-  .select-btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;}
-  .select-btn.active{background:var(--accent);color:#fff;}
+  .style-bar{padding:4px 18px 10px;display:flex;gap:6px;}
+  .sbtn{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:7px 4px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;}
+  .sbtn.on{border-color:var(--accent);background:var(--accent);color:#fff;}
 
-  /* Day strip */
-  .day-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:0 18px 10px;}
-  .dcell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer;}
-  .dcell.on{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .dcell .dl{font-size:12px;font-weight:800;}
-  .dcell .dc{font-size:10px;margin-top:1px;opacity:.8;}
+  .sec-note{margin:0 18px 10px;font-size:12px;color:var(--muted);background:var(--surface-2);padding:8px 12px;border-radius:10px;}
 
-  .summary{margin:0 18px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);}
-  .summary b{color:var(--ink);}
+  .list{padding:0 18px;display:flex;flex-direction:column;gap:12px;}
 
-  /* List & Visual Group Card */
-  .list{padding:0 18px;display:flex;flex-direction:column;gap:10px;}
-
-  /* Visually grouped container */
-  .group-box{background:var(--surface);border:2px solid #BBD7CE;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(46,111,94,.06);}
-  .group-bar{background:var(--accent-soft);padding:9px 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #D5E7E1;}
-  .group-name{font-size:13px;font-weight:800;color:var(--accent);display:flex;align-items:center;gap:6px;}
-  .group-ungroup{border:0;background:rgba(255,255,255,.75);color:var(--muted);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;cursor:pointer;}
-
-  /* Single ungrouped card */
-  .single-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
-
-  .row{padding:11px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #F4EFE6;cursor:pointer;}
+  /* Common Row */
+  .row{padding:11px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(235,228,214,.65);position:relative;}
   .row:last-child{border-bottom:0;}
-  .row.selected{background:#F0F7F4;}
-
-  .chk{width:21px;height:21px;border-radius:7px;border:2px solid #CFC6B7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;}
+  .chk{width:21px;height:21px;border-radius:7px;border:2px solid #CFC6B7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:#fff;}
   .chk.done{background:var(--accent);border-color:var(--accent);}
-  .sel-chk{width:21px;height:21px;border-radius:50%;border:2px solid var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:#fff;}
-  .sel-chk.on{background:var(--accent);}
-
   .rmain{flex:1;min-width:0;}
   .rname{font-size:14px;font-weight:600;color:var(--ink);}
   .rname.done{text-decoration:line-through;color:var(--muted);}
   .rmeta{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap;}
   .tag-m{font-size:10.5px;font-weight:700;color:var(--month);background:var(--month-soft);padding:2px 6px;border-radius:5px;}
-  .tag-w{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--surface-2);padding:2px 6px;border-radius:5px;}
+  .tag-w{font-size:10.5px;font-weight:700;color:var(--muted);background:rgba(244,239,230,.9);padding:2px 6px;border-radius:5px;}
   .tag-day{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 6px;border-radius:5px;}
-  .tag-day.unset{color:#9E9282;background:#F5F2EC;}
-
   .who{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;flex-shrink:0;}
   .who.me{background:var(--accent-soft);color:var(--accent);}
   .who.hb{background:var(--husband-soft);color:var(--husband);}
   .who.both{background:var(--both-soft);color:var(--both);}
 
-  /* Floating group action bar when selecting */
-  .float-bar{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);width:calc(100% - 36px);max-width:354px;background:var(--ink);color:#fff;border-radius:14px;padding:11px 14px;display:none;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:25;}
-  .float-bar.show{display:flex;}
-  .float-bar span{font-size:13px;font-weight:700;}
-  .group-go{border:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;}
+  /* Ungrouped card */
+  .single-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+
+  /* Style A: Soft tint fill + colored border (NO title bar) */
+  .grp-a-green{background:#F1F8F5;border:1.5px solid #8CC2B2;border-radius:16px;overflow:hidden;}
+  .grp-a-blue{background:#F2F6FC;border:1.5px solid #96B7DF;border-radius:16px;overflow:hidden;}
+
+  /* Style B: Crisp white card + thick left accent stripe (NO title bar) */
+  .grp-b-green{background:var(--surface);border:1px solid var(--line);border-left:5px solid #2E6F5E;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(44,38,31,.04);}
+  .grp-b-blue{background:var(--surface);border:1px solid var(--line);border-left:5px solid #2F629E;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(44,38,31,.04);}
+
+  /* Style C: Colored outline + subtle vertical connector line (NO title bar) */
+  .grp-c-green{background:var(--surface);border:1.5px solid #9AC9BA;border-radius:16px;overflow:hidden;position:relative;}
+  .grp-c-green .row{padding-left:24px;}
+  .grp-c-green::before{content:'';position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:#A7D1C4;border-radius:2px;}
+  .grp-c-green .row::after{content:'';position:absolute;left:8.5px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:#2E6F5E;}
+
+  .grp-c-blue{background:var(--surface);border:1.5px solid #9DBCE2;border-radius:16px;overflow:hidden;position:relative;}
+  .grp-c-blue .row{padding-left:24px;}
+  .grp-c-blue::before{content:'';position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:#A8C3E6;border-radius:2px;}
+  .grp-c-blue .row::after{content:'';position:absolute;left:8.5px;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:#2F629E;}
 
   .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:390px;background:rgba(251,248,243,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 0 14px;z-index:20;}
   .bitem{text-align:center;font-size:11px;font-weight:700;color:var(--muted);}
@@ -106,7 +93,7 @@
 <body>
 <div class="phone">
   <div class="top">
-    <div class="eyebrow"><span class="dot"></span>SALIM ROUTINE · V7 시안 2차</div>
+    <div class="eyebrow"><span class="dot"></span>SALIM ROUTINE · V7 시안 3차</div>
     <div class="title-row">
       <h1>12월 1주차 할 일</h1>
       <span class="week-pill">1주차 (12/1~7) ▾</span>
@@ -120,27 +107,15 @@
     </div>
   </div>
 
-  <div class="toolbar">
-    <div class="day-toggle">
-      <button id="vAll" class="dtbtn on" onclick="setView('all')">모아 보기</button>
-      <button id="vDay" class="dtbtn" onclick="setView('day')">요일별</button>
-    </div>
-    <button id="selBtn" class="select-btn" onclick="toggleSelectMode()">☑ 선택해서 묶기</button>
+  <div class="style-bar">
+    <button class="sbtn on" onclick="setStyle('a',this)">A. 색 틴트+테두리</button>
+    <button class="sbtn" onclick="setStyle('b',this)">B. 왼쪽 컬러 띠</button>
+    <button class="sbtn" onclick="setStyle('c',this)">C. 연결선+테두리</button>
   </div>
 
-  <div id="dayStrip" class="day-strip" style="display:none;"></div>
-
-  <div class="summary">
-    <span>주간 5개 + <b>1주차 월간 3개</b></span>
-    <span>완료 2 / 8</span>
-  </div>
+  <div id="note" class="sec-note">제목 줄 없이 <b>연한 배경색 + 컬러 테두리</b>로만 한 묶음임을 보여줘요.</div>
 
   <div id="listArea" class="list"></div>
-
-  <div id="floatBar" class="float-bar">
-    <span id="selCount">2개 선택됨</span>
-    <button class="group-go" onclick="makeGroup()">📦 그룹화</button>
-  </div>
 
   <div class="bnav">
     <div class="bitem on"><span class="bi">✓</span>오늘 · 루틴</div>
@@ -150,160 +125,63 @@
 </div>
 
 <script>
-const DAYS = ['월','화','수','목','금','토','일'];
-let groups = [
-  { id:'g1', name:'🫧 한 번에 묶인 살림 (세탁 · 침구)', itemIds:[1,2,3] }
+const G1 = [
+  { name:'침구·베개커버 교체', freq:'주간', day:'토', who:'me', done:true },
+  { name:'고양이 방석·담요 빨래', freq:'월간 · 1주차', day:'토', who:'me', done:false },
+  { name:'세탁기 통세척', freq:'월간 · 1주차', day:'일', who:'hb', done:false }
 ];
-let items = [
-  { id:1, name:'침구·베개커버 교체', freq:'주간', day:'토', who:'me', done:true },
-  { id:2, name:'고양이 방석·담요 빨래', freq:'월간 · 1주차', day:'토', who:'me', done:false },
-  { id:3, name:'세탁기 통세척', freq:'월간 · 1주차', day:'일', who:'hb', done:false },
-  { id:4, name:'욕실 배수구·타일 솔질', freq:'주간', day:'토', who:'hb', done:true },
-  { id:5, name:'칫솔·샤워타월 삶기/교체', freq:'월간 · 1주차', day:'토', who:'both', done:false },
-  { id:6, name:'분리수거 · 음식물 비우기', freq:'주간', day:'화', who:'hb', done:false },
-  { id:7, name:'현관 먼지 쓸기 · 신발장 정리', freq:'주간', day:'목', who:'me', done:false },
-  { id:8, name:'냉장고 유통기한 정리', freq:'주간', day:'미지정', who:'both', done:false }
+const G2 = [
+  { name:'욕실 배수구·타일 솔질', freq:'주간', day:'토', who:'hb', done:true },
+  { name:'칫솔·샤워타월 삶기/교체', freq:'월간 · 1주차', day:'토', who:'both', done:false }
 ];
-
-let viewMode = 'all';
-let dayFilter = '전체';
-let selectMode = false;
-let selected = new Set();
+const REST = [
+  { name:'분리수거 · 음식물 비우기', freq:'주간', day:'화', who:'hb', done:false },
+  { name:'현관 먼지 쓸기 · 신발장 정리', freq:'주간', day:'목', who:'me', done:false },
+  { name:'냉장고 유통기한 정리', freq:'주간', day:'일', who:'both', done:false }
+];
 
 function whoBadge(w){
   if(w==='me') return '<span class="who me">나</span>';
   if(w==='hb') return '<span class="who hb">남편</span>';
   return '<span class="who both">함께</span>';
 }
-
 function rowHTML(r){
-  const isMonth = r.freq.includes('월간');
-  const isSel = selected.has(r.id);
-  const left = selectMode
-    ? `<div class="sel-chk ${isSel?'on':''}">${isSel?'✓':''}</div>`
-    : `<div class="chk ${r.done?'done':''}" onclick="toggleDone(event,${r.id})">${r.done?'✓':''}</div>`;
-  return `<div class="row ${isSel?'selected':''}" onclick="onRowClick(${r.id})">
-    ${left}
+  const isM = r.freq.includes('월간');
+  return `<div class="row">
+    <div class="chk ${r.done?'done':''}">${r.done?'✓':''}</div>
     <div class="rmain">
-      <div class="rname ${!selectMode && r.done?'done':''}">${r.name}</div>
+      <div class="rname ${r.done?'done':''}">${r.name}</div>
       <div class="rmeta">
-        <span class="${isMonth?'tag-m':'tag-w'}">${r.freq}</span>
-        <span class="tag-day ${r.day==='미지정'?'unset':''}">${r.day==='미지정'?'요일 미지정':r.day+'요일'}</span>
+        <span class="${isM?'tag-m':'tag-w'}">${r.freq}</span>
+        <span class="tag-day">${r.day}요일</span>
       </div>
     </div>
     ${whoBadge(r.who)}
   </div>`;
 }
 
-function render(){
-  const ds = document.getElementById('dayStrip');
-  if(viewMode==='day'){
-    ds.style.display='grid';
-    ds.innerHTML = DAYS.map(d=>{
-      const cnt = items.filter(x=>x.day===d).length;
-      return `<div class="dcell ${dayFilter===d?'on':''}" onclick="pickDay('${d}')"><div class="dl">${d}</div><div class="dc">${cnt}건</div></div>`;
-    }).join('');
-  } else {
-    ds.style.display='none';
+function setStyle(s, btn){
+  if(btn){
+    document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
   }
-
-  const list = document.getElementById('listArea');
-  let html = '';
-
-  const groupedIds = new Set();
-  if(viewMode==='all'){
-    groups.forEach(g=>{
-      const gRows = g.itemIds.map(id=>items.find(x=>x.id===id)).filter(Boolean);
-      if(!gRows.length) return;
-      gRows.forEach(r=>groupedIds.add(r.id));
-      html += `<div class="group-box">
-        <div class="group-bar">
-          <span class="group-name">${g.name}</span>
-          <button class="group-ungroup" onclick="ungroup('${g.id}')">묶음 해제</button>
-        </div>
-        ${gRows.map(rowHTML).join('')}
-      </div>`;
-    });
-    const rest = items.filter(x=>!groupedIds.has(x.id));
-    if(rest.length){
-      html += `<div class="single-card">${rest.map(rowHTML).join('')}</div>`;
-    }
-  } else {
-    const order = dayFilter==='전체' ? [...DAYS, '미지정'] : [dayFilter];
-    order.forEach(d=>{
-      const rows = items.filter(x=>x.day===d);
-      if(!rows.length) return;
-      html += `<div class="single-card">
-        <div class="group-bar" style="background:#FCFBF8;border-bottom:1px solid var(--line);">
-          <span class="group-name" style="color:var(--ink);">${d==='미지정'?'📌 요일 미지정':'📅 '+d+'요일'}</span>
-          <span style="font-size:11.5px;color:var(--muted);font-weight:700;">${rows.length}개</span>
-        </div>
-        ${rows.map(rowHTML).join('')}
-      </div>`;
-    });
-  }
-
-  list.innerHTML = html;
-
-  const fb = document.getElementById('floatBar');
-  if(selectMode && selected.size>=1){
-    fb.classList.add('show');
-    document.getElementById('selCount').textContent = `${selected.size}개 선택됨`;
-  } else {
-    fb.classList.remove('show');
-  }
+  const notes = {
+    a:'제목 줄 없이 <b>연한 배경색 + 컬러 테두리</b>로만 한 묶음임을 보여줘요.',
+    b:'제목 줄 없이 <b>왼쪽 두꺼운 컬러 띠</b>로만 한 묶음임을 구분해요.',
+    c:'제목 줄 없이 <b>컬러 테두리 + 세로 연결선</b>으로 이어진 일임을 보여줘요.'
+  };
+  document.getElementById('note').innerHTML = notes[s];
+  const g1Cls = `grp-${s}-green`;
+  const g2Cls = `grp-${s}-blue`;
+  document.getElementById('listArea').innerHTML = `
+    <div class="${g1Cls}">${G1.map(rowHTML).join('')}</div>
+    <div class="${g2Cls}">${G2.map(rowHTML).join('')}</div>
+    <div class="single-card">${REST.map(rowHTML).join('')}</div>
+  `;
 }
-
-function onRowClick(id){
-  if(selectMode){
-    if(selected.has(id)) selected.delete(id); else selected.add(id);
-    render();
-  }
-}
-function toggleDone(e,id){
-  e.stopPropagation();
-  const it = items.find(x=>x.id===id);
-  it.done = !it.done;
-  render();
-}
-function toggleSelectMode(){
-  selectMode = !selectMode;
-  selected.clear();
-  const btn = document.getElementById('selBtn');
-  btn.classList.toggle('active', selectMode);
-  btn.textContent = selectMode ? '취소' : '☑ 선택해서 묶기';
-  render();
-}
-function makeGroup(){
-  if(selected.size < 2) return;
-  const ids = Array.from(selected);
-  groups.forEach(g=>{ g.itemIds = g.itemIds.filter(id=>!selected.has(id)); });
-  groups = groups.filter(g=>g.itemIds.length>0);
-  groups.push({ id:'g'+Date.now(), name:`📦 묶인 살림 (${ids.length}개)`, itemIds:ids });
-  toggleSelectMode();
-}
-function ungroup(gid){
-  groups = groups.filter(g=>g.id!==gid);
-  render();
-}
-function setView(v){
-  viewMode = v; dayFilter = '전체';
-  document.getElementById('vAll').classList.toggle('on', v==='all');
-  document.getElementById('vDay').classList.toggle('on', v==='day');
-  render();
-}
-function pickDay(d){
-  dayFilter = (dayFilter===d)?'전체':d;
-  render();
-}
-
-render();
-if(location.hash==='#select'){
-  toggleSelectMode();
-  selected.add(4); selected.add(5);
-  render();
-}
-if(location.hash==='#day'){ setView('day'); }
+setStyle('a');
+if(location.hash==='#b') setStyle('b', document.querySelectorAll('.sbtn')[1]);
+if(location.hash==='#c') setStyle('c', document.querySelectorAll('.sbtn')[2]);
 </script>
 </body>
 </html>
