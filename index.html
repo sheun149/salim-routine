@@ -2501,10 +2501,15 @@ function asSort(list){
 }
 function asRowHTML(ch){
   var wd = dayKeyOf(ch);
-  var bcls = 'aswdb' + (wd === '6' ? ' sat' : wd === '0' ? ' sun' : '') + (wd === 'x' ? ' xx' : '');
-  var blabel = wd === 'x' ? '미정' : WD_KO[parseInt(wd, 10)];
-  var badge = '<button type="button" class="' + bcls + '" data-act="asEditWd" data-id="' + ch.id + '"' +
-    ' aria-label="' + (wd === 'x' ? '요일 미정 · 요일 정하기' : WD_LONG[parseInt(wd, 10)] + ' · 요일 옮기기') + '">' + blabel + '</button>';
+  var badge;
+  if (ch.daily){
+    badge = '<span class="aswdb daily" aria-hidden="true">매일</span>';
+  } else {
+    var bcls = 'aswdb' + (wd === '6' ? ' sat' : wd === '0' ? ' sun' : '') + (wd === 'x' ? ' xx' : '');
+    var blabel = wd === 'x' ? '미정' : WD_KO[parseInt(wd, 10)];
+    badge = '<button type="button" class="' + bcls + '" data-act="asEditWd" data-id="' + ch.id + '"' +
+      ' aria-label="' + (wd === 'x' ? '요일 미정 · 요일 정하기' : WD_LONG[parseInt(wd, 10)] + ' · 요일 옮기기') + '">' + blabel + '</button>';
+  }
   var tag = ch.weekend ? '<span class="asttag">주간</span>' :
     ch.monthly ? '<span class="asttag mo">월간 ' + asWeekShort(ch) + '</span>' : '';
   var who = '';
