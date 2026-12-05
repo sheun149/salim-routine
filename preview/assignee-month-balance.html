@@ -518,7 +518,8 @@ function personCard(who){
   }).join('');
 
   var wItems = weeklyItems(who).length;
-  var mItems = ITEMS.filter(function (it) { return it.kind === 'monthly' && it.who === who; }).length;
+  var mOcc = 0;
+  WEEKS.forEach(function (w) { mOcc += monthlyItemsFor(w, who).length; });
   var dItems = dailyItems(who).length;
 
   var notes = noteLines(who);
@@ -536,7 +537,7 @@ function personCard(who){
     + '<div class="brk">'
     + (dItems ? '<span class="acc">매일 <b>' + dItems + '</b></span>' : '')
     + '<span>매주 <b>' + wItems + '</b> × ' + WEEKS.length + '주</span>'
-    + '<span>월간 <b>' + mItems + '</b></span>'
+    + '<span>월간 <b>' + mOcc + '</b>번</span>'
     + '</div>'
     + noteHTML
     + '</div>';
