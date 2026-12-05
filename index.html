@@ -1903,7 +1903,7 @@ function weekDaysHTML(){
   var missHTML = missedBlockHTML(), missPlaced = false, tds = todayStr();
   secs.forEach(function(sec){
     /* 오늘 요일 섹션 바로 위에 '안 한 할 일' */
-    if (!missPlaced && missHTML && (sec.isToday || (sec.ds && sec.ds > tds))){ h += missHTML; missPlaced = true; }
+    if (!missPlaced && missHTML && (sec.isToday || (sec.ds && sec.ds > tds) || sec.wd === 'x')){ h += missHTML; missPlaced = true; }
     var open = sectionOpen(sec);
     h += '<div class="wkday" data-key="' + sec.wd + '" data-open="' + (open ? '1' : '0') + '">';
     h += '<button class="wkhead" data-act="foldDay" data-key="' + sec.wd + '" aria-expanded="' + open + '">';
