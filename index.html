@@ -469,6 +469,92 @@ body.sheet-open{overflow:hidden}
 /* 완료 안내 */
 .donenote{display:flex;align-items:center;gap:7px;margin-top:14px;padding:12px 13px;border-radius:14px;
   background:var(--sage-soft);color:#5F6B45;font-size:11.5px;font-weight:700;letter-spacing:-0.02em}
+
+/* ═══════════════ v11 — 지난 기록 2안 · 이번 주 '안 한 할 일' ═══════════════ */
+/* 상세 시트 · 완료 기록 카드 (2안: 칩 + 최근 3건) */
+.histcard{margin-top:14px;background:#fff;border:1px solid #F3ECE0;border-radius:18px;
+  box-shadow:0 1px 2px rgba(96,72,44,.03),0 14px 26px -28px rgba(96,72,44,.7);overflow:hidden}
+.histcard .hc-hd{display:flex;align-items:center;gap:6px;padding:13px 13px 0}
+.histcard .hc-hd .txt{font-size:9.8px;font-weight:800;letter-spacing:.07em;color:#A89680}
+.histcard .hc-hd .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:16px;padding:0 5px;
+  border-radius:6px;background:#F2EADB;color:#8A7455;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.histcard .hc-hd .sub{margin-left:auto;font-size:9.5px;font-weight:700;color:#C0B29D;letter-spacing:-0.01em}
+.qchips{display:flex;gap:6px;margin-top:10px;padding:0 13px 11px;overflow-x:auto;scrollbar-width:none}
+.qchips::-webkit-scrollbar{display:none}
+.qchip{flex:none;height:34px;padding:0 12px;border-radius:10px;background:var(--band);border:1px solid #EFE4D2;
+  font-size:11.5px;font-weight:800;color:#7A6446;letter-spacing:-0.02em;display:flex;align-items:center;gap:5px;
+  transition:background .14s,color .14s,border-color .14s}
+.qchip svg{width:12px;height:12px;color:var(--clay);flex:none}
+.qchip:active{background:#F2EADB}
+.qchip.done{background:var(--sage-soft);border-color:var(--sage-line);color:var(--sage)}
+.qchip.done svg{color:var(--sage)}
+.qchip.pick{border-style:dashed;border-color:#E4D8C4;color:#93795A;position:relative;overflow:hidden;cursor:pointer}
+.qchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
+.chiphint2{font-size:9.5px;font-weight:600;color:#B9AA95;padding:0 13px 9px;margin-top:-5px;letter-spacing:-0.01em}
+.hundo{display:flex;align-items:center;gap:6px;margin:0 13px 9px;padding:8px 10px;border-radius:10px;
+  background:#F3F5E9;font-size:10.5px;font-weight:700;color:#5C6A40;letter-spacing:-0.015em}
+.hundo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hundo button{font-size:10.5px;font-weight:800;color:#4C5734;text-decoration:underline;text-underline-offset:2px;flex:none}
+.hlist2{list-style:none;border-top:1px solid #F2EADC;margin:0;padding:0}
+.hlist2 li{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-bottom:1px solid #F2EADC;position:relative}
+.hlist2 li:last-child{border-bottom:0}
+.hlist2 li.flash{animation:hflash 1.25s ease-out}
+@keyframes hflash{0%{background:#EDF0E0}100%{background:transparent}}
+.hlist2 .rdate{font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-0.025em;font-variant-numeric:tabular-nums}
+.hlist2 .rwd{font-size:10.5px;font-weight:600;color:#A89680;letter-spacing:-0.01em}
+.hlist2 .rtag{font-size:9px;font-weight:800;color:var(--sage);background:#E7EBD8;border-radius:5px;padding:2.5px 5px;margin-left:1px;letter-spacing:-0.01em}
+.hlist2 .rsp{flex:1;min-width:2px}
+.hdel{width:26px;height:26px;flex:none;display:grid;place-items:center;color:#CDBFA9;border-radius:50%}
+.hdel:active{background:var(--brick-soft);color:var(--brick)}
+.hmore{width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:4px;
+  border-top:1px solid #F2EADC;font-size:11px;font-weight:800;color:#7C8659;background:#FEFCF8}
+.hmore svg{width:10px;height:10px;transition:transform .18s}
+.hmore.open svg{transform:rotate(180deg)}
+.hempty{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:11px;font-weight:600;color:var(--mute);border-top:1px solid #F2EADC;padding:0 13px}
+
+/* 상세 시트 · 루틴 설정 접힘 */
+.setrow2{width:100%;margin-top:14px;display:flex;align-items:center;gap:9px;background:#fff;
+  border:1px solid #F3ECE0;border-radius:15px;padding:12px 13px;text-align:left;color:inherit}
+.setrow2 .si{width:28px;height:28px;flex:none;border-radius:9px;background:var(--band);display:grid;place-items:center;color:#A58F6E}
+.setrow2 .st{min-width:0;flex:1}
+.setrow2 .st b{display:block;font-size:11.5px;font-weight:800;color:#4A3826;letter-spacing:-0.02em}
+.setrow2 .st span{display:block;font-size:9.5px;font-weight:600;color:#B4A691;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setrow2 .cv{width:12px;height:12px;flex:none;color:#C6B6A0;transition:transform .18s}
+.setrow2.open .cv{transform:rotate(180deg)}
+.setpanel2{margin-top:7px;border:1px solid #F3ECE0;border-radius:15px;padding:2px 13px 14px;background:#fff}
+.setpanel2[hidden]{display:none}
+
+/* 이번 주 · 안 한 할 일 */
+.missed{margin-top:12px}
+.misshd{display:flex;align-items:center;gap:6px;padding:0 3px 7px}
+.misshd .mic{width:19px;height:19px;border-radius:6px;background:var(--clay-soft);color:var(--clay);display:grid;place-items:center;flex:none}
+.misshd .mic.ok{background:var(--sage-soft);color:var(--sage)}
+.misshd .mtitle{font-size:13px;font-weight:800;color:#33291D;letter-spacing:-0.02em}
+.misshd .mcnt2{min-width:17px;height:17px;padding:0 5px;border-radius:6px;background:var(--clay-soft);color:#B2673F;
+  font-size:9.6px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.misshd .mrange{margin-left:auto;font-size:9.6px;font-weight:700;color:#BCA98D;letter-spacing:-0.01em}
+.misshd .cfol{width:22px;height:22px;border-radius:7px;color:#C2B29B;display:grid;place-items:center;flex:none;margin-left:2px}
+.misshd .cfol svg{transition:transform .18s}
+.misshd .cfol.folded svg{transform:rotate(-90deg)}
+.misscard{background:#fff;border:1px solid #F2E4D5;border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(96,72,44,.04),0 12px 22px -24px rgba(176,110,64,.8)}
+.misscard[hidden]{display:none}
+.misslist{list-style:none;margin:0;padding:0 12px}
+.misslist li{display:grid;grid-template-columns:24px 23px minmax(0,1fr) auto;align-items:center;gap:8px;
+  min-height:48px;padding:8px 0;border-top:1px dashed #F0E7D8}
+.misslist li:first-child{border-top:0}
+.misslist .dtag{width:24px;height:24px;border-radius:8px;background:var(--clay-soft);color:#B2673F;
+  font-size:10px;font-weight:800;display:grid;place-items:center;letter-spacing:-0.02em;flex:none}
+.misslist .tx .t{font-size:13.2px}
+.misslist .tx .m{font-size:9.4px;color:#B3A38D}
+.missempty{display:flex;align-items:center;gap:8px;padding:13px;background:var(--sage-soft);
+  border:1px solid var(--sage-line);border-radius:14px;font-size:11px;font-weight:800;color:#5C6A40;letter-spacing:-0.02em}
+.missempty svg{width:14px;height:14px;flex:none}
+
+/* 되돌리기 버튼이 있는 토스트 */
+.toast.act{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px;padding:10px 13px;pointer-events:auto;width:max-content;max-width:92%}
+.toast.act .tmsg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.toast.act button{flex:none;color:#E8DDBF;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -512,6 +598,7 @@ body.sheet-open{overflow:hidden}
    살림 루틴 · 단일 파일 PWA (F-3 v4)
    - 기존 웹앱(salimroutine.neocities.org)과 같은 데이터 구조(home-routine-v1)
    - 5탭(매일·이번 주·주간·월간·전체) · 월~일 주차 · 담당자(아내/남편/함께)/요일 · 전 탭 그룹화(v9)
+   - v11 — 상세 시트 '완료 기록' 2안(날짜 칩·최근 3건·설정 접힘) · 이번 주 '안 한 할 일'
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
 
@@ -544,6 +631,10 @@ var storageOK = true;
 var dirty = false;
 var sheetCatId = null;
 var newWeeks = [];
+/* v11 — 상세 시트 완료 기록 카드 · 이번 주 '안 한 할 일' */
+var detailSetOpen = false, detailHistMore = false, detailUndo = null, detailFlash = null;
+var detailUndoTimer = 0;
+var missFold = false;
 
 /* ---------- 날짜 ---------- */
 function pad2(n){ return n < 10 ? '0' + n : '' + n; }
@@ -985,10 +1076,26 @@ function catIcon(catId){
 function toast(msg){
   var t = document.getElementById('toast');
   if (!t) return;
+  t.classList.remove('act');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+/* 되돌리기 버튼이 달린 토스트 (v11 · 이번 주 '안 한 할 일') */
+var toastUndoCb = null;
+function toastAction(msg, label, cb){
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.innerHTML = '<span class="tmsg">' + esc(msg) + '</span><button type="button" data-act="toastUndo">' + esc(label) + '</button>';
+  t.classList.add('show', 'act');
+  toastUndoCb = cb;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){
+    t.classList.remove('show', 'act');
+    t.innerHTML = '';
+    toastUndoCb = null;
+  }, 5000);
 }
 function buzz(ms){
   try { if (navigator && navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {}
@@ -1739,6 +1846,51 @@ function weekBodyHTML(sec, mon, to){
   });
   return h + '</div>';
 }
+/* ---------- v11: 이번 주 '안 한 할 일' (오늘보다 앞선 요일의 미완료) ---------- */
+function missedWeekItems(){
+  if (weekShift !== 0) return [];
+  var wr = shownWeek(), mon = wr[0], to = wr[1], today = todayStr();
+  var out = [];
+  weekSections().forEach(function(sec){
+    if (!sec.ds || sec.ds >= today) return;   /* 오늘·미래 요일은 여기에 넣지 않아요 */
+    sec.items.forEach(function(it){
+      if (doneInRange(it.ch, mon, to)) return;
+      out.push({ sec: sec, it: it });
+    });
+  });
+  return out;
+}
+function missedBlockHTML(){
+  if (weekShift !== 0 || selMode) return '';
+  var list = missedWeekItems();
+  if (!list.length){
+    return '<div class="missed" data-miss="1">' +
+      '<div class="misshd"><span class="mic ok">' + ico('check', 11, '', 2.6) + '</span>' +
+      '<span class="mtitle">안 한 할 일</span><span class="mrange">이번 주는 다 했어요</span></div>' +
+      '<div class="missempty">' + ico('check', 14, '', 2.6) + '<span>이번 주 안 한 할 일 없어요 · 오늘 것만 보면 돼요</span></div></div>';
+  }
+  var f = list[0], l = list[list.length - 1];
+  var fw = WD_KO[parseInt(f.sec.wd, 10)] || '', lw = WD_KO[parseInt(l.sec.wd, 10)] || '';
+  var rng = fw === lw ? fw : fw + '~' + lw;
+  var h = '<div class="missed" data-miss="1">';
+  h += '<div class="misshd"><span class="mic">' + ico('clock', 11, '', 2.2) + '</span>' +
+    '<span class="mtitle">안 한 할 일</span><span class="mcnt2">' + list.length + '</span>' +
+    '<span class="mrange">' + rng + '</span>' +
+    '<button type="button" class="cfol' + (missFold ? ' folded' : '') + '" data-act="missFold" aria-expanded="' + (missFold ? 'false' : 'true') + '" aria-label="안 한 할 일 접기">' + ico('chevDown', 14, '', 2.2) + '</button></div>';
+  h += '<div class="misscard"' + (missFold ? ' hidden' : '') + '><ul class="misslist">';
+  list.forEach(function(x){
+    var ch = x.it.ch;
+    var wdl = WD_KO[parseInt(x.sec.wd, 10)] || '';
+    var kmeta = weekKindMeta(x.it);
+    h += '<li>' +
+      '<span class="dtag">' + wdl + '</span>' +
+      '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.sec.ds + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
+      '<div class="tx"><div class="t">' + esc(ch.name) + '</div><div class="m">' + fmtShort(x.sec.ds) + (kmeta ? ' · ' + esc(kmeta) : '') + '</div></div>' +
+      whoSlotHTML(ch.who) + '</li>';
+  });
+  h += '</ul></div></div>';
+  return h;
+}
 function weekDaysHTML(){
   var wr = shownWeek(), mon = wr[0], to = wr[1];
   var secs = weekSections();
@@ -1748,7 +1900,10 @@ function weekDaysHTML(){
       '<br><br><button class="btn ghost sm" data-act="goPlan" data-scope="week">루틴 편성으로 가기</button></div>';
   }
   var h = '';
+  var missHTML = missedBlockHTML(), missPlaced = false, tds = todayStr();
   secs.forEach(function(sec){
+    /* 오늘 요일 섹션 바로 위에 '안 한 할 일' */
+    if (!missPlaced && missHTML && (sec.isToday || (sec.ds && sec.ds > tds))){ h += missHTML; missPlaced = true; }
     var open = sectionOpen(sec);
     h += '<div class="wkday" data-key="' + sec.wd + '" data-open="' + (open ? '1' : '0') + '">';
     h += '<button class="wkhead" data-act="foldDay" data-key="' + sec.wd + '" aria-expanded="' + open + '">';
@@ -1759,6 +1914,7 @@ function weekDaysHTML(){
     if (open) h += weekBodyHTML(sec, mon, to);
     h += '</div>';
   });
+  if (missHTML && !missPlaced) h += missHTML;
   h += '<p class="plannote">한 주는 월요일~일요일 기준이에요. 담당자·요일은 항목을 눌러 바꿀 수 있어요.</p>';
   return h;
 }
@@ -2020,6 +2176,72 @@ function closeSheet(){
   render();
 }
 
+/* ---------- v11: 완료 기록 카드 (2안 — 날짜 칩 + 최근 3건) ---------- */
+function histDateLabel(d){
+  var t = parseYmd(d);
+  return (t.getMonth() + 1) + '월 ' + t.getDate() + '일';
+}
+function relDayLabel(d){
+  var df = dayDiff(d, todayStr());
+  return df === 0 ? '오늘' : df === 1 ? '어제' : df === 2 ? '그제' : '';
+}
+function hasHist(ch, d){ return (ch.history || []).indexOf(d) >= 0; }
+function addHist(ch, d){
+  if (!ch || !d || hasHist(ch, d)) return false;
+  ch.history.push(d); ch.history.sort();
+  return true;
+}
+function delHist(ch, d){
+  if (!ch) return false;
+  var i = ch.history.indexOf(d);
+  if (i < 0) return false;
+  ch.history.splice(i, 1);
+  return true;
+}
+function histCardHTML(ch){
+  var list = (ch.history || []).slice().sort().reverse();
+  var n = list.length;
+  var shown = detailHistMore ? list : list.slice(0, 3);
+  var rest = Math.max(0, n - 3);
+  var h = '<section class="histcard" aria-label="완료 기록">';
+  h += '<div class="hc-hd"><span class="txt">완료 기록</span><span class="cnt">' + n + '</span><span class="sub">' + (detailHistMore ? '전체' : '최근 3건') + '</span></div>';
+  h += '<div class="qchips">';
+  [0, 1, 2].forEach(function(off){
+    var d = addDaysStr(todayStr(), -off);
+    var lbl = off === 0 ? '오늘' : off === 1 ? '어제' : '그제';
+    h += '<button type="button" class="qchip' + (hasHist(ch, d) ? ' done' : '') + '" data-act="histChip" data-id="' + ch.id + '" data-d="' + d + '">' + lbl + '</button>';
+  });
+  h += '<label class="qchip pick">' + ico('calendar', 12) + '날짜 선택<input type="date" id="histPick" max="' + todayStr() + '" value="' + todayStr() + '" aria-label="기록할 날짜 선택"></label>';
+  h += '</div>';
+  h += '<p class="chiphint2">날짜를 누르면 바로 기록돼요 · 실수하면 되돌리기</p>';
+  if (detailUndo && detailUndo.id === ch.id){
+    h += '<div class="hundo"><span>' + esc(fmtK(detailUndo.d)) + ' 기록을 추가했어요</span>' +
+      '<button type="button" data-act="histUndo" data-id="' + ch.id + '">되돌리기</button></div>';
+  }
+  if (!n){
+    h += '<div class="hempty">아직 완료 기록이 없어요</div>';
+  } else {
+    h += '<ul class="hlist2">';
+    shown.forEach(function(d){
+      var rel = relDayLabel(d);
+      h += '<li' + (detailFlash === d ? ' class="flash"' : '') + '>' +
+        '<span class="rdate">' + histDateLabel(d) + '</span>' +
+        '<span class="rwd">(' + WD_KO[parseYmd(d).getDay()] + ')</span>' +
+        (rel ? '<span class="rtag">' + rel + '</span>' : '') +
+        '<span class="rsp"></span>' + whoBadgeHTML(ch.who) +
+        '<button type="button" class="hdel" data-act="histDel" data-id="' + ch.id + '" data-d="' + d + '" aria-label="기록 삭제">' + ico('close', 11, '', 2.4) + '</button>' +
+        '</li>';
+    });
+    h += '</ul>';
+  }
+  if (rest > 0 || detailHistMore){
+    h += '<button type="button" class="hmore' + (detailHistMore ? ' open' : '') + '" data-act="histMore" data-id="' + ch.id + '">' +
+      (detailHistMore ? '접기' : '더보기 · ' + rest + '건') + ico('chevDown', 10, '', 2.3) + '</button>';
+  }
+  h += '</section>';
+  return h;
+}
+
 function detailHTML(ch){
   var st = statusOf(ch);
   var last = lastDone(ch);
@@ -2032,15 +2254,20 @@ function detailHTML(ch){
     statTxt = '아직 완료 기록이 없어요. 오늘 했다면 아래 버튼을 눌러 기록하세요.';
   }
   var opts = S.cats.map(function(c){ return '<option value="' + c.id + '"' + (c.id === ch.catId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
-  var hist = ch.history.slice().reverse().map(function(d){
-    return '<div class="hrow"><span>' + fmtK(d) + (d === todayStr() ? ' · 오늘' : '') + '</span>' +
-      '<button style="margin-left:auto;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#C2563C" data-act="histDel" data-id="' + ch.id + '" data-d="' + d + '" aria-label="기록 삭제">' + ico('close', 11) + '</button></div>';
-  }).join('') || '<div class="hrow empty">기록이 없습니다.</div>';
 
+  /* 상단: 이름 · 상태 요약 · 오늘 완료 · 완료 기록(2안) — 스크롤 없이 바로 보이게 */
   var h = '<div class="shead"><h2>' + esc(ch.name) + '</h2><button class="x" data-act="closeSheet" aria-label="닫기">' + ico('close', 17) + '</button></div>';
   h += '<div class="statbox' + (st.over ? ' over' : '') + '">' + statTxt + '</div>';
   h += '<button class="btn ' + (st.key === 'done' ? 'done' : 'primary') + ' full" data-act="toggle" data-id="' + ch.id + '">' +
        (st.key === 'done' ? ico('check', 15) + ' 오늘 완료함 · 누르면 취소' : '오늘 완료로 기록') + '</button>';
+  h += histCardHTML(ch);
+
+  /* 하단: 루틴 설정 접힘 (이름·카테고리·담당자·주기·메모·영상) */
+  h += '<button type="button" class="setrow2' + (detailSetOpen ? ' open' : '') + '" data-act="detailSet" aria-expanded="' + (detailSetOpen ? 'true' : 'false') + '">';
+  h += '<span class="si">' + ico('gripBars', 13) + '</span>';
+  h += '<span class="st"><b>루틴 설정</b><span>이름 · 카테고리 · 담당자 · 주기 · 메모 · 영상</span></span>';
+  h += ico('chevDown', 12, 'cv', 2.3) + '</button>';
+  h += '<div class="setpanel2"' + (detailSetOpen ? '' : ' hidden') + '>';
   h += '<div class="field"><label>이름</label><input type="text" maxlength="40" data-edit="name" data-id="' + ch.id + '" value="' + esc(ch.name) + '"></div>';
   h += '<div class="field"><label>카테고리</label><select data-edit="catId" data-id="' + ch.id + '">' + opts + '</select></div>';
   h += '<div class="field"><label>루틴 종류 <span class="lblopt">매일 · 주간 · 월간</span></label><div class="swlist">';
@@ -2059,9 +2286,7 @@ function detailHTML(ch){
   h += '<div class="field"><label>주기' + (ch.monthly ? ' <span class="lblopt">월간 루틴은 주차로 정해요</span>' : '') + '</label><div class="inline"><input type="number" min="0" inputmode="numeric" data-edit="cycleDays" data-id="' + ch.id + '" value="' + (ch.cycleDays || 0) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
   h += '<div class="field"><label>살림 방법 · 메모</label><textarea data-edit="method" data-id="' + ch.id + '" rows="3" placeholder="청소 순서, 쓰는 세제, 주의할 점">' + esc(ch.method || '') + '</textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label>' + videoFieldHTML(ch) + '</div>';
-  h += '<div class="hists"><div class="hhead">완료 기록</div>' + hist;
-  h += '<div class="hadd"><input type="date" id="histDate" max="' + todayStr() + '" value="' + todayStr() + '">' +
-       '<button class="btn ghost sm" data-act="histAdd" data-id="' + ch.id + '">기록 추가</button></div></div>';
+  h += '</div>';
   h += '<button class="btn ghost danger full" data-act="delChore" data-id="' + ch.id + '">' + ico('trash', 14) + ' 이 살림 삭제</button>';
   return h;
 }
@@ -2096,6 +2321,8 @@ function openDetail(id){
   var ch = find(id);
   if (!ch) return;
   detailId = id;
+  /* v11 — 시트를 열 때마다 설정은 접힌 채, 기록은 최근 3건부터 */
+  detailSetOpen = false; detailHistMore = false; detailUndo = null; detailFlash = null;
   openSheet(detailHTML(ch));
 }
 function refreshDetail(){
@@ -2107,6 +2334,15 @@ function refreshDetail(){
   var top = sheet.scrollTop;
   sheet.innerHTML = '<div class="grab"></div>' + detailHTML(ch);
   sheet.scrollTop = top;
+}
+/* 되돌리기 안내는 7초 뒤에 스스로 사라져요 */
+function startDetailUndo(){
+  clearTimeout(detailUndoTimer);
+  detailUndoTimer = setTimeout(function(){
+    if (!detailUndo) return;
+    detailUndo = null; detailFlash = null;
+    if (detailId) refreshDetail();
+  }, 7000);
 }
 
 function openOverdue(){
@@ -2829,9 +3065,63 @@ document.addEventListener('click', function(e){
       }
       break;
     }
+    /* v11 — 완료 기록 칩·더보기·되돌리기 · 루틴 설정 접힘 */
+    case 'histChip': {
+      var hc = find(id), hd = t.getAttribute('data-d');
+      if (!hc || !hd) break;
+      if (hasHist(hc, hd)){ toast(fmtK(hd) + '는 이미 기록돼 있어요'); break; }
+      addHist(hc, hd);
+      detailFlash = hd; detailUndo = { id: hc.id, d: hd };
+      buzz(8); touchMotion(); startDetailUndo();
+      break;
+    }
+    case 'histUndo': {
+      var uc = find(id);
+      if (uc && detailUndo && detailUndo.d){
+        delHist(uc, detailUndo.d);
+        detailUndo = null; detailFlash = null;
+        clearTimeout(detailUndoTimer);
+        touchMotion(); toast('기록을 되돌렸어요');
+      }
+      break;
+    }
+    case 'histMore': detailHistMore = !detailHistMore; refreshDetail(); break;
+    case 'detailSet': detailSetOpen = !detailSetOpen; refreshDetail(); break;
+    /* v11 — 이번 주 '안 한 할 일' */
+    case 'missDone': {
+      var mc = find(id), md = t.getAttribute('data-d');
+      if (!mc || !md) break;
+      if (hasHist(mc, md)){ toast('이미 기록돼 있어요'); break; }
+      addHist(mc, md);
+      buzz(8);
+      touchMotion();
+      toastAction(mc.name + ' · 완료로 기록했어요', '되돌리기', (function(cid, dd){
+        return function(){
+          var c3 = find(cid);
+          if (c3 && delHist(c3, dd)){ touchMotion(); toast('되돌렸어요'); }
+        };
+      })(mc.id, md));
+      break;
+    }
+    case 'missFold': missFold = !missFold; render(); break;
+    case 'toastUndo': {
+      var tu = toastUndoCb;
+      toastUndoCb = null;
+      var tl = document.getElementById('toast');
+      if (tl){ tl.classList.remove('show', 'act'); tl.innerHTML = ''; }
+      clearTimeout(toastTimer);
+      if (tu) tu();
+      break;
+    }
     case 'histDel': {
       var ch2 = find(id);
-      if (ch2){ ch2.history = ch2.history.filter(function(d){ return d !== t.getAttribute('data-d'); }); save(); render(); refreshDetail(); }
+      var dd2 = t.getAttribute('data-d');
+      if (ch2){
+        ch2.history = ch2.history.filter(function(d){ return d !== dd2; });
+        if (detailUndo && detailUndo.d === dd2){ detailUndo = null; clearTimeout(detailUndoTimer); }
+        if (detailFlash === dd2) detailFlash = null;
+        save(); render(); refreshDetail();
+      }
       break;
     }
     case 'shareOn': shareConnect(); break;
@@ -2886,6 +3176,19 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
+  /* v11 — 완료 기록 카드의 '날짜 선택' */
+  if (e.target && e.target.id === 'histPick'){
+    var hp = find(detailId), hv = e.target.value;
+    if (hp && hv){
+      if (hasHist(hp, hv)) toast(fmtK(hv) + '는 이미 기록돼 있어요');
+      else {
+        addHist(hp, hv);
+        detailFlash = hv; detailUndo = { id: hp.id, d: hv };
+        buzz(8); touchMotion(); startDetailUndo();
+      }
+    }
+    return;
+  }
   var ne = e.target.closest ? e.target.closest('[data-new="monthly"]') : null;
   if (ne){
     var box = document.getElementById('nrWeeks');
