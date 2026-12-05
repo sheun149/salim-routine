@@ -711,6 +711,14 @@ body.sheet-open{overflow:hidden}
 .aslzero{margin:0 15px 12px;padding:20px 14px;border:1px dashed #E7D9C2;border-radius:14px;background:rgba(255,255,255,.55);
   text-align:center;font-size:10px;font-weight:600;color:#B4A691;line-height:1.55;letter-spacing:-.01em}
 .aslzero b{display:block;font-size:11px;font-weight:800;color:#8C7250;margin-bottom:3px;letter-spacing:-.02em}
+/* ── v14 — 요일 미정 그룹 (담당자별 목록 맨 위) ── */
+.aslgroup.un .aslgh{padding-bottom:5px}
+.aslgroup.un .aslgh b{color:#B2673F}
+.aslgroup.un .aslgh .cnt{color:#C08A63}
+.aslgroup.un .aslgh .split{color:#BD8B5F;font-weight:800;letter-spacing:-.02em}
+.aslgroup.un .aslcard{border-color:#EFDCC0;background:#FFFCF6;box-shadow:0 2px 7px -5px rgba(178,103,63,.55)}
+.aslgroup.un .aswdb.xx{background:#FBEDE4;color:#B5703F}
+.aslgroup.un .aswdb.xx:active{background:#F6E0D2}
 .asempty{margin:0 15px;padding:18px 14px;border:1px dashed #E7D9C2;border-radius:14px;background:rgba(255,255,255,.55);text-align:center;font-size:10.2px;font-weight:600;color:#B4A691;line-height:1.55;letter-spacing:-.01em}
 .asempty b{display:block;font-size:11.2px;font-weight:800;color:#8C9A6E;margin-bottom:3px;letter-spacing:-.02em}
 
@@ -810,6 +818,8 @@ body.sheet-open{overflow:hidden}
    - v11 — 상세 시트 '완료 기록' 2안(날짜 칩·최근 3건·설정 접힘) · 이번 주 '안 한 할 일'
    - v12 — 오늘 한 화면(안 한 할 일 + 오늘 요일 + 매일) · 루틴 편성 '담당자별 한 달'
    - v13 — 담당자별 배분: 주차 선택 · 요일별 배분 · 그 자리에서 요일/담당자 옮기기
+   - v14 — 담당자별 목록 맨 위 '요일 미정' 그룹: 요일 없는 주간·월간 루틴도 그 자리에서 분배
+   - v14 — 살림 추가도 상세 시트와 같은 버튼형(종류 1줄·담당자 4버튼·요일 7버튼)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -2256,6 +2266,12 @@ function asMonthlyItems(w, who){
     return !ch.daily && !ch.weekend && ch.monthly && (!who || ch.who === who) && monthlyInChunk(ch, w);
   });
 }
+/* v14 — 요일이 아직 없는 주간·월간 루틴: 어느 날에도 들어가지 못한 것 (주차와 상관없이 모두) */
+function asUnassignedItems(who){
+  return S.chores.filter(function(ch){
+    return !ch.daily && (ch.weekend || ch.monthly) && dayKeyOf(ch) === 'x' && (!who || ch.who === who);
+  });
+}
 function asTotal(who){
   var n = 0;
   asWeeks().forEach(function(w){ AS_WD.forEach(function(wd){ n += asCellItems(w, wd, who).length; }); });
@@ -2298,7 +2314,10 @@ function asNoWhoCount(who){
   }).length;
 }
 function asNoteLines(who){
-  if (!asTotal(who)) return ['이번 달에 요일과 담당자를 정한 주간 · 월간 루틴이 아직 없어요'];
+  var un = asUnassignedItems(who).length;
+  if (!asTotal(who)) return [un
+    ? '요일을 정한 주간 · 월간 루틴이 아직 없어요 · <b>요일 미정 ' + un + '건</b>은 아래에서 정해요'
+    : '이번 달에 요일과 담당자를 정한 주간 · 월간 루틴이 아직 없어요'];
   var c = asConcentration(who);
   var zeros = asWdStats(who).filter(function(s){ return s.sum === 0; }).map(function(s){ return WD_KO[parseInt(s.wd, 10)] + '요일'; });
   var out = [];
@@ -2316,10 +2335,7 @@ function asNoteLines(who){
   }
   var hh = asHeaviest(who);
   if (hh && hh.n >= 3 && c.alert) out.push('가장 무거운 날 · <b>' + hh.label + ' ' + hh.n + '건</b>');
-  var noWd = S.chores.filter(function(ch){
-    return !ch.daily && (ch.weekend || ch.monthly) && dayKeyOf(ch) === 'x' && (!who || ch.who === who);
-  }).length;
-  if (noWd) out.push('요일 미정 <b>' + noWd + '건</b>은 표에 넣지 못했어요');
+  if (un) out.push('요일 미정 <b>' + un + '건</b> · 아래 목록에서 요일을 정해 주세요');
   var nn = asNoWhoCount(who);
   if (nn) out.push('담당자 미지정 <b>' + nn + '건</b>도 표에 잡히지 않아요');
   return out;
@@ -2471,9 +2487,11 @@ function asStripHTML(){
     else if (hot.length) parts.push('<b>' + hot.map(function(wd){ return WD_KO[parseInt(wd, 10)]; }).join('·') + '요일 ' + maxN + '번</b>으로 가장 많아요');
     if (zeros.length && zeros.length < 7) parts.push('<b>' + zeros.map(function(wd){ return WD_KO[parseInt(wd, 10)]; }).join('·') + '요일</b>은 한 달에 없어요');
   }
+  var unStrip = asUnassignedItems(who).length;
   var msg = parts.length ? parts.join(' · ')
     : (maxN ? (cur ? '이 주는 요일에 고르게 잡혀 있어요' : '요일에 고르게 잡혀 있어요')
-            : (cur ? '이 주엔 아직 잡힌 루틴이 없어요' : '아직 잡힌 루틴이 없어요'));
+            : (unStrip ? '요일을 정하지 않은 <b>' + unStrip + '건</b>은 아래 <b>요일 미정</b>에서 정해요'
+                       : (cur ? '이 주엔 아직 잡힌 루틴이 없어요' : '아직 잡힌 루틴이 없어요')));
   h += '<div class="aswnote' + (warn ? '' : ' ok') + '"><span class="nic">' + ico(warn ? 'alert' : 'check', 11) + '</span><span>' + msg + '</span></div>';
   return h + '</div>';
 }
@@ -2538,6 +2556,16 @@ function asRowsHTML(list){
   });
   return h + '</div>';
 }
+/* v14 — 요일 미정 묶음 (월요일 위에 붙여 놓쳐지지 않게) */
+function asUnGroupHTML(who){
+  var list = asSort(asUnassignedItems(who));
+  if (!list.length) return '';
+  var h = '<div class="aslgroup un">';
+  h += '<div class="aslgh"><b>요일 미정</b><span class="cnt">' + list.length + '개</span>' +
+    '<span class="split">눌러서 요일 정하기</span></div>';
+  h += asRowsHTML(list);
+  return h + '</div>';
+}
 function asGroupHTML(wd, list, showSplit){
   var h = '<div class="aslgroup">';
   h += '<div class="aslgh"><b>' + WD_LONG[parseInt(wd, 10)] + '</b><span class="cnt">' + list.length + '개</span>';
@@ -2579,12 +2607,15 @@ function asListHTML(){
 
   var total = 0;
   AS_WD.forEach(function(wd){ total += asDayItems(wd, who, cur).length; });
+  var unN = asUnassignedItems(who).length;
   h += '<div class="ashead"><span class="wt">요일별 할 일</span>' +
     (cur ? '<span class="wkb">' + asWeekLabel(cur) + ' ' + asRange(cur) + '</span>' : '') +
-    '<span class="wcount">' + total + '개 <span style="color:#D5C8B4">·</span> 매일 ' + d.length + '</span></div>';
+    '<span class="wcount">' + total + '개 <span style="color:#D5C8B4">·</span> 매일 ' + d.length +
+    (unN ? ' <span style="color:#D5C8B4">·</span> <span style="color:#B2673F">미정 ' + unN + '</span>' : '') + '</span></div>';
   h += '<div class="aslsub">' + (cur
     ? '고른 주차의 <b>주간 · 월간</b>만 모았어요 · 배지로 그 자리에서 옮겨요'
     : '한 달 전체예요 · 배지로 요일, 담당자 이름을 눌러 <b>바로 옮겨요</b>') + '</div>';
+  h += asUnGroupHTML(who);
   AS_WD.forEach(function(wd){
     h += asGroupHTML(wd, asSort(asDayItems(wd, who, cur)), true);
   });
@@ -3093,33 +3124,111 @@ function submitPrompt(){
 }
 
 /* ---------- 루틴 추가 / 카테고리 시트 ---------- */
-function openAddRoutine(catId, preset){
-  newWeeks = [];
-  var opts = S.cats.map(function(c){ return '<option value="' + c.id + '"' + (catId === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
+/* v14 — 살림 추가도 상세 시트 '루틴 설정'과 같은 버튼 형식 (종류 1줄 · 담당자 1줄 · 요일 7버튼) */
+var newKind = '', newWho = '', newWd = '';
+var nrDraft = null;
+function nrVal(id){ var el = document.getElementById(id); return el ? el.value : ''; }
+function nrSnapshot(){
+  nrDraft = { name: nrVal('nrName'), catId: nrVal('nrCat'), cycle: nrVal('nrCycle'), method: nrVal('nrMethod'), video: nrVal('nrVideo') };
+  return nrDraft;
+}
+function nrKindHintText(){
+  return {
+    daily: '요일 없이 <b>매일</b> 오늘 화면에 나와요',
+    weekly: '고른 <b>요일마다</b> 한 번씩 나와요',
+    monthly: '고른 <b>주차</b>의 그 요일에 나와요'
+  }[newKind] || '종류를 고르면 <b>오늘 · 이번 주</b> 화면에 나와요';
+}
+function nrWdHintText(){
+  if (newKind === 'daily') return '매일 루틴은 요일 없이 매일 나와요';
+  if (newWd) return WD_LONG[parseInt(newWd, 10)] + '에 한 번';
+  return '요일을 고르지 않으면 <b>요일 미정</b>으로 남아요';
+}
+function nrApplyKind(){
+  document.querySelectorAll('#sheetRoot .seg button[data-act="nrType"]').forEach(function(b){
+    var on = b.getAttribute('data-v') === newKind;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var wk = document.getElementById('nrWeeks');
+  if (wk) wk.classList.toggle('hide', newKind !== 'monthly');
+  var kb = document.getElementById('nrKindHint');
+  if (kb) kb.innerHTML = nrKindHintText();
+  var box = document.getElementById('nrWdBox');
+  if (box){
+    box.classList.toggle('dis', newKind === 'daily');
+    box.querySelectorAll('button').forEach(function(b){
+      var on = b.getAttribute('data-v') === newWd && newKind !== 'daily';
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (newKind === 'daily') b.setAttribute('tabindex', '-1'); else b.removeAttribute('tabindex');
+    });
+  }
+  var hint = document.getElementById('nrWdHint');
+  if (hint) hint.innerHTML = nrWdHintText();
+}
+function nrApplyWho(){
+  document.querySelectorAll('#sheetRoot .btngrp button[data-act="nrWhoPick"]').forEach(function(b){
+    var v = b.getAttribute('data-v'), on = (newWho || '') === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var i = b.querySelector('i');
+    if (i) i.style.background = on ? 'currentColor' : (WHO_COLOR[v] || '#DCCEB9');
+  });
+}
+function nrApplyWd(){
+  var box = document.getElementById('nrWdBox');
+  if (!box) return;
+  box.querySelectorAll('button').forEach(function(b){
+    var on = b.getAttribute('data-v') === newWd && newKind !== 'daily';
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var hint = document.getElementById('nrWdHint');
+  if (hint) hint.innerHTML = nrWdHintText();
+}
+function openAddRoutine(catId, preset, keep){
+  if (!keep){
+    newWeeks = []; newWho = ''; newWd = ''; nrDraft = null;
+    newKind = preset === 'daily' ? 'daily' : preset === 'weekend' ? 'weekly' : preset === 'monthly' ? 'monthly' : '';
+  }
+  var d = nrDraft || {};
+  var curCat = d.catId || catId || (S.cats[0] || {}).id || '';
+  var opts = S.cats.map(function(c){ return '<option value="' + c.id + '"' + (curCat === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
   var h = '<div class="shead"><h2>살림 추가</h2><button class="x" data-act="closeSheet" aria-label="닫기">' + ico('close', 17) + '</button></div>';
-  h += '<div class="field"><label>이름</label><input id="nrName" type="text" maxlength="40" placeholder="예: 전자레인지 닦기"></div>';
+  h += '<div class="field"><label>이름</label><input id="nrName" type="text" maxlength="40" placeholder="예: 전자레인지 닦기" value="' + esc(d.name || '') + '"></div>';
   h += '<div class="field"><label>카테고리</label><select id="nrCat">' + opts + '</select></div>';
-  h += '<div class="field"><label>주기</label><div class="inline"><input id="nrCycle" type="number" min="0" inputmode="numeric" value="7"><span>일마다 (0이면 주기 없음)</span></div></div>';
-  h += '<div class="field"><label>루틴 종류 <span class="lblopt">매일 · 주간 · 월간</span></label><div class="swlist">';
-  h += newSwitch('daily', 'sun', 'sun', '매일 루틴', preset === 'daily');
-  h += newSwitch('weekend', 'cup', 'cup', '주간 루틴', preset === 'weekend');
-  h += newSwitch('monthly', 'calendar', 'cal', '월간 루틴', preset === 'monthly');
+  h += '<div class="field"><label>주기</label><div class="inline"><input id="nrCycle" type="number" min="0" inputmode="numeric" value="' + esc(d.cycle === undefined || d.cycle === null || d.cycle === '' ? '7' : d.cycle) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
+  h += '<div class="field"><label>루틴 종류 <span class="lblopt">하나만 골라요</span></label>';
+  h += '<div class="seg" role="group" aria-label="루틴 종류">';
+  [['daily', 'sun', '매일'], ['weekly', 'cup', '주간'], ['monthly', 'calendar', '월간']].forEach(function(x){
+    var on = newKind === x[0];
+    h += '<button type="button" data-act="nrType" data-v="' + x[0] + '" data-type="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      ico(x[1], 13) + '<span>' + x[2] + '</span></button>';
+  });
+  h += '</div><div class="seghint" id="nrKindHint">' + nrKindHintText() + '</div>';
+  h += '<div id="nrWeeks" class="' + (newKind === 'monthly' ? '' : 'hide') + '">' + monthPickHTML(newWeeks, 'newWeek', null) + '</div>';
   h += '</div>';
-  h += '<div id="nrWeeks" class="' + (preset === 'monthly' ? '' : 'hide') + '">' + monthPickHTML([], 'newWeek', null) + '</div>';
-  h += '</div>';
-  h += '<div class="duo"><div class="field"><label>담당자</label><select id="nrWho">' + optHTML(WHO_DEFS, '') + '</select></div>';
-  h += '<div class="field"><label>요일</label><select id="nrWd">' + optHTML(WD_DEFS, '') + '</select></div></div>';
-  h += '<div class="field"><label>살림 방법 · 메모</label><textarea id="nrMethod" rows="2" placeholder="청소 순서, 쓰는 세제 (선택)"></textarea></div>';
+  h += '<div class="field"><label>담당자</label><div class="btngrp" role="group" aria-label="담당자">';
+  [['me', '아내'], ['husband', '남편'], ['both', '함께'], ['', '미지정']].forEach(function(x){
+    var on = (newWho || '') === x[0];
+    h += '<button type="button" class="' + (on ? 'on' : '') + '" data-act="nrWhoPick" data-v="' + x[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      (x[0] ? '<i style="background:' + (on ? 'currentColor' : WHO_COLOR[x[0]]) + '"></i>' : '') + x[1] + '</button>';
+  });
+  h += '</div></div>';
+  h += '<div class="field"><label>요일</label><div id="nrWdBox" class="wdbtn' + (newKind === 'daily' ? ' dis' : '') + '" role="group" aria-label="요일">';
+  ['1', '2', '3', '4', '5', '6', '0'].forEach(function(w){
+    var on = newWd === w && newKind !== 'daily';
+    h += '<button type="button" class="' + (on ? 'on' : '') + '" data-act="nrWdPick" data-v="' + w + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (newKind === 'daily' ? ' tabindex="-1"' : '') + '>' + WD_KO[parseInt(w, 10)] + '</button>';
+  });
+  h += '</div><div class="wdhint" id="nrWdHint">' + nrWdHintText() + '</div></div>';
+  h += '<div class="field"><label>살림 방법 · 메모</label><textarea id="nrMethod" rows="2" placeholder="청소 순서, 쓰는 세제 (선택)">' + esc(d.method || '') + '</textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label><div class="vfield"><span class="play">' + ico('play', 11) + '</span>';
-  h += '<input id="nrVideo" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"></div>';
+  h += '<input id="nrVideo" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…" value="' + esc(d.video || '') + '"></div>';
   h += '<p class="vhint">유튜브 등 참고 영상 링크를 넣어두면, 항목을 눌러 들어왔을 때 바로 열어볼 수 있어요.</p></div>';
   h += '<div class="btnrow"><button class="btn ghost" data-act="closeSheet">취소</button><button class="btn primary" data-act="saveRoutine">추가</button></div>';
   openSheet(h);
-  setTimeout(function(){ var i = document.getElementById('nrName'); if (i) try { i.focus(); } catch (e) {} }, 90);
-}
-function newSwitch(field, icon, tone, label, checked){
-  return '<label class="sw"><input type="checkbox" data-new="' + field + '"' + (checked ? ' checked' : '') + '>' +
-    '<span class="swi tone-' + tone + '">' + ico(icon, 13) + '</span><span class="swl">' + label + '</span><span class="track"></span></label>';
+  if (!keep) setTimeout(function(){ var i = document.getElementById('nrName'); if (i) try { i.focus(); } catch (e) {} }, 90);
 }
 function monthPickHTML(ws, act, id){
   ws = Array.isArray(ws) ? ws : [];
@@ -3142,16 +3251,17 @@ function syncNewWeekChips(){
 
 function saveNewRoutine(){
   var n = document.getElementById('nrName'), c = document.getElementById('nrCat'), cy = document.getElementById('nrCycle'), me = document.getElementById('nrMethod'), vid = document.getElementById('nrVideo');
-  var whoEl = document.getElementById('nrWho'), wdEl = document.getElementById('nrWd');
   var name = n ? n.value.trim() : '';
   if (!name){ toast('이름을 입력하세요'); return; }
   var catId = c ? c.value : (S.cats[0] || {}).id || '';
   var cycle = Math.max(0, parseInt((cy ? cy.value : '0') || '0', 10) || 0);
   var ch = { id: 'h' + Date.now(), catId: catId, name: name, cycleDays: cycle, method: me ? me.value : '', video: normalizeVideo(vid ? vid.value : ''), history: [] };
-  ch.who = (whoEl && WHO_LABEL[whoEl.value]) ? whoEl.value : '';
-  ch.wd = (wdEl && ['0','1','2','3','4','5','6'].indexOf(wdEl.value) >= 0) ? wdEl.value : '';
+  ch.daily = newKind === 'daily';
+  ch.weekend = newKind === 'weekly';
+  ch.monthly = newKind === 'monthly';
+  ch.who = WHO_LABEL[newWho] ? newWho : '';
+  ch.wd = ['0','1','2','3','4','5','6'].indexOf(String(newWd)) >= 0 ? String(newWd) : '';
   ch.grp = '';
-  document.querySelectorAll('#sheetRoot [data-new]').forEach(function(el){ ch[el.getAttribute('data-new')] = !!el.checked; });
   ch.monthlyWeeks = ch.monthly ? newWeeks.slice() : [];
   S.chores.push(ch);
   save(); render(); closeSheet(); toast('살림을 추가했어요');
@@ -3774,6 +3884,26 @@ document.addEventListener('click', function(e){
       if (nw === 'every') newWeeks = [];
       else { var ni = newWeeks.indexOf(nw); if (ni >= 0) newWeeks.splice(ni, 1); else newWeeks.push(nw); }
       syncNewWeekChips();
+      break;
+    }
+    /* v14 — 살림 추가 시트의 버튼형 설정 */
+    case 'nrType': {
+      var nk = t.getAttribute('data-v');
+      newKind = (newKind === nk) ? '' : nk;
+      nrApplyKind();
+      break;
+    }
+    case 'nrWhoPick': {
+      var nwp = t.getAttribute('data-v');
+      newWho = WHO_LABEL[nwp] ? nwp : '';
+      nrApplyWho();
+      break;
+    }
+    case 'nrWdPick': {
+      if (newKind === 'daily') break;
+      var nwd = t.getAttribute('data-v');
+      newWd = (newWd === nwd) ? '' : nwd;
+      nrApplyWd();
       break;
     }
     case 'editWeek': {
