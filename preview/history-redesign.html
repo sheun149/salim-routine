@@ -249,9 +249,22 @@ svg{display:block}
 body[data-view="1"] #p1,body[data-view="2"] #p2,body[data-view="3"] #p3,body[data-view="0"] #p0{display:block}
 body[data-view="0"] .stage{max-width:430px}
 
+/* 비교 메모 */
+.note3{max-width:430px;margin:6px auto 0;padding:12px 14px;background:#F7F3EA;border:1px solid #E7DECC;border-radius:14px}
+.note3 .nt{font-size:10px;font-weight:800;color:#A08B69;letter-spacing:.05em;margin-bottom:7px}
+.note3 .nr{display:flex;gap:7px;font-size:10.5px;line-height:1.7;color:#7C6C57;letter-spacing:-0.015em}
+.note3 .k{flex:none;min-width:26px;font-weight:800;color:#6B5B45}
+.note3 b{color:#3B2D1D;font-weight:700}
+@media (max-width:430px){
+  .stage{padding:0}
+  .phone{border-radius:0;height:calc(100dvh - 118px);box-shadow:none}
+  .cap{padding:8px 14px 2px}
+  .note3{margin:0;border-radius:0;border-left:0;border-right:0}
+}
+
 /* 스크린샷 모드 */
 body.shot{background:var(--bg)}
-body.shot .labbar,body.shot .cap{display:none}
+body.shot .labbar,body.shot .cap,body.shot .note3{display:none}
 body.shot .stage{max-width:none;padding:0}
 body.shot .phone{height:100dvh;border-radius:0;box-shadow:none}
 body.shot .sheet{border-radius:26px 26px 0 0}
@@ -436,6 +449,14 @@ body.shot .sheet{border-radius:26px 26px 0 0}
     </div>
   </section>
 
+</div>
+
+<div class="note3" id="note3">
+  <div class="nt">숫자로 비교 · 16건 기준</div>
+  <div class="nr"><span class="k">지금</span><span>기록 16건이 <b>849px</b>로 늘어서고, 날짜 바까지 <b>약 1,000px</b> 스크롤</span></div>
+  <div class="nr"><span class="k">1안</span><span>기록 블록 <b>332px</b> · 날짜·<b>+기록</b>이 맨 위</span></div>
+  <div class="nr"><span class="k">2안</span><span>기록 블록 <b>276px</b> · 칩 한 번으로 바로 기록</span></div>
+  <div class="nr"><span class="k">3안</span><span>기록 블록 <b>200px</b> · 5건을 2열 타일 한 화면에</span></div>
 </div>
 
 <script>
