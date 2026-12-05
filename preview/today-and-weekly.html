@@ -962,13 +962,8 @@ function renderOpt2(){
   var h = bannerHTML({
     eyebrow:'오늘 · 12월 5일 토요일', title:'오늘의 살림', note:'모아서 ' + total + '개',
     label:'오늘', done:done, total:total,
-    cap: pct + '% 완료 · ' + (total - done ? '남은 ' + (total - done) + '개' : '모두 끝냈어요')
+    cap: '매일 ' + dDone + '/' + dailies.length + ' · 토요일 ' + tDone + '/' + todaySec.items.length + ' · 안 한 ' + miss.length
   });
-  h += '<div class="sumstrip">';
-  h += '<button class="sumchip alert" type="button" data-act="jump" data-to="sec-miss"><i style="background:#C0703F"></i>안 한 할 일 <b>'+miss.length+'</b></button>';
-  h += '<button class="sumchip" type="button" data-act="jump" data-to="sec-today"><i style="background:#5F6B45"></i>토요일 <b>'+tDone+'/'+todaySec.items.length+'</b></button>';
-  h += '<button class="sumchip" type="button" data-act="jump" data-to="sec-daily"><i style="background:#B4A691"></i>매일 <b>'+dDone+'/'+dailies.length+'</b></button>';
-  h += '</div>';
 
   h += '<div class="feed">';
   h += '<div id="sec-miss">' + missBlockHTML(miss) + '</div>';
