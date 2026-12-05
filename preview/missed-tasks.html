@@ -177,10 +177,13 @@ body[data-view="old"] .missed{display:none}
 .note3 b{color:#3B2D1D;font-weight:700}
 
 @media (max-width:430px){
-  .stage{padding:0}
-  .phone{border-radius:0;height:calc(100dvh - 118px);box-shadow:none}
+  html,body{height:100dvh;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .labbar,.cap{flex:none}
+  .stage{flex:1;min-height:0;padding:0;width:100%}
+  .phone{border-radius:0;height:100%;box-shadow:none}
   .cap{padding:8px 14px 2px}
-  .note3{margin:0;border-radius:0;border-left:0;border-right:0}
+  .note3{display:none}
 }
 
 /* 스크린샷 모드 */
