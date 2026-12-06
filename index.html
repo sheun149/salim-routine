@@ -772,6 +772,18 @@ body.sheet-open{overflow:hidden}
   .aswdhd .caps{display:none}
   .aspavg em{display:none}
 }
+/* v15 — 담당자별에서도 다른 탭과 똑같이: 카드 더미 · 선택해서 묶기 · ⋮⋮ 끌어서 순서 */
+.aslstk{display:flex;flex-direction:column;gap:6px}
+.aslcard.dragging{opacity:.3}
+.aslrow .grip{width:14px;height:30px;margin-left:-3px;color:#CFC4B1}
+.aslrow .grip:active{color:var(--sage);background:var(--sage-soft)}
+.aslrow.selrow{padding-left:7px}
+.aslrow.selrow.sel{background:#F1F7F4}
+.aslrow .selcb{margin-right:1px}
+.aslrow .astx{flex:1;min-width:0;font-size:12.2px;font-weight:600;color:#33291D;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 0}
+.aslbar{display:flex;align-items:center;gap:8px;margin:12px 15px 0}
+.aslbar .wkinfo{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
+.aslbar .wkinfo b{color:#5F6B45}
 </style>
 </head>
 <body>
@@ -820,6 +832,7 @@ body.sheet-open{overflow:hidden}
    - v13 — 담당자별 배분: 주차 선택 · 요일별 배분 · 그 자리에서 요일/담당자 옮기기
    - v14 — 담당자별 목록 맨 위 '요일 미정' 그룹: 요일 없는 주간·월간 루틴도 그 자리에서 분배
    - v14 — 살림 추가도 상세 시트와 같은 버튼형(종류 1줄·담당자 4버튼·요일 7버튼)
+   - v15 — 담당자별에서도 다른 탭과 똑같이: ☑ 선택해서 묶기(그룹화·그룹 해제) · ⋮⋮ 잡고 끌어 카드 순서 바꾸기
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -1222,6 +1235,19 @@ function applyOrder(list, ids){
     if (map[id]){ out.push(map[id]); delete map[id]; }
   });
   list.forEach(function(x){ if (map[x.id]) out.push(x); });
+  return out;
+}
+/* 보이는 항목만 새로 적되, 담당자 필터로 가려 둔 항목의 자리는 지키는 순서 합치기 */
+function mergeOrderIds(prev, ids){
+  if (!Array.isArray(prev) || !prev.length) return ids.slice();
+  var vis = {};
+  ids.forEach(function(id){ vis[id] = 1; });
+  var out = [], put = false;
+  prev.forEach(function(id){
+    if (vis[id]){ if (!put){ ids.forEach(function(x){ out.push(x); }); put = true; } return; }
+    out.push(id);
+  });
+  if (!put) ids.forEach(function(x){ out.push(x); });
   return out;
 }
 /* 참고 영상 링크 — http:// · https:// 만 허용 */
@@ -2524,7 +2550,7 @@ function asRowHTML(ch){
     who = '<button type="button" class="who ' + (WHO_CLS[ch.who] || '') + '"' + (ch.who ? '' : ' style="background:#F4EFE6;color:#A89680"') +
       ' data-act="asEditWho" data-id="' + ch.id + '" aria-label="담당자 ' + asWhoName(ch.who) + ' · 바꾸기">' + asWhoName(ch.who) + '</button>';
   }
-  return '<div class="aslrow">' + badge + tag +
+  return '<div class="aslrow">' + asGripHTML(ch) + badge + tag +
     '<button type="button" class="asltx" data-act="open" data-id="' + ch.id + '">' + esc(ch.name) + '</button>' + who + '</div>';
 }
 function asPickerHTML(ch, field){
@@ -2547,26 +2573,68 @@ function asPickerHTML(ch, field){
   }
   return h;
 }
-function asRowsHTML(list){
-  var h = '<div class="aslcard">';
+/* ── v15 — 다른 탭과 같은 그룹화 · 순서: 한 묶음은 흰 카드 하나, 단독은 항목마다 카드 하나 ── */
+function asGripHTML(ch){
+  return '<button type="button" class="grip" data-blk="' + ch.id + '" aria-label="순서 바꾸기 (잡고 끌어서 이동)" title="잡고 끌어서 이동">' + ico('gripDots', 14, '', 2) + '</button>';
+}
+/* 선택 모드의 행 — 다른 탭의 selPickRowHTML과 같은 모양(☑ · 이름 · 담당자) */
+function asPickRowHTML(ch){
+  var sel = selIds.has(ch.id);
+  var h = '<div class="aslrow selrow' + (sel ? ' sel' : '') + '" data-act="selPick" data-id="' + ch.id + '">';
+  h += '<span class="grip" aria-hidden="true"></span>';
+  h += '<span class="selcb' + (sel ? ' on' : '') + '" aria-hidden="true">' + (sel ? ico('check', 11, '', 3.2) : '') + '</span>';
+  h += '<span class="astx">' + esc(ch.name) + '</span>';
+  h += whoSlotHTML(ch.who);
+  return h + '</div>';
+}
+/* 이번 주 탭과 같은 순서(S.weekDayOrder)를 그 요일 목록에도 적용 */
+function asOrdered(list, wd){
+  if (wd === null || wd === undefined) return list;
+  var ids = (S.weekDayOrder && S.weekDayOrder[wd]) || [];
+  return ids.length ? applyOrder(list, ids) : list;
+}
+function asBlockItems(list){
+  var out = [], seen = {};
+  function membersOf(g){ return list.filter(function(x){ return x.grp === g; }); }
   list.forEach(function(ch){
-    var open = asEdit && asEdit.id === ch.id;
-    if (open) h += '<div class="asqwrap">' + asRowHTML(ch) + asPickerHTML(ch, asEdit.field) + '</div>';
-    else h += asRowHTML(ch);
+    var g = (ch.grp && membersOf(ch.grp).length > 1) ? ch.grp : '';
+    if (g){
+      if (seen[g]) return;
+      seen[g] = 1;
+      out.push({ grp: g, items: membersOf(g) });
+    } else out.push({ grp: '', items: [ch] });
+  });
+  return out;
+}
+function asRowsHTML(list, wd, arr){
+  var blocks = asBlockItems(list);
+  var h = '<div class="aslstk"' + ((wd === null || wd === undefined) ? '' : ' data-wkday="' + wd + '"') +
+    (arr ? ' data-arr="' + arr + '"' : '') + '>';
+  blocks.forEach(function(b){
+    h += '<div class="aslcard' + (b.grp ? ' grpcard' : '') + '" data-block="1" data-ids="' +
+      b.items.map(function(x){ return x.id; }).join(',') + '"' + (b.grp ? ' data-grp="' + esc(b.grp) + '"' : '') + '>';
+    b.items.forEach(function(ch){
+      if (selMode){ h += asPickRowHTML(ch); return; }
+      var open = asEdit && asEdit.id === ch.id;
+      if (open) h += '<div class="asqwrap">' + asRowHTML(ch) + asPickerHTML(ch, asEdit.field) + '</div>';
+      else h += asRowHTML(ch);
+    });
+    h += '</div>';
   });
   return h + '</div>';
 }
 /* v14 — 요일 미정 묶음 (월요일 위에 붙여 놓쳐지지 않게) */
 function asUnGroupHTML(who){
-  var list = asSort(asUnassignedItems(who));
+  var list = asOrdered(asSort(asUnassignedItems(who)), 'x');
   if (!list.length) return '';
   var h = '<div class="aslgroup un">';
   h += '<div class="aslgh"><b>요일 미정</b><span class="cnt">' + list.length + '개</span>' +
     '<span class="split">눌러서 요일 정하기</span></div>';
-  h += asRowsHTML(list);
+  h += asRowsHTML(list, 'x');
   return h + '</div>';
 }
 function asGroupHTML(wd, list, showSplit){
+  list = asOrdered(asSort(list), wd);
   var h = '<div class="aslgroup">';
   h += '<div class="aslgh"><b>' + WD_LONG[parseInt(wd, 10)] + '</b><span class="cnt">' + list.length + '개</span>';
   if (showSplit && list.length){
@@ -2582,7 +2650,7 @@ function asGroupHTML(wd, list, showSplit){
     h += '<div class="aslempty">' + ico('plus', 12, '', 2.2) + '<span>' + WD_KO[parseInt(wd, 10)] + '요일은 ' +
       (asCurWeek() ? '이 주에 ' : '') + '비어 있어요 · 다른 날 배지를 눌러 옮겨 보세요</span></div>';
   } else {
-    h += asRowsHTML(list);
+    h += asRowsHTML(list, wd);
   }
   return h + '</div>';
 }
@@ -2599,7 +2667,7 @@ function asListHTML(){
     if (!rows.length){
       h += '<div class="aslzero"><b>' + when + '엔 아직 루틴이 없어요</b>다른 요일 배지를 눌러 옮겨 보세요</div>';
     } else {
-      h += '<div class="aslgroup">' + asRowsHTML(rows) + '</div>';
+      h += '<div class="aslgroup">' + asRowsHTML(asOrdered(rows, asWd), asWd) + '</div>';
       if (d.length) h += '<div class="aslgroup"><div class="aslempty">' + ico('sun', 12, '', 2) + '<span>매일 루틴 <b>' + d.length + '개</b>는 요일과 상관없이 이 날도 해요</span></div></div>';
     }
     return h;
@@ -2621,12 +2689,19 @@ function asListHTML(){
   });
   if (d.length){
     h += '<div class="aslgroup"><div class="aslgh"><b>매일</b><span class="cnt">' + d.length + '개</span><span class="split">요일 상관없이</span></div>' +
-      asRowsHTML(d) + '</div>';
+      asRowsHTML(d, null, 'dailyOrder') + '</div>';
   }
   return h;
 }
 function assigneeHTML(){
-  var h = '<div class="aspills" role="group" aria-label="담당자 골라 보기">';
+  var h = '';
+  /* v15 — 선택 모드: 다른 탭처럼 목록만 보여 주고 아래에 그룹화 바를 띄워요 */
+  if (selMode){
+    h += '<div class="aslbar"><span class="wkinfo">항목을 눌러 고르고 아래에서 <b>그룹화</b></span>' + selBtnHTML() + '</div>';
+    h += asListHTML();
+    return h;
+  }
+  h += '<div class="aspills" role="group" aria-label="담당자 골라 보기">';
   h += '<button type="button" data-act="asWho" data-who="" class="' + (asWho === '' ? 'on' : '') + '" aria-pressed="' + (asWho === '' ? 'true' : 'false') + '">전체 비교</button>';
   AS_KEYS.forEach(function(k){
     h += '<button type="button" data-act="asWho" data-who="' + k + '" class="' + (asWho === k ? 'on' : '') + '" aria-pressed="' + (asWho === k ? 'true' : 'false') + '">' +
@@ -2635,6 +2710,7 @@ function assigneeHTML(){
   h += '</div>';
   h += asWho ? asPersonHTML(asWho) : asOverallHTML();
   h += asStripHTML();
+  h += '<div class="aslbar"><span class="wkinfo">⋮⋮ 잡고 끌어 순서 · ☑ 선택해서 묶기</span>' + selBtnHTML() + '</div>';
   h += asListHTML();
   return h;
 }
@@ -2650,7 +2726,8 @@ function renderPlan(){
   h += tabsHTML(PLAN_TABS);
   if (scope === 'assignee'){
     h += assigneeHTML();
-    h += '<p class="footnote">이번 달 주간 · 월간 루틴만 셌어요. 요일 배지나 담당자를 눌러 그 자리에서 옮기고, 이름을 누르면 상세가 열려요.</p>';
+    if (selMode) h += selBarHTML();
+    else h += '<p class="footnote">이번 달 주간 · 월간 루틴만 셌어요. 요일 배지나 담당자를 눌러 그 자리에서 옮기고, ⋮⋮를 잡아 끌면 순서가 바뀌어요.</p>';
     el.innerHTML = h;
     return;
   }
@@ -3603,7 +3680,7 @@ function endBlockDrag(){
   var arr = d.stack.getAttribute('data-arr') || '';
   if (wd !== null && wd !== undefined){
     if (!S.weekDayOrder || typeof S.weekDayOrder !== 'object') S.weekDayOrder = {};
-    S.weekDayOrder[wd] = ids;
+    S.weekDayOrder[wd] = mergeOrderIds(S.weekDayOrder[wd], ids);
   } else if (arr === 'weekendCatOrder'){
     if (!S.weekendCatOrder || typeof S.weekendCatOrder !== 'object') S.weekendCatOrder = {};
     S.weekendCatOrder[d.stack.getAttribute('data-cat') || ''] = ids;
@@ -3612,7 +3689,7 @@ function endBlockDrag(){
     S.monthWeekOrder[d.stack.getAttribute('data-wk') || 'every'] = ids;
   } else if (arr && Array.isArray(S[arr])){
     /* 매일 탭 등 카드 더미의 순서 (S.dailyOrder 등) */
-    S[arr] = ids;
+    S[arr] = mergeOrderIds(S[arr], ids);
   }
   buzz(12);
   save(); render();
@@ -3776,6 +3853,12 @@ document.addEventListener('click', function(e){
         var gcats = {};
         picked.forEach(function(c){ gcats[c.catId] = 1; });
         if (Object.keys(gcats).length > 1){ toast('같은 카테고리 항목끼리만 묶을 수 있어요'); break; }
+      }
+      if (scope === 'assignee'){
+        /* 담당자별 목록은 요일 카드로 나뉘어 있어서, 같은 요일 항목끼리만 한 카드로 묶여요 */
+        var gdays2 = {};
+        picked.forEach(function(c){ gdays2[dayKeyOf(c)] = 1; });
+        if (Object.keys(gdays2).length > 1){ toast('담당자별 탭에서는 같은 요일 항목끼리만 묶을 수 있어요'); break; }
       }
       var gid = 'g' + Date.now(), gn = 0;
       picked.forEach(function(c){ c.grp = gid; gn++; });
