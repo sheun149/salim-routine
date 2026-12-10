@@ -479,6 +479,40 @@ body.sheet-open{overflow:hidden}
 .histcard .hc-hd .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:16px;padding:0 5px;
   border-radius:6px;background:#F2EADB;color:#8A7455;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums}
 .histcard .hc-hd .sub{margin-left:auto;font-size:9.5px;font-weight:700;color:#C0B29D;letter-spacing:-0.01em}
+/* v16 — 완료 기록 [목록] / [현황] 전환 · 현황 동그라미 */
+.histcard .hc-tog{display:flex;gap:2px;background:#F4EFE6;border-radius:8px;padding:2px;margin-left:auto;flex:none}
+.histcard .hc-tog button{height:21px;padding:0 8px;border-radius:6px;font-size:9.4px;font-weight:800;color:#A89680;
+  letter-spacing:-.01em;display:flex;align-items:center;gap:3px}
+.histcard .hc-tog button.on{background:#fff;color:#6F7C4E;box-shadow:0 1px 2px rgba(96,72,44,.14)}
+.histcard .hc-tog svg{width:10px;height:10px}
+.rsnav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 8px}
+.rsnav.inside{margin:11px 13px 8px}
+.rsnav .m{font-size:10.6px;font-weight:800;color:#7A6446;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rsnav button{width:24px;height:24px;border-radius:50%;background:#FBF6ED;color:#A58F6E;display:grid;place-items:center;flex:none;padding:0}
+.rsnav button:active{background:#F2EADB}
+.histcard .rsgridwrap{padding:0 13px}
+.rsgrid2{display:grid;gap:6px 2px;justify-items:center}
+.rsgrid2.c7{grid-template-columns:repeat(7,1fr)}
+.rsgrid2.c6{grid-template-columns:repeat(6,1fr)}
+.rsgrid2.c5{grid-template-columns:repeat(5,1fr)}
+.rsdot2{width:22px;height:22px;border-radius:50%;background:#F4EFE6;color:#BCAC93;font-size:9.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;flex:none}
+.rsdot2.done{background:#6F7C4E;color:#fff;box-shadow:0 2px 4px -2px rgba(95,107,69,.55)}
+.rsdot2.future{background:transparent;border:1px dashed #E7D9C2;color:#D3C7B4}
+.rsdot2.today{box-shadow:0 0 0 2px #fff,0 0 0 3.2px rgba(178,103,63,.6)}
+.rsdot2.done.today{box-shadow:0 2px 4px -2px rgba(95,107,69,.55),0 0 0 2px #fff,0 0 0 3.2px rgba(95,107,69,.42)}
+.rsgrid2.sm .rsdot2{width:20px;height:20px;font-size:9px}
+button.rsdot2{transition:transform .12s}
+button.rsdot2:active{transform:scale(.9)}
+.histcard .rsleg2{margin:10px 13px 0}
+.rsleg2{display:flex;gap:12px;margin-top:11px;font-size:9.4px;color:#A89680;font-weight:600;letter-spacing:-.01em}
+.rsleg2 span{display:flex;align-items:center;gap:4px}
+.rsleg2 i{width:9px;height:9px;border-radius:50%;background:#F4EFE6;display:block;flex:none}
+.rsleg2 i.on{background:#6F7C4E}
+.rsleg2 i.fu{background:transparent;border:1px dashed #E0D2BC}
+.histcard .rshint{margin:7px 13px 12px}
+.rshint{margin-top:8px;font-size:9.4px;font-weight:600;color:#BCAE97;letter-spacing:-.01em;line-height:1.5}
+.rshint b{color:#8C9A6E;font-weight:800}
 .qchips{display:flex;gap:6px;margin-top:10px;padding:0 13px 11px;overflow-x:auto;scrollbar-width:none}
 .qchips::-webkit-scrollbar{display:none}
 .qchip{flex:none;height:34px;padding:0 12px;border-radius:10px;background:var(--band);border:1px solid #EFE4D2;
@@ -2972,14 +3006,93 @@ function delHist(ch, d){
   ch.history.splice(i, 1);
   return true;
 }
+/* ---------- v16: 완료 기록 카드 — [목록] / [현황] 동그라미 전환 ---------- */
+var rsView = { y: 0, m: 0, year: 0 };   /* 현황 달력이 보고 있는 기간 */
+var detailMode = {};                     /* 루틴별 마지막으로 본 보기 — 'dots'(현황) / 'list'(목록) */
+(function(){ var t0 = new Date(); rsView.y = t0.getFullYear(); rsView.m = t0.getMonth(); rsView.year = t0.getFullYear(); })();
+
+/* 종류 — 매일(주기 포함): 이번 달 날짜 / 주간: 이번 달 주차 / 월간: 올해 달 */
+function rsKindOf(ch){ return ch.monthly ? 'monthly' : ch.weekend ? 'weekend' : 'daily'; }
+function rsModel(ch){
+  var kind = rsKindOf(ch), today = todayStr(), hist = ch.history || [], slots = [], i, doneN = 0;
+  if (kind === 'monthly'){
+    var curM = today.slice(0, 7);
+    for (i = 1; i <= 12; i++){
+      var mk = rsView.year + '-' + pad2(i);
+      var hit = hist.some(function(x){ return x.slice(0, 7) === mk; });
+      if (hit) doneN++;
+      slots.push({ label: i, key: mk, done: hit, future: mk > curM });
+    }
+    return { kind: kind, title: rsView.year + '년', unit: '개월', doneLabel: '그 달에 함', cols: 6, slots: slots };
+  }
+  if (kind === 'weekend'){
+    var first = new Date(rsView.y, rsView.m, 1), last = new Date(rsView.y, rsView.m + 1, 0);
+    var cur = new Date(first); cur.setDate(1 - ((first.getDay() + 6) % 7));
+    var wk = 0;
+    while (cur <= last){
+      wk++;
+      var ws = ymd(cur), we = addDaysStr(ws, 6);
+      var wdone = hist.some(function(x){ return x >= ws && x <= we; });
+      if (wdone) doneN++;
+      slots.push({ label: wk, key: ws, range: fmtK(ws) + ' ~ ' + fmtK(we), done: wdone, future: ws > today });
+      cur.setDate(cur.getDate() + 7);
+    }
+    return { kind: kind, title: rsView.y + '년 ' + (rsView.m + 1) + '월', unit: '주', doneLabel: '그 주에 함', cols: Math.min(5, slots.length), slots: slots };
+  }
+  var dn = daysInMonth(rsView.y, rsView.m);
+  for (i = 1; i <= dn; i++){
+    var ds = ymd2(rsView.y, rsView.m, i), dd = hist.indexOf(ds) >= 0;
+    if (dd) doneN++;
+    slots.push({ label: i, key: ds, done: dd, future: ds > today, today: ds === today });
+  }
+  return { kind: kind, title: rsView.y + '년 ' + (rsView.m + 1) + '월', unit: '일', doneLabel: '한 날', cols: 7, slots: slots };
+}
+function rsDotsHTML(model, chId){
+  var h = '<div class="rsgrid2 sm c' + model.cols + '">';
+  model.slots.forEach(function(s){
+    var cls = 'rsdot2' + (s.done ? ' done' : '') + (s.future ? ' future' : '') + (s.today ? ' today' : '');
+    if (model.kind === 'daily' && !s.future){
+      var lbl = (rsView.m + 1) + '월 ' + s.label + '일 ' + (s.done ? '완료됨 · 누르면 취소' : '미완료 · 누르면 완료로 기록');
+      h += '<button type="button" class="' + cls + '" data-act="histDot" data-id="' + chId + '" data-d="' + s.key + '"' +
+        ' aria-label="' + lbl + '" aria-pressed="' + (s.done ? 'true' : 'false') + '">' + s.label + '</button>';
+    } else {
+      h += '<span class="' + cls + '"' + (s.range ? ' title="' + s.range + '"' : '') + '>' + s.label + '</span>';
+    }
+  });
+  return h + '</div>';
+}
+function rsDotsCardHTML(ch){
+  var model = rsModel(ch);
+  var h = '<div class="rsnav inside">';
+  h += '<button type="button" data-act="histDotPrev" data-id="' + ch.id + '" aria-label="' + (model.kind === 'monthly' ? '이전 해' : '이전 달') + '">' + ico('chevLeft', 14) + '</button>';
+  h += '<span class="m">' + model.title + '</span>';
+  h += '<button type="button" data-act="histDotNext" data-id="' + ch.id + '" aria-label="' + (model.kind === 'monthly' ? '다음 해' : '다음 달') + '">' + ico('chevRight', 14) + '</button>';
+  h += '</div>';
+  h += '<div class="rsgridwrap">' + rsDotsHTML(model, ch.id) + '</div>';
+  h += '<div class="rsleg2"><span><i class="on"></i>' + model.doneLabel + '</span><span><i></i>안 함</span><span><i class="fu"></i>예정</span></div>';
+  h += model.kind === 'daily'
+    ? '<p class="rshint"><b>동그라미를 누르면</b> 그 날 완료를 바로 바꿀 수 있어요</p>'
+    : '<p class="rshint">동그라미는 그 ' + (model.kind === 'monthly' ? '달' : '주') + '의 완료 여부예요</p>';
+  return h;
+}
 function histCardHTML(ch){
+  var mode = detailMode[ch.id] === 'list' ? 'list' : 'dots';
+  var h = '<section class="histcard" aria-label="완료 기록">';
+  h += '<div class="hc-hd"><span class="txt">완료 기록</span><span class="cnt">' + (ch.history || []).length + '</span>';
+  h += '<div class="hc-tog" role="group" aria-label="보기 방식">';
+  h += '<button type="button" class="' + (mode === 'list' ? 'on' : '') + '" data-act="histMode" data-id="' + ch.id + '" data-v="list" aria-pressed="' + (mode === 'list') + '">' + ico('gripBars', 10) + '목록</button>';
+  h += '<button type="button" class="' + (mode === 'dots' ? 'on' : '') + '" data-act="histMode" data-id="' + ch.id + '" data-v="dots" aria-pressed="' + (mode === 'dots') + '">' + ico('stats', 10) + '현황</button>';
+  h += '</div></div>';
+  h += mode === 'dots' ? rsDotsCardHTML(ch) : histListHTML(ch);
+  h += '</section>';
+  return h;
+}
+function histListHTML(ch){
   var list = (ch.history || []).slice().sort().reverse();
   var n = list.length;
   var shown = detailHistMore ? list : list.slice(0, 3);
   var rest = Math.max(0, n - 3);
-  var h = '<section class="histcard" aria-label="완료 기록">';
-  h += '<div class="hc-hd"><span class="txt">완료 기록</span><span class="cnt">' + n + '</span><span class="sub">' + (detailHistMore ? '전체' : '최근 3건') + '</span></div>';
-  h += '<div class="qchips">';
+  var h = '<div class="qchips">';
   [0, 1, 2].forEach(function(off){
     var d = addDaysStr(todayStr(), -off);
     var lbl = off === 0 ? '오늘' : off === 1 ? '어제' : '그제';
@@ -3012,7 +3125,6 @@ function histCardHTML(ch){
     h += '<button type="button" class="hmore' + (detailHistMore ? ' open' : '') + '" data-act="histMore" data-id="' + ch.id + '">' +
       (detailHistMore ? '접기' : '더보기 · ' + rest + '건') + ico('chevDown', 10, '', 2.3) + '</button>';
   }
-  h += '</section>';
   return h;
 }
 
@@ -3128,6 +3240,9 @@ function openDetail(id){
   detailId = id;
   /* v11 — 시트를 열 때마다 설정은 접힌 채, 기록은 최근 3건부터 */
   detailHistMore = false; detailUndo = null; detailFlash = null;
+  /* v16 — 현황 달력은 상세를 열 때마다 이번 달부터 */
+  var now0 = new Date();
+  rsView.y = now0.getFullYear(); rsView.m = now0.getMonth(); rsView.year = now0.getFullYear();
   openSheet(detailHTML(ch));
 }
 function refreshDetail(){
@@ -4087,6 +4202,42 @@ document.addEventListener('click', function(e){
       break;
     }
     case 'histMore': detailHistMore = !detailHistMore; refreshDetail(); break;
+    /* v16 — 완료 기록 [목록]/[현황] 전환 · 현황 동그라미 */
+    case 'histMode': {
+      var mch = find(id);
+      if (!mch) break;
+      detailMode[mch.id] = t.getAttribute('data-v') === 'list' ? 'list' : 'dots';
+      refreshDetail();
+      break;
+    }
+    case 'histDotPrev':
+    case 'histDotNext': {
+      var pch = find(id), step = act === 'histDotNext' ? 1 : -1;
+      if (!pch) break;
+      if (rsKindOf(pch) === 'monthly'){ rsView.year += step; }
+      else {
+        rsView.m += step;
+        if (rsView.m < 0){ rsView.m = 11; rsView.y--; }
+        else if (rsView.m > 11){ rsView.m = 0; rsView.y++; }
+      }
+      refreshDetail();
+      break;
+    }
+    case 'histDot': {
+      var dch = find(id), dotD = t.getAttribute('data-d');
+      if (!dch || !dotD || dotD > todayStr()) break;
+      if (hasHist(dch, dotD)){
+        delHist(dch, dotD);
+        if (detailUndo && detailUndo.d === dotD){ detailUndo = null; clearTimeout(detailUndoTimer); }
+        if (detailFlash === dotD) detailFlash = null;
+        buzz(6); touchMotion(); toast(fmtK(dotD) + ' 완료를 취소했어요');
+      } else {
+        addHist(dch, dotD);
+        detailFlash = dotD; detailUndo = { id: dch.id, d: dotD };
+        buzz(8); startDetailUndo(); touchMotion();
+      }
+      break;
+    }
     /* v13 — 상세 시트: 루틴 종류 1줄 · 담당자·요일 버튼 */
     case 'ruType': setRoutineType(find(id), t.getAttribute('data-v')); break;
     case 'ruWho': setRoutineWho(find(id), t.getAttribute('data-v')); break;
