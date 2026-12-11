@@ -5,7 +5,7 @@
 
 - 화면·로직: `index.html` (외부 CDN 없음)
 - 아이콘: **살림루틴 3C 아이콘(세이지 바탕 꽉 찬 크림 3D 클레이 홈, 여백 없음)** — `icon-512.png`, `icon-192.png`, `apple-touch-icon.png`, `icon-maskable-512.png`
-- 앱 정보: `manifest.json` · 오프라인 캐시: `sw.js` (버전 `salim-routine-2026-12-11-v17`)
+- 앱 정보: `manifest.json` · 오프라인 캐시: `sw.js` (버전 `salim-routine-2026-12-11-v18`)
 - 폰트: `assets/fonts/Pretendard-*.woff2` (Regular 400 ~ ExtraBold 800)
 - 배너: `assets/hero-f-wide.jpg`
 

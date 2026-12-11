@@ -24,6 +24,8 @@
 :root{
   --bg:#FAF8F4; --ink:#33291D; --ink2:#4A3826; --mute:#AC9B85; --mute2:#B4A691;
   --sage:#5F6B45; --sage-soft:#EFF0E2; --sage-line:#E2E6CF;
+  /* v18 — '아내' 담당자 색: 소프트 로즈 핑크 (세이지·파랑·주황과 구분) */
+  --rose:#B24C63; --rose-soft:#FBEFF2; --rose-line:#EED2D9; --rose-dot:#C45B72;
   --clay:#C0703F; --clay-soft:#FBF0E7; --clay-line:#EBD2C2;
   --brick:#C2563C; --brick-soft:#FBEAE6;
   --hair:#F2EADC; --band:#FBF6ED; --band2:#F5F6EC; --cream:#F1EADC;
@@ -124,7 +126,7 @@ main{padding-bottom:calc(104px + var(--sb))}
 .selcb{width:21px;height:21px;border-radius:7px;border:1.6px solid #D8CEBE;background:#fff;display:grid;place-items:center;flex:none;color:#fff}
 .selcb.on{background:#5F6B45;border-color:#5F6B45}
 .who{font-size:9.6px;font-weight:800;border-radius:999px;padding:3.5px 7px;letter-spacing:-0.01em;white-space:nowrap;flex:none;line-height:1.2}
-.who.me{background:var(--sage-soft);color:#5F6B45}
+.who.me{background:var(--rose-soft);color:var(--rose)}
 .who.hb{background:#EAF1FA;color:#2F629E}
 .who.both{background:#FBF1E1;color:#A86A1E}
 .row.g{grid-template-columns:14px 23px minmax(0,1fr) auto auto;column-gap:9px}
@@ -562,12 +564,18 @@ button.rsdot2:active{transform:scale(.9)}
 .misscard{background:#fff;border:1px solid #F2E4D5;border-radius:14px;overflow:hidden;
   box-shadow:0 1px 2px rgba(96,72,44,.04),0 12px 22px -24px rgba(176,110,64,.8)}
 .misscard[hidden]{display:none}
+/* v18 — '안 한 할 일'을 요일별 박스로 구분 */
+.missgroups{display:flex;flex-direction:column;gap:8px}
+.missgroups[hidden]{display:none}
+.missdayhd{display:flex;align-items:center;gap:6px;padding:9px 12px 7px;border-bottom:1px dashed #F4EBDD}
+.missdayhd .wd{font-size:11px;font-weight:800;color:#7A6446;letter-spacing:-0.02em}
+.missdayhd .dt{font-size:9.6px;font-weight:700;color:#B3A38D;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.missdayhd .dcnt{margin-left:auto;min-width:16px;height:16px;padding:0 5px;border-radius:6px;background:var(--clay-soft);color:#B2673F;
+  font-size:9px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .misslist{list-style:none;margin:0;padding:0 12px}
-.misslist li{display:grid;grid-template-columns:24px 23px minmax(0,1fr) auto;align-items:center;gap:8px;
-  min-height:48px;padding:8px 0;border-top:1px dashed #F0E7D8}
+.misslist li{display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;column-gap:9px;
+  min-height:46px;padding:8px 0;border-top:1px dashed #F0E7D8}
 .misslist li:first-child{border-top:0}
-.misslist .dtag{width:24px;height:24px;border-radius:8px;background:var(--clay-soft);color:#B2673F;
-  font-size:10px;font-weight:800;display:grid;place-items:center;letter-spacing:-0.02em;flex:none}
 .misslist .tx .t{font-size:13.2px}
 .misslist .tx .m{font-size:9.4px;color:#B3A38D}
 /* v17 — '안 한 할 일' 항목도 다른 목록처럼 이름을 누르면 상세 시트 */
@@ -601,7 +609,7 @@ button.rsdot2:active{transform:scale(.9)}
   letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(96,72,44,.04)}
 .aspills button .ad{width:6px;height:6px;border-radius:50%;display:block;flex:none}
 .aspills button.on{background:#fff;color:#3B2D1D;font-weight:800;border-color:#E4D8C6;box-shadow:0 2px 6px -3px rgba(96,72,44,.4)}
-.aspills button[data-who="me"].on{background:var(--sage-soft);border-color:#DDE2C6;color:#5A6543}
+.aspills button[data-who="me"].on{background:var(--rose-soft);border-color:var(--rose-line);color:var(--rose)}
 .aspills button[data-who="husband"].on{background:#EAF1FA;border-color:#CFDFF0;color:#2F629E}
 .aspills button[data-who="both"].on{background:#FBF1E1;border-color:#EFDCC0;color:#A86A1E}
 .aspills button:active{transform:scale(.97)}
@@ -783,7 +791,7 @@ button.rsdot2:active{transform:scale(.9)}
   border:1px solid #EFE4D2;background:#FBF6ED;font-size:11.4px;font-weight:700;color:#9C8B74;letter-spacing:-.02em}
 .btngrp button i{width:5px;height:5px;border-radius:50%;background:#DCCEB9;display:block;flex:none}
 .btngrp button.on{background:#fff;border-color:#4A3826;color:#3B2D1D;font-weight:800;box-shadow:0 1px 3px rgba(96,72,44,.12)}
-.btngrp button.on[data-v="me"]{border-color:#C3CDA9;background:var(--sage-soft);color:#5A6543}
+.btngrp button.on[data-v="me"]{border-color:var(--rose-line);background:var(--rose-soft);color:var(--rose)}
 .btngrp button.on[data-v="husband"]{border-color:#C3D6EC;background:#EAF1FA;color:#2F629E}
 .btngrp button.on[data-v="both"]{border-color:#EBD6B6;background:#FBF1E1;color:#A86A1E}
 .btngrp button.on i{background:currentColor}
@@ -863,7 +871,7 @@ button.rsdot2:active{transform:scale(.9)}
 /* ============================================================
    살림 루틴 · 단일 파일 PWA (F-3 v4)
    - 기존 웹앱(salimroutine.neocities.org)과 같은 데이터 구조(home-routine-v1)
-   - 5탭(매일·주간·월간·전체·담당자별) · 월~일 주차 · 담당자(아내/남편/함께)/요일 · 전 탭 그룹화(v9)
+   - 5탭(전체·매일·주간·월간·담당자별) · 월~일 주차 · 담당자(아내/남편/함께)/요일 · 전 탭 그룹화(v9)
    - v11 — 상세 시트 '완료 기록' 2안(날짜 칩·최근 3건·설정 접힘) · 이번 주 '안 한 할 일'
    - v12 — 오늘 한 화면(안 한 할 일 + 오늘 요일 + 매일) · 루틴 편성 '담당자별 한 달'
    - v13 — 담당자별 배분: 주차 선택 · 요일별 배분 · 그 자리에서 요일/담당자 옮기기
@@ -872,6 +880,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v15 — 담당자별에서도 다른 탭과 똑같이: ☑ 선택해서 묶기(그룹화·그룹 해제) · ⋮⋮ 잡고 끌어 카드 순서 바꾸기
    - v16 — 상세 시트 '완료 기록' 헤더 [목록]/[현황] 전환: 현황은 이번 달 날짜 동그라미(주간은 주차·월간은 달), 눌러서 완료/취소
    - v17 — 이번 주 '안 한 할 일' 항목 이름을 눌러도 상세 시트가 열림(다른 목록과 같은 .tt 버튼)
+   - v18 — '아내' 색을 소프트 로즈로 분리(배지·담당자 탭·담당자 버튼·점) · 루틴 편성 '전체' 탭을 맨 앞으로 · '안 한 할 일'을 요일별 박스로 구분
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -1006,7 +1015,7 @@ function doneInRange(ch, a, b){
 }
 var WHO_LABEL = { me: '아내', husband: '남편', both: '함께' };
 var WHO_CLS = { me: 'me', husband: 'hb', both: 'both' };
-var WHO_COLOR = { me: '#6F7C4E', husband: '#4B7DB0', both: '#C08A2E' };
+var WHO_COLOR = { me: '#C45B72', husband: '#4B7DB0', both: '#C08A2E' };
 var WHO_DEFS = [['', '미지정'], ['me', '아내'], ['husband', '남편'], ['both', '함께']];
 var WD_DEFS = [['', '미지정'], ['1', '월'], ['2', '화'], ['3', '수'], ['4', '목'], ['5', '금'], ['6', '토'], ['0', '일']];
 function whoLabel(w){ return WHO_LABEL[w] || ''; }
@@ -1659,7 +1668,7 @@ function switchView(v){
 }
 
 /* ---------- 탭/칩 ---------- */
-var PLAN_TABS = [['daily', '매일'], ['week', '주간'], ['month', '월간'], ['all', '전체'], ['assignee', '담당자별']];
+var PLAN_TABS = [['all', '전체'], ['daily', '매일'], ['week', '주간'], ['month', '월간'], ['assignee', '담당자별']];
 function tabsHTML(items){
   var h = '<div class="tabs" role="tablist">';
   items.forEach(function(x){
@@ -2166,23 +2175,36 @@ function missedBlockHTML(){
   var f = list[0], l = list[list.length - 1];
   var fw = WD_KO[parseInt(f.sec.wd, 10)] || '', lw = WD_KO[parseInt(l.sec.wd, 10)] || '';
   var rng = fw === lw ? fw : fw + '~' + lw;
+  /* v18 — 같은 요일(같은 날짜)끼리 묶어 요일별 박스로 */
+  var groups = [], gmap = {};
+  list.forEach(function(x){
+    var k = x.sec.wd + '|' + x.sec.ds;
+    if (!gmap[k]){ gmap[k] = { wd: x.sec.wd, ds: x.sec.ds, items: [] }; groups.push(gmap[k]); }
+    gmap[k].items.push(x);
+  });
   var h = '<div class="missed" data-miss="1">';
   h += '<div class="misshd"><span class="mic">' + ico('clock', 11, '', 2.2) + '</span>' +
     '<span class="mtitle">안 한 할 일</span><span class="mcnt2">' + list.length + '</span>' +
     '<span class="mrange">' + rng + '</span>' +
     '<button type="button" class="cfol' + (missFold ? ' folded' : '') + '" data-act="missFold" aria-expanded="' + (missFold ? 'false' : 'true') + '" aria-label="안 한 할 일 접기">' + ico('chevDown', 14, '', 2.2) + '</button></div>';
-  h += '<div class="misscard"' + (missFold ? ' hidden' : '') + '><ul class="misslist">';
-  list.forEach(function(x){
-    var ch = x.it.ch;
-    var wdl = WD_KO[parseInt(x.sec.wd, 10)] || '';
-    var kmeta = weekKindMeta(x.it);
-    h += '<li>' +
-      '<span class="dtag">' + wdl + '</span>' +
-      '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.sec.ds + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
-      '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + fmtShort(x.sec.ds) + (kmeta ? ' · ' + esc(kmeta) : '') + '</div></button></div>' +
-      whoSlotHTML(ch.who) + '</li>';
+  h += '<div class="missgroups"' + (missFold ? ' hidden' : '') + '>';
+  groups.forEach(function(g){
+    var gname = g.wd === 'x' ? '요일 미정' : (WD_LONG[parseInt(g.wd, 10)] || '');
+    h += '<div class="misscard" data-wd="' + g.wd + '" data-d="' + g.ds + '">' +
+      '<div class="missdayhd"><span class="wd">' + gname + '</span>' +
+      (g.ds ? '<span class="dt">· ' + fmtShort(g.ds) + '</span>' : '') +
+      '<span class="dcnt">' + g.items.length + '</span></div>' +
+      '<ul class="misslist">';
+    g.items.forEach(function(x){
+      var ch = x.it.ch, kmeta = weekKindMeta(x.it);
+      h += '<li>' +
+        '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.sec.ds + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
+        '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (kmeta ? '<div class="m">' + esc(kmeta) + '</div>' : '') + '</button></div>' +
+        whoSlotHTML(ch.who) + '</li>';
+    });
+    h += '</ul></div>';
   });
-  h += '</ul></div></div>';
+  h += '</div></div>';
   return h;
 }
 function weekDaysHTML(){
@@ -2283,7 +2305,7 @@ function doneNoteHTML(sum){
 }
 /* ---------- v13: 루틴 편성 › 담당자별 배분 (주차 선택 · 요일별 배분 · 그 자리 배분) ---------- */
 var AS_WHO = {
-  me:      { label: '아내', dot: '#6F7C4E' },
+  me:      { label: '아내', dot: '#C45B72' },
   husband: { label: '남편', dot: '#4B7DB0' },
   both:    { label: '함께', dot: '#C08A2E' }
 };
