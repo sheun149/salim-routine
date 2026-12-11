@@ -570,6 +570,9 @@ button.rsdot2:active{transform:scale(.9)}
   font-size:10px;font-weight:800;display:grid;place-items:center;letter-spacing:-0.02em;flex:none}
 .misslist .tx .t{font-size:13.2px}
 .misslist .tx .m{font-size:9.4px;color:#B3A38D}
+/* v17 — '안 한 할 일' 항목도 다른 목록처럼 이름을 누르면 상세 시트 */
+.misslist .tt{display:block;width:100%;min-width:0;text-align:left;background:none;border:0;padding:0;color:inherit}
+.misslist .tt:active .t{color:var(--sage)}
 .missempty{display:flex;align-items:center;gap:8px;padding:13px;background:var(--sage-soft);
   border:1px solid var(--sage-line);border-radius:14px;font-size:11px;font-weight:800;color:#5C6A40;letter-spacing:-0.02em}
 .missempty svg{width:14px;height:14px;flex:none}
@@ -868,6 +871,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v14 — 살림 추가도 상세 시트와 같은 버튼형(종류 1줄·담당자 4버튼·요일 7버튼)
    - v15 — 담당자별에서도 다른 탭과 똑같이: ☑ 선택해서 묶기(그룹화·그룹 해제) · ⋮⋮ 잡고 끌어 카드 순서 바꾸기
    - v16 — 상세 시트 '완료 기록' 헤더 [목록]/[현황] 전환: 현황은 이번 달 날짜 동그라미(주간은 주차·월간은 달), 눌러서 완료/취소
+   - v17 — 이번 주 '안 한 할 일' 항목 이름을 눌러도 상세 시트가 열림(다른 목록과 같은 .tt 버튼)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -2175,7 +2179,7 @@ function missedBlockHTML(){
     h += '<li>' +
       '<span class="dtag">' + wdl + '</span>' +
       '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.sec.ds + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
-      '<div class="tx"><div class="t">' + esc(ch.name) + '</div><div class="m">' + fmtShort(x.sec.ds) + (kmeta ? ' · ' + esc(kmeta) : '') + '</div></div>' +
+      '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + fmtShort(x.sec.ds) + (kmeta ? ' · ' + esc(kmeta) : '') + '</div></button></div>' +
       whoSlotHTML(ch.who) + '</li>';
   });
   h += '</ul></div></div>';
