@@ -527,15 +527,15 @@ button.rsdot2:active{transform:scale(.9)}
 .qchip.pick{border-style:dashed;border-color:#E4D8C4;color:#93795A;position:relative;overflow:hidden;cursor:pointer}
 .qchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
 .chiphint2{font-size:9.5px;font-weight:600;color:#B9AA95;padding:0 13px 9px;margin-top:-5px;letter-spacing:-0.01em}
-/* v19 — '오늘 완료로 기록' 아래 지난 날짜 버튼(어제·그제·날짜 지정) · 현황만 남김 */
-.recrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.rchip{position:relative;height:44px;border-radius:13px;background:var(--band);border:1px solid #EFE4D2;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
-  transition:background .14s,color .14s,border-color .14s}
-.rchip .rl{font-size:11.5px;font-weight:800;color:#7A6446;letter-spacing:-.02em;line-height:1.15;
+/* v20 — 완료 기록 한 줄 4버튼: 오늘(주 액션) · 어제 · 그제 · 날짜 지정 */
+.recrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+.rchip{position:relative;height:52px;border-radius:13px;background:var(--band);border:1px solid #EFE4D2;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 2px;
+  transition:background .14s,color .14s,border-color .14s,box-shadow .14s}
+.rchip .rl{font-size:11.5px;font-weight:800;color:#7A6446;letter-spacing:-.035em;line-height:1.15;white-space:nowrap;
   display:flex;align-items:center;justify-content:center;gap:3px}
 .rchip .rl svg{width:11px;height:11px;color:var(--clay);flex:none}
-.rchip .rd{font-size:9.4px;font-weight:700;color:#BCA98D;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1}
+.rchip .rd{font-size:9.6px;font-weight:700;color:#BCA98D;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
 .rchip:active{background:#F2EADB}
 .rchip.on{background:var(--sage-soft);border-color:var(--sage-line)}
 .rchip.on .rl{color:var(--sage)}
@@ -544,7 +544,16 @@ button.rsdot2:active{transform:scale(.9)}
 .rchip.pick{border-style:dashed;border-color:#E4D8C4}
 .rchip.pick.on{border-style:solid}
 .rchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
-.rechint{margin:7px 1px 0;font-size:9.6px;font-weight:600;color:#B9AA95;letter-spacing:-.01em;line-height:1.45}
+/* 오늘 — 이 줄의 주 액션(세이지 채움) · 이미 기록했으면 세이지 연한 바탕 + ✓ */
+.rchip.today{background:var(--sage);border-color:var(--sage);box-shadow:0 8px 16px -10px rgba(95,107,69,.9)}
+.rchip.today .rl,.rchip.today .rl svg{color:#fff}
+.rchip.today .rd{color:rgba(255,255,255,.78)}
+.rchip.today:active{background:#65713F}
+.rchip.today.on{background:var(--sage-soft);border-color:var(--sage-line);box-shadow:none}
+.rchip.today.on .rl,.rchip.today.on .rl svg{color:var(--sage)}
+.rchip.today.on .rd{color:#8C9A6E}
+.rchip.today.on:active{background:#E7EBD8}
+.rechint{margin:8px 1px 0;font-size:9.6px;font-weight:600;color:#B9AA95;letter-spacing:-.01em;line-height:1.45}
 .hundo.rec{margin:8px 0 0}
 .hundo{display:flex;align-items:center;gap:6px;margin:0 13px 9px;padding:8px 10px;border-radius:10px;
   background:#F3F5E9;font-size:10.5px;font-weight:700;color:#5C6A40;letter-spacing:-0.015em}
@@ -901,6 +910,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v17 — 이번 주 '안 한 할 일' 항목 이름을 눌러도 상세 시트가 열림(다른 목록과 같은 .tt 버튼)
    - v18 — '아내' 색을 소프트 로즈로 분리(배지·담당자 탭·담당자 버튼·점) · 루틴 편성 '전체' 탭을 맨 앞으로 · '안 한 할 일'을 요일별 박스로 구분
    - v19 — 상세 시트 완료 기록: [목록]/[현황] 전환 없이 현황만 · '오늘 완료로 기록' 아래에 어제·그제·날짜 지정 버튼(그 날짜로 바로 기록·다시 누르면 취소)
+   - v20 — 상세 시트 완료 기록을 한 줄 4버튼으로(오늘 · 어제 · 그제 · 날짜 지정) · 큰 '오늘 완료로 기록' 버튼 제거 · 오늘이 주 액션(세이지)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -3129,23 +3139,28 @@ function rsShowDate(ds){
   if (isNaN(y) || isNaN(m)) return;
   rsView.year = y; rsView.y = y; rsView.m = m;
 }
-/* v19 — '오늘 완료로 기록' 아래: 어제 · 그제 · 날짜 지정 (고른 날짜로 바로 기록 · 다시 누르면 취소) */
+/* v20 — 완료 기록 한 줄 4버튼: 오늘 · 어제 · 그제 · 날짜 지정 (누르면 그 날짜로 바로 기록 · 다시 누르면 취소) */
 function recRowHTML(ch){
   var today = todayStr();
-  var h = '<div class="recrow" role="group" aria-label="다른 날짜로 기록">';
+  var h = '<div class="recrow" role="group" aria-label="완료 기록 날짜">';
+  /* 오늘 — 이 줄의 주 액션 (기록되면 세이지 연한 바탕 + ✓) */
+  var ton = hasHist(ch, today);
+  h += '<button type="button" class="rchip today' + (ton ? ' on' : '') + '" data-act="toggle" data-id="' + ch.id + '"' +
+    ' aria-pressed="' + (ton ? 'true' : 'false') + '" aria-label="' + fmtK(today) + (ton ? ' 완료됨 · 누르면 취소' : ' 완료로 기록') + '">' +
+    '<span class="rl">' + (ton ? ico('check', 11) : '') + '오늘</span><span class="rd">' + fmtShort(today) + '</span></button>';
   [1, 2].forEach(function(off){
     var d = addDaysStr(today, -off), on = hasHist(ch, d), lbl = off === 1 ? '어제' : '그제';
     h += '<button type="button" class="rchip' + (on ? ' on' : '') + '" data-act="histDay" data-id="' + ch.id + '" data-d="' + d + '"' +
       ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + fmtK(d) + (on ? ' 완료됨 · 누르면 취소' : ' 완료로 기록') + '">' +
-      '<span class="rl">' + (on ? '✓ ' : '') + lbl + '</span><span class="rd">' + fmtShort(d) + '</span></button>';
+      '<span class="rl">' + (on ? ico('check', 11) : '') + lbl + '</span><span class="rd">' + fmtShort(d) + '</span></button>';
   });
   var pick = detailPickDate || '', pon = pick ? hasHist(ch, pick) : false;
   h += '<label class="rchip pick' + (pon ? ' on' : '') + '" aria-label="' + (pick ? fmtK(pick) : '기록할 날짜 지정') + '">' +
-    '<span class="rl">' + (pon ? '✓ ' : ico('calendar', 11)) + '날짜 지정</span>' +
+    '<span class="rl">' + (pon ? ico('check', 11) : ico('calendar', 11)) + '날짜 지정</span>' +
     '<span class="rd">' + (pick ? fmtShort(pick) : 'M/D') + '</span>' +
     '<input type="date" id="histPick" max="' + today + '" value="' + pick + '" aria-label="기록할 날짜 지정"></label>';
   h += '</div>';
-  h += '<p class="rechint">어제 · 그제 · 날짜 지정을 누르면 그 날짜로 기록돼요 · 다시 누르면 취소</p>';
+  h += '<p class="rechint">누르면 바로 기록돼요 · 다시 누르면 취소</p>';
   if (detailUndo && detailUndo.id === ch.id && detailUndo.d !== today){
     h += '<div class="hundo rec"><span>' + esc(fmtK(detailUndo.d)) + ' 기록을 추가했어요</span>' +
       '<button type="button" data-act="histUndo" data-id="' + ch.id + '">되돌리기</button></div>';
@@ -3225,8 +3240,6 @@ function detailHTML(ch){
   /* 상단: 이름 · 상태 요약 · 오늘 완료 · 완료 기록(v11 2안 그대로) */
   var h = '<div class="shead"><h2>' + esc(ch.name) + '</h2><button class="x" data-act="closeSheet" aria-label="닫기">' + ico('close', 17) + '</button></div>';
   h += '<div class="statbox' + (st.over ? ' over' : '') + '">' + statTxt + '</div>';
-  h += '<button class="btn ' + (st.key === 'done' ? 'done' : 'primary') + ' full" data-act="toggle" data-id="' + ch.id + '">' +
-       (st.key === 'done' ? ico('check', 15) + ' 오늘 완료함 · 누르면 취소' : '오늘 완료로 기록') + '</button>';
   h += recRowHTML(ch);
   h += histCardHTML(ch);
 
