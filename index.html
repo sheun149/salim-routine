@@ -527,6 +527,25 @@ button.rsdot2:active{transform:scale(.9)}
 .qchip.pick{border-style:dashed;border-color:#E4D8C4;color:#93795A;position:relative;overflow:hidden;cursor:pointer}
 .qchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
 .chiphint2{font-size:9.5px;font-weight:600;color:#B9AA95;padding:0 13px 9px;margin-top:-5px;letter-spacing:-0.01em}
+/* v19 — '오늘 완료로 기록' 아래 지난 날짜 버튼(어제·그제·날짜 지정) · 현황만 남김 */
+.recrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.rchip{position:relative;height:44px;border-radius:13px;background:var(--band);border:1px solid #EFE4D2;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  transition:background .14s,color .14s,border-color .14s}
+.rchip .rl{font-size:11.5px;font-weight:800;color:#7A6446;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;justify-content:center;gap:3px}
+.rchip .rl svg{width:11px;height:11px;color:var(--clay);flex:none}
+.rchip .rd{font-size:9.4px;font-weight:700;color:#BCA98D;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1}
+.rchip:active{background:#F2EADB}
+.rchip.on{background:var(--sage-soft);border-color:var(--sage-line)}
+.rchip.on .rl{color:var(--sage)}
+.rchip.on .rl svg{color:var(--sage)}
+.rchip.on .rd{color:#8C9A6E}
+.rchip.pick{border-style:dashed;border-color:#E4D8C4}
+.rchip.pick.on{border-style:solid}
+.rchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
+.rechint{margin:7px 1px 0;font-size:9.6px;font-weight:600;color:#B9AA95;letter-spacing:-.01em;line-height:1.45}
+.hundo.rec{margin:8px 0 0}
 .hundo{display:flex;align-items:center;gap:6px;margin:0 13px 9px;padding:8px 10px;border-radius:10px;
   background:#F3F5E9;font-size:10.5px;font-weight:700;color:#5C6A40;letter-spacing:-0.015em}
 .hundo span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -881,6 +900,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v16 — 상세 시트 '완료 기록' 헤더 [목록]/[현황] 전환: 현황은 이번 달 날짜 동그라미(주간은 주차·월간은 달), 눌러서 완료/취소
    - v17 — 이번 주 '안 한 할 일' 항목 이름을 눌러도 상세 시트가 열림(다른 목록과 같은 .tt 버튼)
    - v18 — '아내' 색을 소프트 로즈로 분리(배지·담당자 탭·담당자 버튼·점) · 루틴 편성 '전체' 탭을 맨 앞으로 · '안 한 할 일'을 요일별 박스로 구분
+   - v19 — 상세 시트 완료 기록: [목록]/[현황] 전환 없이 현황만 · '오늘 완료로 기록' 아래에 어제·그제·날짜 지정 버튼(그 날짜로 바로 기록·다시 누르면 취소)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -3033,9 +3053,9 @@ function delHist(ch, d){
   ch.history.splice(i, 1);
   return true;
 }
-/* ---------- v16: 완료 기록 카드 — [목록] / [현황] 동그라미 전환 ---------- */
+/* ---------- v16: 완료 기록 카드 — 현황(이번 달 동그라미) ---------- */
 var rsView = { y: 0, m: 0, year: 0 };   /* 현황 달력이 보고 있는 기간 */
-var detailMode = {};                     /* 루틴별 마지막으로 본 보기 — 'dots'(현황) / 'list'(목록) */
+var detailPickDate = '';                 /* v19 — '날짜 지정'으로 고른 날짜(시트를 열 때마다 비움) */
 (function(){ var t0 = new Date(); rsView.y = t0.getFullYear(); rsView.m = t0.getMonth(); rsView.year = t0.getFullYear(); })();
 
 /* 종류 — 매일(주기 포함): 이번 달 날짜 / 주간: 이번 달 주차 / 월간: 올해 달 */
@@ -3102,18 +3122,45 @@ function rsDotsCardHTML(ch){
     : '<p class="rshint">동그라미는 그 ' + (model.kind === 'monthly' ? '달' : '주') + '의 완료 여부예요</p>';
   return h;
 }
+/* v19 — 기록한 날짜가 보이게 현황 달을 그 달로 맞춤 */
+function rsShowDate(ds){
+  if (!ds) return;
+  var y = parseInt(ds.slice(0, 4), 10), m = parseInt(ds.slice(5, 7), 10) - 1;
+  if (isNaN(y) || isNaN(m)) return;
+  rsView.year = y; rsView.y = y; rsView.m = m;
+}
+/* v19 — '오늘 완료로 기록' 아래: 어제 · 그제 · 날짜 지정 (고른 날짜로 바로 기록 · 다시 누르면 취소) */
+function recRowHTML(ch){
+  var today = todayStr();
+  var h = '<div class="recrow" role="group" aria-label="다른 날짜로 기록">';
+  [1, 2].forEach(function(off){
+    var d = addDaysStr(today, -off), on = hasHist(ch, d), lbl = off === 1 ? '어제' : '그제';
+    h += '<button type="button" class="rchip' + (on ? ' on' : '') + '" data-act="histDay" data-id="' + ch.id + '" data-d="' + d + '"' +
+      ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + fmtK(d) + (on ? ' 완료됨 · 누르면 취소' : ' 완료로 기록') + '">' +
+      '<span class="rl">' + (on ? '✓ ' : '') + lbl + '</span><span class="rd">' + fmtShort(d) + '</span></button>';
+  });
+  var pick = detailPickDate || '', pon = pick ? hasHist(ch, pick) : false;
+  h += '<label class="rchip pick' + (pon ? ' on' : '') + '" aria-label="' + (pick ? fmtK(pick) : '기록할 날짜 지정') + '">' +
+    '<span class="rl">' + (pon ? '✓ ' : ico('calendar', 11)) + '날짜 지정</span>' +
+    '<span class="rd">' + (pick ? fmtShort(pick) : 'M/D') + '</span>' +
+    '<input type="date" id="histPick" max="' + today + '" value="' + pick + '" aria-label="기록할 날짜 지정"></label>';
+  h += '</div>';
+  h += '<p class="rechint">어제 · 그제 · 날짜 지정을 누르면 그 날짜로 기록돼요 · 다시 누르면 취소</p>';
+  if (detailUndo && detailUndo.id === ch.id && detailUndo.d !== today){
+    h += '<div class="hundo rec"><span>' + esc(fmtK(detailUndo.d)) + ' 기록을 추가했어요</span>' +
+      '<button type="button" data-act="histUndo" data-id="' + ch.id + '">되돌리기</button></div>';
+  }
+  return h;
+}
 function histCardHTML(ch){
-  var mode = detailMode[ch.id] === 'list' ? 'list' : 'dots';
   var h = '<section class="histcard" aria-label="완료 기록">';
   h += '<div class="hc-hd"><span class="txt">완료 기록</span><span class="cnt">' + (ch.history || []).length + '</span>';
-  h += '<div class="hc-tog" role="group" aria-label="보기 방식">';
-  h += '<button type="button" class="' + (mode === 'list' ? 'on' : '') + '" data-act="histMode" data-id="' + ch.id + '" data-v="list" aria-pressed="' + (mode === 'list') + '">' + ico('gripBars', 10) + '목록</button>';
-  h += '<button type="button" class="' + (mode === 'dots' ? 'on' : '') + '" data-act="histMode" data-id="' + ch.id + '" data-v="dots" aria-pressed="' + (mode === 'dots') + '">' + ico('stats', 10) + '현황</button>';
-  h += '</div></div>';
-  h += mode === 'dots' ? rsDotsCardHTML(ch) : histListHTML(ch);
+  h += '<span class="sub">현황</span></div>';
+  h += rsDotsCardHTML(ch);
   h += '</section>';
   return h;
 }
+/* v11의 완료 기록 목록(최근 3건 + 더보기) — v19부터 화면에는 현황만 나오므로 지금은 호출되지 않음(되살릴 때를 위해 남겨 둠) */
 function histListHTML(ch){
   var list = (ch.history || []).slice().sort().reverse();
   var n = list.length;
@@ -3180,6 +3227,7 @@ function detailHTML(ch){
   h += '<div class="statbox' + (st.over ? ' over' : '') + '">' + statTxt + '</div>';
   h += '<button class="btn ' + (st.key === 'done' ? 'done' : 'primary') + ' full" data-act="toggle" data-id="' + ch.id + '">' +
        (st.key === 'done' ? ico('check', 15) + ' 오늘 완료함 · 누르면 취소' : '오늘 완료로 기록') + '</button>';
+  h += recRowHTML(ch);
   h += histCardHTML(ch);
 
   /* 루틴 설정 — 접힘 없이 바로 펼침 */
@@ -3267,6 +3315,8 @@ function openDetail(id){
   detailId = id;
   /* v11 — 시트를 열 때마다 설정은 접힌 채, 기록은 최근 3건부터 */
   detailHistMore = false; detailUndo = null; detailFlash = null;
+  /* v19 — '날짜 지정'은 시트를 열 때마다 비워 둠 */
+  detailPickDate = '';
   /* v16 — 현황 달력은 상세를 열 때마다 이번 달부터 */
   var now0 = new Date();
   rsView.y = now0.getFullYear(); rsView.m = now0.getMonth(); rsView.year = now0.getFullYear();
@@ -4229,12 +4279,21 @@ document.addEventListener('click', function(e){
       break;
     }
     case 'histMore': detailHistMore = !detailHistMore; refreshDetail(); break;
-    /* v16 — 완료 기록 [목록]/[현황] 전환 · 현황 동그라미 */
-    case 'histMode': {
-      var mch = find(id);
-      if (!mch) break;
-      detailMode[mch.id] = t.getAttribute('data-v') === 'list' ? 'list' : 'dots';
-      refreshDetail();
+    /* v19 — 완료 기록 현황만 · '오늘 완료로 기록' 아래 날짜 버튼(어제·그제) */
+    case 'histDay': {
+      var ndch = find(id), ndD = t.getAttribute('data-d');
+      if (!ndch || !ndD || ndD > todayStr()) break;
+      if (hasHist(ndch, ndD)){
+        delHist(ndch, ndD);
+        if (detailUndo && detailUndo.d === ndD){ detailUndo = null; clearTimeout(detailUndoTimer); }
+        if (detailFlash === ndD) detailFlash = null;
+        buzz(6); touchMotion(); toast(fmtK(ndD) + ' 완료를 취소했어요');
+      } else {
+        addHist(ndch, ndD);
+        detailFlash = ndD; detailUndo = { id: ndch.id, d: ndD };
+        rsShowDate(ndD);
+        buzz(8); startDetailUndo(); touchMotion();
+      }
       break;
     }
     case 'histDotPrev':
@@ -4358,14 +4417,17 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
-  /* v11 — 완료 기록 카드의 '날짜 선택' */
+  /* v19 — '날짜 지정'으로 고른 날짜에 기록 */
   if (e.target && e.target.id === 'histPick'){
     var hp = find(detailId), hv = e.target.value;
     if (hp && hv){
-      if (hasHist(hp, hv)) toast(fmtK(hv) + '는 이미 기록돼 있어요');
+      if (hv > todayStr()){ toast('오늘 이후는 기록할 수 없어요'); return; }
+      detailPickDate = hv;
+      if (hasHist(hp, hv)){ toast(fmtK(hv) + '는 이미 기록돼 있어요'); refreshDetail(); }
       else {
         addHist(hp, hv);
         detailFlash = hv; detailUndo = { id: hp.id, d: hv };
+        rsShowDate(hv);
         buzz(8); touchMotion(); startDetailUndo();
       }
     }
