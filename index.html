@@ -282,6 +282,7 @@ body.dragging-on{-webkit-user-select:none;user-select:none}
 .rsdot{width:16px;height:16px;border-radius:50%;background:#F4EFE6;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#C2B29B;font-variant-numeric:tabular-nums}
 .rsdot.done{background:#6F7C4E;color:#fff}
 .rsdot.future{background:transparent;border:1px solid #EFE4D2;color:transparent}
+.rsdot.off{background:transparent;border:1px solid #EFE4D2;color:#D3C7B4}
 .rsleg{display:flex;gap:14px;justify-content:center;margin-top:14px;font-size:10px;color:var(--ink2);font-weight:500}
 .rsleg span{display:flex;align-items:center;gap:5px}
 .rsleg .rsdot{width:11px;height:11px}
@@ -410,6 +411,8 @@ body.dragging-on{-webkit-user-select:none;user-select:none}
 .wkchip{height:29px;padding:0 11px;border-radius:99px;border:1px solid #EBDCC6;background:#fff;color:#7A6446;font-size:11px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
 .wkchip.on{background:#6F7C4E;border-color:#6F7C4E;color:#fff;box-shadow:0 2px 6px -2px rgba(95,107,69,.5)}
 .wkpick .hint{margin-top:8px;font-size:9.5px;color:#A89680;font-weight:500;line-height:1.6;letter-spacing:-0.01em}
+/* v21 — 반복하는 달(매달·홀수달·짝수달) 칩 줄: 월간 주차 줄 바로 위 */
+.wkpick .wkpar{margin-bottom:11px}
 .hide{display:none!important}
 body.sheet-open{overflow:hidden}
 
@@ -501,6 +504,7 @@ body.sheet-open{overflow:hidden}
   display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em;flex:none}
 .rsdot2.done{background:#6F7C4E;color:#fff;box-shadow:0 2px 4px -2px rgba(95,107,69,.55)}
 .rsdot2.future{background:transparent;border:1px dashed #E7D9C2;color:#D3C7B4}
+.rsdot2.off{background:transparent;border:1px solid #EFE4D2;color:#D3C7B4}
 .rsdot2.today{box-shadow:0 0 0 2px #fff,0 0 0 3.2px rgba(178,103,63,.6)}
 .rsdot2.done.today{box-shadow:0 2px 4px -2px rgba(95,107,69,.55),0 0 0 2px #fff,0 0 0 3.2px rgba(95,107,69,.42)}
 .rsgrid2.sm .rsdot2{width:20px;height:20px;font-size:9px}
@@ -512,6 +516,7 @@ button.rsdot2:active{transform:scale(.9)}
 .rsleg2 i{width:9px;height:9px;border-radius:50%;background:#F4EFE6;display:block;flex:none}
 .rsleg2 i.on{background:#6F7C4E}
 .rsleg2 i.fu{background:transparent;border:1px dashed #E0D2BC}
+.rsleg2 i.of{background:transparent;border:1px solid #E0D2BC}
 .histcard .rshint{margin:7px 13px 12px}
 .rshint{margin-top:8px;font-size:9.4px;font-weight:600;color:#BCAE97;letter-spacing:-.01em;line-height:1.5}
 .rshint b{color:#8C9A6E;font-weight:800}
@@ -528,6 +533,7 @@ button.rsdot2:active{transform:scale(.9)}
 .qchip.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;padding:0;cursor:pointer}
 .chiphint2{font-size:9.5px;font-weight:600;color:#B9AA95;padding:0 13px 9px;margin-top:-5px;letter-spacing:-0.01em}
 /* v20 — 완료 기록 한 줄 4버튼: 오늘(주 액션) · 어제 · 그제 · 날짜 지정 */
+/* v21 — 월간 '반복하는 달'(매달 · 홀수달 · 짝수달) 칩 줄: .wkpar */
 .recrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
 .rchip{position:relative;height:52px;border-radius:13px;background:var(--band);border:1px solid #EFE4D2;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 2px;
@@ -911,6 +917,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v18 — '아내' 색을 소프트 로즈로 분리(배지·담당자 탭·담당자 버튼·점) · 루틴 편성 '전체' 탭을 맨 앞으로 · '안 한 할 일'을 요일별 박스로 구분
    - v19 — 상세 시트 완료 기록: [목록]/[현황] 전환 없이 현황만 · '오늘 완료로 기록' 아래에 어제·그제·날짜 지정 버튼(그 날짜로 바로 기록·다시 누르면 취소)
    - v20 — 상세 시트 완료 기록을 한 줄 4버튼으로(오늘 · 어제 · 그제 · 날짜 지정) · 큰 '오늘 완료로 기록' 버튼 제거 · 오늘이 주 액션(세이지)
+   - v21 — 월간 루틴에 '반복하는 달'(매달 · 홀수달 · 짝수달) 선택: 월간 주차 줄 위에 칩 1줄 · 오늘/이번 주/이번 달/담당자별/통계에 반영
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -944,6 +951,7 @@ var storageOK = true;
 var dirty = false;
 var sheetCatId = null;
 var newWeeks = [];
+var newParity = '';   /* v21 — 살림 추가 시트의 '반복하는 달' */
 /* v11 — 상세 시트 완료 기록 카드 · 이번 주 '안 한 할 일' */
 var detailHistMore = false, detailUndo = null, detailFlash = null;
 var detailUndoTimer = 0;
@@ -996,8 +1004,35 @@ function chunkIdxOf(ds, y, m0){
   return 0;
 }
 function monthlyWeeksOf(ch){ return Array.isArray(ch.monthlyWeeks) ? ch.monthlyWeeks : []; }
+/* v21 — 반복하는 달: '' 매달 · 'odd' 홀수달(1·3·5·7·9·11월) · 'even' 짝수달(2·4·6·8·10·12월) */
+function monthParityOf(ch){
+  var p = ch ? ch.monthParity : '';
+  return (p === 'odd' || p === 'even') ? p : '';
+}
+function matchesMonthParity(ch, month1to12){
+  var p = monthParityOf(ch);
+  if (p === 'odd') return month1to12 % 2 === 1;
+  if (p === 'even') return month1to12 % 2 === 0;
+  return true;
+}
+function parityWord(ch){ var p = monthParityOf(ch); return p === 'odd' ? '홀수달' : p === 'even' ? '짝수달' : ''; }
+/* 주차(월~일)가 속한 달 — 기존 weekMonthLabel · weekChunk와 같은 기준: 그 주의 목요일이 속한 달 */
+function chunkMonth1to12(c){
+  if (!c || !c.start) return new Date().getMonth() + 1;
+  return parseYmd(addDaysStr(c.start, 3)).getMonth() + 1;
+}
+/* 다음에 돌아오는 그 달의 이름 (예: 12월에 보는 홀수달 → '1월 예정') */
+function nextParityMonthLabel(ch, fromMonth1to12){
+  if (!monthParityOf(ch)) return '';
+  for (var k = 1; k <= 12; k++){
+    var m = ((fromMonth1to12 - 1 + k) % 12) + 1;
+    if (matchesMonthParity(ch, m)) return m + '월 예정';
+  }
+  return '';
+}
 function monthlyInChunk(ch, c){
   if (!c) return false;
+  if (!matchesMonthParity(ch, chunkMonth1to12(c))) return false;
   var ws = monthlyWeeksOf(ch);
   if (!ws.length) return true;
   if (ws.indexOf(String(c.idx)) >= 0) return true;
@@ -1006,11 +1041,16 @@ function monthlyInChunk(ch, c){
 }
 function monthlyWeeksLabel(ch){
   var ws = monthlyWeeksOf(ch);
-  if (!ws.length) return '매주';
-  var nums = ws.filter(function(w){ return w !== 'last'; }).map(Number).sort(function(a, b){ return a - b; });
-  var out = nums.map(function(n){ return n + '주차'; });
-  if (ws.indexOf('last') >= 0) out.push('마지막주');
-  return out.join(' · ');
+  var core;
+  if (!ws.length) core = '매주';
+  else {
+    var nums = ws.filter(function(w){ return w !== 'last'; }).map(Number).sort(function(a, b){ return a - b; });
+    var out = nums.map(function(n){ return n + '주차'; });
+    if (ws.indexOf('last') >= 0) out.push('마지막주');
+    core = out.join(' · ');
+  }
+  var pw = parityWord(ch);
+  return pw ? pw + ' ' + core : core;
 }
 var WD_KO = ['일','월','화','수','목','금','토'];
 var WD_LONG = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
@@ -1190,6 +1230,8 @@ function normalizeData(){
     if (Array.isArray(c.monthlyWeeks)){
       c.monthlyWeeks = c.monthlyWeeks.filter(function(w){ return w === 'last' || w === '1' || w === '2' || w === '3' || w === '4'; });
     }
+    /* v21 — 반복하는 달: 'odd' | 'even'이 아니면 매달('')로 정리 */
+    c.monthParity = (c.monthParity === 'odd' || c.monthParity === 'even') ? c.monthParity : '';
     if (!c.catId) c.catId = (S.cats[0] || {}).id || '';
   });
   var migrated = false;
@@ -1825,7 +1867,11 @@ function dueState(ch){
   }
   if (ch.monthly){
     var m = groupStatusOf(ch, 'monthly');
-    return { done: m.done, label: m.done ? '완료' : '이번 달', tone: m.done ? 'done' : 'month', kind: 'monthly' };
+    if (m.done) return { done: true, label: '완료', tone: 'done', kind: 'monthly' };
+    /* v21 — 이 달은 반복하지 않는 달(홀수달·짝수달)이면 다음에 오는 달을 알려줘요 */
+    var curMon = new Date().getMonth() + 1;
+    if (!matchesMonthParity(ch, curMon)) return { done: false, label: nextParityMonthLabel(ch, curMon) || '이번 달 아님', tone: 'plain', kind: 'monthly' };
+    return { done: false, label: '이번 달', tone: 'month', kind: 'monthly' };
   }
   if (ch.history.indexOf(today) >= 0) return { done: true, label: '완료', tone: 'done', kind: 'cycle' };
   if (!ch.cycleDays && ch.history.length) return { done: false, label: '주기 없음', tone: 'plain', kind: 'cycle' };
@@ -2027,9 +2073,13 @@ function monthFeedHTML(){
   var chunks = monthChunks(y, m0);
   var curI = chunkIdxOf(todayStr(), y, m0);
   var fc = effCat();
-  var members = S.chores.filter(function(c){ return c.monthly && (!fc || c.catId === fc); });
+  var allMonthly = S.chores.filter(function(c){ return c.monthly && (!fc || c.catId === fc); });
+  /* v21 — 이번 달에 반복하는 달(매달·홀수달·짝수달)과 맞는 월간 루틴만 */
+  var members = allMonthly.filter(function(c){ return matchesMonthParity(c, m0 + 1); });
   if (!members.length){
-    return '<div class="emptybox"><b>이번 달 월간 루틴이 없어요</b>' + (effCat() ? '다른 카테고리를 골라 보세요.' : '살림을 더할 때 <strong>월간 루틴</strong>을 켜고 주차를 고르면 여기에 주차별로 모여요.') +
+    var otherM = allMonthly.length > 0;
+    return '<div class="emptybox"><b>' + (otherM ? '이 달에 하는 월간 루틴이 없어요' : '이번 달 월간 루틴이 없어요') + '</b>' +
+      (effCat() ? '다른 카테고리를 골라 보세요.' : (otherM ? '홀수달·짝수달 루틴은 그 달에만 여기에 모여요.' : '살림을 더할 때 <strong>월간 루틴</strong>을 켜고 주차를 고르면 여기에 주차별로 모여요.')) +
       '<br><br><button class="btn primary sm" data-act="addMonthly">월간 루틴 추가</button></div>';
   }
   var groups = chunks.map(function(c){
@@ -2066,14 +2116,15 @@ function monthFeedHTML(){
     if (!isFold){
       h += '<div class="wkstack" data-arr="monthWeekOrder" data-wk="' + g.key + '" style="margin-top:7px">';
       h += wkBlocksHTML(g.items, function(ch){
-        if (selMode) return selPickRowHTML(ch, catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'));
+        var pmeta = parityWord(ch) ? monthlyWeeksLabel(ch) + ' · ' : '';
+        if (selMode) return selPickRowHTML(ch, catNameOf(ch.catId) + ' · ' + pmeta + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'));
         var mdone = groupStatusOf(ch, 'monthly').done;
-        return wkItemRowHTML(ch, { done: mdone, meta: catNameOf(ch.catId) + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: mdone ? '이번 달 완료' : '이번 달', tone: mdone ? 'done' : 'month' });
+        return wkItemRowHTML(ch, { done: mdone, meta: catNameOf(ch.catId) + ' · ' + pmeta + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음'), label: mdone ? '이번 달 완료' : '이번 달', tone: mdone ? 'done' : 'month' });
       });
       h += '</div>';
     }
   });
-  h += '<p class="plannote">주차는 월요일~일요일 기준이에요. 체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요.</p>';
+  h += '<p class="plannote">주차는 월요일~일요일 기준이에요. 체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요. 홀수달·짝수달 루틴은 그 달에만 여기에 모여요.</p>';
   return h;
 }
 
@@ -2100,7 +2151,8 @@ function weekKindMeta(it){
   if (it.kind === 'weekend') return '주간 루틴';
   if (it.kind === 'monthly'){
     var c = weekChunk(shownWeek()[0]);
-    return c ? '월간 · ' + c.idx + '주차' : '월간 루틴';
+    var pw = parityWord(it.ch);
+    return c ? ('월간 · ' + (pw ? pw + ' ' : '') + c.idx + '주차') : (pw ? '월간 · ' + pw : '월간 루틴');
   }
   return '';
 }
@@ -2360,10 +2412,16 @@ function asCurWeek(){
 function asThisWeek(w){ var t = todayStr(); return t >= w.start && t <= w.end; }
 function asWeekShort(ch){
   var ws = monthlyWeeksOf(ch);
-  if (!ws.length) return '매주';
-  var ord = ['1', '2', '3', '4', 'last'];
-  return ws.slice().sort(function(a, b){ return ord.indexOf(a) - ord.indexOf(b); })
-    .map(function(w){ return w === 'last' ? '막' : w; }).join('·') + '주';
+  var core;
+  if (!ws.length) core = '매주';
+  else {
+    var ord = ['1', '2', '3', '4', 'last'];
+    core = ws.slice().sort(function(a, b){ return ord.indexOf(a) - ord.indexOf(b); })
+      .map(function(w){ return w === 'last' ? '막' : w; }).join('·') + '주';
+  }
+  /* v21 — 홀수달·짝수달이면 앞에 '홀수달' · '짝수달' */
+  var pw = parityWord(ch);
+  return pw ? pw + ' ' + core : core;
 }
 /* 담당자별 표에 올리는 항목: 매일은 따로, 주간은 매주, 월간은 해당 주차만 */
 function asCellItems(w, wd, who){
@@ -2548,7 +2606,8 @@ function asDayItems(wd, who, week){
     if (who && ch.who !== who) return false;
     if (dayKeyOf(ch) !== wd) return false;
     if (ch.weekend) return true;
-    return week ? monthlyInChunk(ch, week) : true;
+    /* v21 — 한 달 전체(week 없음)일 땐 이번 달에 반복하는 달인지도 본다 */
+    return week ? monthlyInChunk(ch, week) : matchesMonthParity(ch, new Date().getMonth() + 1);
   });
 }
 function asDayStat(wd, who, week){
@@ -2917,7 +2976,7 @@ function statsHTML(){
     nav = '<button class="calnav" data-act="statPrev" aria-label="이전 해">' + ico('chevLeft', 15) + '</button><div class="calmon">' + statPeriodLabel() + '</div><button class="calnav" data-act="statNext" aria-label="다음 해">' + ico('chevRight', 15) + '</button>';
     var curM = today.slice(0, 7);
     for (var m = 1; m <= 12; m++){
-      (function(mk, mm){ slots.push({ label: mm, future: mk > curM, test: function(h){ return h.some(function(x){ return x.slice(0, 7) === mk; }); } }); })(statYear + '-' + pad2(m), m);
+      (function(mk, mm){ slots.push({ label: mm, mm: mm, future: mk > curM, test: function(h){ return h.some(function(x){ return x.slice(0, 7) === mk; }); } }); })(statYear + '-' + pad2(m), m);
     }
   }
 
@@ -2931,14 +2990,18 @@ function statsHTML(){
     var hist = c.history || [], cells = '', doneN = 0;
     slots.forEach(function(s){
       var state = 'no';
+      /* v21 — 월간: 반복하지 않는 달(홀수달·짝수달)은 빈 동그라미로 구분 */
+      var offSlot = (statKind === 'monthly' && s.mm !== undefined && !matchesMonthParity(c, s.mm));
       if (s.test(hist)){ state = 'done'; doneN++; }
+      else if (offSlot) state = 'off';
       else if (s.future) state = 'future';
       cells += '<span class="rsdot ' + state + '">' + s.label + '</span>';
     });
     h += '<div><div class="rsname">' + esc(c.name) + '<span class="c">' + doneN + unit + '</span></div><div class="rsgrid ' + gridCls + '">' + cells + '</div></div>';
   });
   h += '</div>';
-  h += '<div class="rsleg"><span><i class="rsdot done"></i>' + doneLabel + '</span><span><i class="rsdot"></i>' + note + '</span><span><i class="rsdot future"></i>예정</span></div>';
+  h += '<div class="rsleg"><span><i class="rsdot done"></i>' + doneLabel + '</span><span><i class="rsdot"></i>' + note + '</span><span><i class="rsdot future"></i>예정</span>' +
+    (statKind === 'monthly' ? '<span><i class="rsdot off"></i>반복 안 하는 달</span>' : '') + '</div>';
   return h;
 }
 
@@ -3078,7 +3141,8 @@ function rsModel(ch){
       var mk = rsView.year + '-' + pad2(i);
       var hit = hist.some(function(x){ return x.slice(0, 7) === mk; });
       if (hit) doneN++;
-      slots.push({ label: i, key: mk, done: hit, future: mk > curM });
+      /* v21 — 홀수달·짝수달: 반복하지 않는 달은 'off' */
+      slots.push({ label: i, key: mk, done: hit, future: mk > curM, off: !matchesMonthParity(ch, i) });
     }
     return { kind: kind, title: rsView.year + '년', unit: '개월', doneLabel: '그 달에 함', cols: 6, slots: slots };
   }
@@ -3107,7 +3171,7 @@ function rsModel(ch){
 function rsDotsHTML(model, chId){
   var h = '<div class="rsgrid2 sm c' + model.cols + '">';
   model.slots.forEach(function(s){
-    var cls = 'rsdot2' + (s.done ? ' done' : '') + (s.future ? ' future' : '') + (s.today ? ' today' : '');
+    var cls = 'rsdot2' + (s.done ? ' done' : '') + (s.future ? ' future' : '') + (s.today ? ' today' : '') + (s.off && !s.done ? ' off' : '');
     if (model.kind === 'daily' && !s.future){
       var lbl = (rsView.m + 1) + '월 ' + s.label + '일 ' + (s.done ? '완료됨 · 누르면 취소' : '미완료 · 누르면 완료로 기록');
       h += '<button type="button" class="' + cls + '" data-act="histDot" data-id="' + chId + '" data-d="' + s.key + '"' +
@@ -3126,7 +3190,8 @@ function rsDotsCardHTML(ch){
   h += '<button type="button" data-act="histDotNext" data-id="' + ch.id + '" aria-label="' + (model.kind === 'monthly' ? '다음 해' : '다음 달') + '">' + ico('chevRight', 14) + '</button>';
   h += '</div>';
   h += '<div class="rsgridwrap">' + rsDotsHTML(model, ch.id) + '</div>';
-  h += '<div class="rsleg2"><span><i class="on"></i>' + model.doneLabel + '</span><span><i></i>안 함</span><span><i class="fu"></i>예정</span></div>';
+  h += '<div class="rsleg2"><span><i class="on"></i>' + model.doneLabel + '</span><span><i></i>안 함</span><span><i class="fu"></i>예정</span>' +
+    (model.kind === 'monthly' ? '<span><i class="of"></i>반복 안 하는 달</span>' : '') + '</div>';
   h += model.kind === 'daily'
     ? '<p class="rshint"><b>동그라미를 누르면</b> 그 날 완료를 바로 바꿀 수 있어요</p>'
     : '<p class="rshint">동그라미는 그 ' + (model.kind === 'monthly' ? '달' : '주') + '의 완료 여부예요</p>';
@@ -3256,7 +3321,7 @@ function detailHTML(ch){
       ico(d[1], 13) + '<span>' + d[2] + '</span></button>';
   });
   h += '</div><div class="seghint">' + kindHint + '</div>';
-  if (ch.monthly) h += monthPickHTML(ch.monthlyWeeks, 'editWeek', ch.id);
+  if (ch.monthly) h += monthPickHTML(ch.monthlyWeeks, monthParityOf(ch), 'editWeek', ch.id);
   h += '</div>';
 
   /* 담당자 — 1줄 버튼 */
@@ -3471,7 +3536,7 @@ function nrApplyWd(){
 }
 function openAddRoutine(catId, preset, keep){
   if (!keep){
-    newWeeks = []; newWho = ''; newWd = ''; nrDraft = null;
+    newWeeks = []; newParity = ''; newWho = ''; newWd = ''; nrDraft = null;
     newKind = preset === 'daily' ? 'daily' : preset === 'weekend' ? 'weekly' : preset === 'monthly' ? 'monthly' : '';
   }
   var d = nrDraft || {};
@@ -3489,7 +3554,7 @@ function openAddRoutine(catId, preset, keep){
       ico(x[1], 13) + '<span>' + x[2] + '</span></button>';
   });
   h += '</div><div class="seghint" id="nrKindHint">' + nrKindHintText() + '</div>';
-  h += '<div id="nrWeeks" class="' + (newKind === 'monthly' ? '' : 'hide') + '">' + monthPickHTML(newWeeks, 'newWeek', null) + '</div>';
+  h += '<div id="nrWeeks" class="' + (newKind === 'monthly' ? '' : 'hide') + '">' + monthPickHTML(newWeeks, newParity, 'newWeek', null) + '</div>';
   h += '</div>';
   h += '<div class="field"><label>담당자</label><div class="btngrp" role="group" aria-label="담당자">';
   [['me', '아내'], ['husband', '남편'], ['both', '함께'], ['', '미지정']].forEach(function(x){
@@ -3512,16 +3577,34 @@ function openAddRoutine(catId, preset, keep){
   openSheet(h);
   if (!keep) setTimeout(function(){ var i = document.getElementById('nrName'); if (i) try { i.focus(); } catch (e) {} }, 90);
 }
-function monthPickHTML(ws, act, id){
+/* v21 — 반복하는 달 · 주차 선택에 따른 안내 문구 */
+function wkHintText(parity, ws){
+  if (parity !== 'odd' && parity !== 'even') return '여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, 주차는 <b>월요일~일요일</b> 기준이에요.';
+  var wk = monthlyWeeksLabel({ monthlyWeeks: Array.isArray(ws) ? ws : [], monthParity: '' });
+  var mon = parity === 'odd' ? '홀수달(1·3·5·7·9·11월)' : '짝수달(2·4·6·8·10·12월)';
+  return mon + ' ' + wk + '에 ‘이번 주 · 오늘’에 나와요.';
+}
+function monthPickHTML(ws, parity, act, id){
   ws = Array.isArray(ws) ? ws : [];
+  parity = (parity === 'odd' || parity === 'even') ? parity : '';
   var every = !ws.length;
   var defs = [['every', '매주'], ['1', '1주차'], ['2', '2주차'], ['3', '3주차'], ['4', '4주차'], ['last', '마지막주']];
-  var h = '<div class="wkpick"><div class="wkh">' + ico('calendar', 12) + ' 월간 주차 <span>복수 선택 가능</span></div><div class="wkchips">';
+  var idAttr = id ? ' data-id="' + id + '"' : '';
+  var parAct = act === 'newWeek' ? 'newParity' : 'editParity';
+  var h = '<div class="wkpick">';
+  /* v21 — 반복하는 달: 매달 · 홀수달 · 짝수달 (월간 주차 줄 바로 위) */
+  h += '<div class="wkpar"><div class="wkh">반복하는 달</div><div class="wkchips" role="group" aria-label="반복하는 달">';
+  [['', '매달'], ['odd', '홀수달'], ['even', '짝수달']].forEach(function(d){
+    var on = parity === d[0];
+    h += '<button type="button" class="wkchip' + (on ? ' on' : '') + '" data-act="' + parAct + '" data-parity="' + d[0] + '"' + idAttr + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + '</button>';
+  });
+  h += '</div></div>';
+  h += '<div class="wkh">' + ico('calendar', 12) + ' 월간 주차 <span>복수 선택 가능</span></div><div class="wkchips">';
   defs.forEach(function(d){
     var on = d[0] === 'every' ? every : ws.indexOf(d[0]) >= 0;
-    h += '<button type="button" class="wkchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-week="' + d[0] + '"' + (id ? ' data-id="' + id + '"' : '') + '>' + d[1] + '</button>';
+    h += '<button type="button" class="wkchip' + (on ? ' on' : '') + '" data-act="' + act + '" data-week="' + d[0] + '"' + idAttr + '>' + d[1] + '</button>';
   });
-  h += '</div><p class="hint">여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, 주차는 <b>월요일~일요일</b> 기준이에요.</p></div>';
+  h += '</div><p class="hint" id="wkHint">' + wkHintText(parity, ws) + '</p></div>';
   return h;
 }
 function syncNewWeekChips(){
@@ -3529,6 +3612,17 @@ function syncNewWeekChips(){
     var w = b.getAttribute('data-week');
     b.classList.toggle('on', w === 'every' ? newWeeks.length === 0 : newWeeks.indexOf(w) >= 0);
   });
+  var hint = document.getElementById('wkHint');
+  if (hint) hint.innerHTML = wkHintText(newParity, newWeeks);
+}
+function syncNewParityChips(){
+  document.querySelectorAll('#sheetRoot .wkchip[data-act="newParity"]').forEach(function(b){
+    var on = (newParity || '') === b.getAttribute('data-parity');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var hint = document.getElementById('wkHint');
+  if (hint) hint.innerHTML = wkHintText(newParity, newWeeks);
 }
 
 function saveNewRoutine(){
@@ -3545,6 +3639,8 @@ function saveNewRoutine(){
   ch.wd = ['0','1','2','3','4','5','6'].indexOf(String(newWd)) >= 0 ? String(newWd) : '';
   ch.grp = '';
   ch.monthlyWeeks = ch.monthly ? newWeeks.slice() : [];
+  /* v21 — 반복하는 달 */
+  ch.monthParity = ch.monthly ? (newParity === 'odd' || newParity === 'even' ? newParity : '') : '';
   S.chores.push(ch);
   save(); render(); closeSheet(); toast('살림을 추가했어요');
   setTimeout(function(){
@@ -4172,6 +4268,21 @@ document.addEventListener('click', function(e){
       if (nw === 'every') newWeeks = [];
       else { var ni = newWeeks.indexOf(nw); if (ni >= 0) newWeeks.splice(ni, 1); else newWeeks.push(nw); }
       syncNewWeekChips();
+      break;
+    }
+    /* v21 — 반복하는 달: 살림 추가 시트(newParity) · 상세 시트(editParity) */
+    case 'newParity': {
+      var npv = t.getAttribute('data-parity');
+      newParity = (npv === 'odd' || npv === 'even') ? npv : '';
+      syncNewParityChips();
+      break;
+    }
+    case 'editParity': {
+      var echp = find(id);
+      if (!echp) break;
+      var epv = t.getAttribute('data-parity');
+      echp.monthParity = (epv === 'odd' || epv === 'even') ? epv : '';
+      save(); render(); refreshDetail();
       break;
     }
     /* v14 — 살림 추가 시트의 버튼형 설정 */
