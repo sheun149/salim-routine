@@ -232,7 +232,6 @@ body.dragging-on{-webkit-user-select:none;user-select:none}
 /* 오늘 탭 안의 부가 */
 .band.solo{border-radius:0}
 .todaytag{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:99px;font-size:8.6px;font-weight:800;letter-spacing:-0.005em;background:var(--sage-soft);color:var(--sage);margin-left:5px;vertical-align:1px}
-.lasttag{background:var(--clay-soft);color:#B2673F}
 
 /* ═══════════════ 달력 · 설정 공통 헤더 ═══════════════ */
 .phead{padding:calc(26px + var(--st)) 21px 0}
@@ -918,6 +917,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v19 — 상세 시트 완료 기록: [목록]/[현황] 전환 없이 현황만 · '오늘 완료로 기록' 아래에 어제·그제·날짜 지정 버튼(그 날짜로 바로 기록·다시 누르면 취소)
    - v20 — 상세 시트 완료 기록을 한 줄 4버튼으로(오늘 · 어제 · 그제 · 날짜 지정) · 큰 '오늘 완료로 기록' 버튼 제거 · 오늘이 주 액션(세이지)
    - v21 — 월간 루틴에 '반복하는 달'(매달 · 홀수달 · 짝수달) 선택: 월간 주차 줄 위에 칩 1줄 · 오늘/이번 주/이번 달/담당자별/통계에 반영
+   - v22 — 월간 '마지막주'를 진짜 '5주차'로(5주차가 있는 달에만 · 목요일이 이 달에 속하는 주 기준) · '안 한 할 일'은 월간 루틴만(주간 제외 · 이번 달 지난 주차까지)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -972,12 +972,13 @@ function fmtDateTime(ts){ if (!ts) return '-'; var d = new Date(ts); return fmtK
 function daysInMonth(y, m0){ return new Date(y, m0 + 1, 0).getDate(); }
 function isWeekend(s){ var w = parseYmd(s).getDay(); return w === 0 || w === 6; }
 function weekRange(base){ var dow = parseYmd(base).getDay(); var monOff = (dow + 6) % 7; var mon = addDaysStr(base, -monOff); return [mon, addDaysStr(mon, 6)]; }
-/* 주차: 1~4주차 = 1~7 / 8~14 / 15~21 / 22~28일, 마지막주 = 29일~말일 */
+/* 주차: 월~일 한 주 기준. 1주차 = 1일이 속한 주(월~일)부터 (최대 5개, 5주차 = 다섯째 주)
+   v22 — own: 그 주의 목요일이 이 달에 속하는 주인지 (월~일 주가 속한 달 = 목요일이 속한 달, weekMonthLabel과 같은 기준)
+   own === false 인 주(이웃 달의 주)는 이 달 주차로 세지 않아요 — 6·9월처럼 5주차가 없는 달은 idx 5가 own이 아니거나 아예 없어요 */
 function mondayOf(ds){
   var d = parseYmd(ds);
   return addDaysStr(ds, -((d.getDay() + 6) % 7));
 }
-/* 주차: 월~일 한 주 기준. 1주차 = 1일이 속한 주(월~일)부터 (최대 5개) */
 function monthChunks(y, m0){
   var first = ymd2(y, m0, 1), lastDay = ymd2(y, m0, daysInMonth(y, m0));
   var mon = mondayOf(first), weeks = [];
@@ -985,13 +986,15 @@ function monthChunks(y, m0){
     weeks.push({ start: mon, end: addDaysStr(mon, 6) });
     mon = addDaysStr(mon, 7);
   }
-  /* 여섯 주가 걸치는 달은 마지막 두 주를 '마지막주' 하나로 합쳐 다섯 개로 */
+  /* 여섯 주가 걸치는 달은 다섯째·여섯째 주를 한 묶음(5주차)으로 합쳐 다섯 개로 */
   if (weeks.length > 5){
     weeks[4] = { start: weeks[4].start, end: weeks[weeks.length - 1].end };
     weeks = weeks.slice(0, 5);
   }
   return weeks.map(function(w, i){
-    return { idx: i + 1, start: w.start, end: w.end, last: i === weeks.length - 1 };
+    var idx = i + 1;
+    var thuMonth = parseYmd(addDaysStr(w.start, 3)).getMonth() + 1;
+    return { idx: idx, start: w.start, end: w.end, last: idx === weeks.length, own: thuMonth === m0 + 1 };
   });
 }
 function chunkIdxOf(ds, y, m0){
@@ -1003,7 +1006,16 @@ function chunkIdxOf(ds, y, m0){
   }
   return 0;
 }
-function monthlyWeeksOf(ch){ return Array.isArray(ch.monthlyWeeks) ? ch.monthlyWeeks : []; }
+/* v22 — 월간 주차 값: 예전 'last'(마지막주)는 '5'(5주차)로 읽고, 1~5주차만 남긴다 */
+function monthlyWeeksOf(ch){
+  var ws = Array.isArray(ch && ch.monthlyWeeks) ? ch.monthlyWeeks : [];
+  var out = [];
+  ws.forEach(function(w){
+    var k = (w === 'last') ? '5' : String(w);
+    if (['1', '2', '3', '4', '5'].indexOf(k) >= 0 && out.indexOf(k) < 0) out.push(k);
+  });
+  return out;
+}
 /* v21 — 반복하는 달: '' 매달 · 'odd' 홀수달(1·3·5·7·9·11월) · 'even' 짝수달(2·4·6·8·10·12월) */
 function monthParityOf(ch){
   var p = ch ? ch.monthParity : '';
@@ -1032,23 +1044,20 @@ function nextParityMonthLabel(ch, fromMonth1to12){
 }
 function monthlyInChunk(ch, c){
   if (!c) return false;
+  /* v22 — 목요일이 이웃 달에 속한 주(그 달 주차로 안 세는 주)는 이 달 루틴이 아니에요 */
+  if (c.own === false) return false;
   if (!matchesMonthParity(ch, chunkMonth1to12(c))) return false;
   var ws = monthlyWeeksOf(ch);
   if (!ws.length) return true;
-  if (ws.indexOf(String(c.idx)) >= 0) return true;
-  if (c.last && ws.indexOf('last') >= 0) return true;
-  return false;
+  /* v22 — '5'(예전 'last')는 idx 5가 그 달 주(own)인 달에서만 참. 4주차까지만 있는 달(c.idx === 4)에선 절대 안 뜸 */
+  return ws.indexOf(String(c.idx)) >= 0;
 }
 function monthlyWeeksLabel(ch){
   var ws = monthlyWeeksOf(ch);
   var core;
   if (!ws.length) core = '매주';
-  else {
-    var nums = ws.filter(function(w){ return w !== 'last'; }).map(Number).sort(function(a, b){ return a - b; });
-    var out = nums.map(function(n){ return n + '주차'; });
-    if (ws.indexOf('last') >= 0) out.push('마지막주');
-    core = out.join(' · ');
-  }
+  else core = ws.slice().sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); })
+    .map(function(n){ return n + '주차'; }).join(' · ');
   var pw = parityWord(ch);
   return pw ? pw + ' ' + core : core;
 }
@@ -1196,7 +1205,7 @@ function defaults(){
     [kitchen.id, '전자레인지 · 오븐 안쪽 청소', ['2'], '식은 뒤 중성세제. 문 안쪽과 트레이까지.'],
     [bath.id, '욕실 줄눈 · 실리콘 곰팡이 점검', ['1', '3'], '곰팡이가 시작되면 락스 희석액. 환기 필수.'],
     [living.id, '창틀 · 블라인드 먼지', ['1'], '마른 붓 → 물티슈 → 마른 천 순서로.'],
-    [etc.id, '현관 신발장 정리', ['last'], '안 신는 신발부터. 냄새 나면 신문지 갈기.']
+    [etc.id, '현관 신발장 정리', ['5'], '안 신는 신발부터. 냄새 나면 신문지 갈기.']
   ];
   monthly.forEach(function(x){ var m = ch(x[0], x[1], 30, x[3]); m.monthly = true; m.monthlyWeeks = x[2]; chores.push(m); });
   return {
@@ -1210,6 +1219,7 @@ function defaults(){
 
 /* ---------- 정규화 ---------- */
 function normalizeData(){
+  var normChanged = false;
   if (!Array.isArray(S.cats)) S.cats = [];
   if (!Array.isArray(S.chores)) S.chores = [];
   S.chores.forEach(function(c){
@@ -1228,7 +1238,10 @@ function normalizeData(){
     if (typeof c.grp !== 'string') c.grp = '';
     if (c.monthlyWeeks !== undefined && !Array.isArray(c.monthlyWeeks)) c.monthlyWeeks = [];
     if (Array.isArray(c.monthlyWeeks)){
-      c.monthlyWeeks = c.monthlyWeeks.filter(function(w){ return w === 'last' || w === '1' || w === '2' || w === '3' || w === '4'; });
+      /* v22 — 예전 'last'(마지막주)는 '5'(5주차)로 옮기고 1~5만 남김 */
+      var mw = monthlyWeeksOf(c);
+      if (mw.join(',') !== c.monthlyWeeks.join(',')) normChanged = true;
+      c.monthlyWeeks = mw;
     }
     /* v21 — 반복하는 달: 'odd' | 'even'이 아니면 매달('')로 정리 */
     c.monthParity = (c.monthParity === 'odd' || c.monthParity === 'even') ? c.monthParity : '';
@@ -1252,7 +1265,7 @@ function normalizeData(){
   if (!S.weekDayOrder || typeof S.weekDayOrder !== 'object' || Array.isArray(S.weekDayOrder)) S.weekDayOrder = {};
   if (!S.weekendCatOrder || typeof S.weekendCatOrder !== 'object' || Array.isArray(S.weekendCatOrder)) S.weekendCatOrder = {};
   S.folded = Array.isArray(S.folded) ? S.folded : [];
-  return migrated;
+  return migrated || normChanged;
 }
 
 /* ---------- 조회 ---------- */
@@ -2070,7 +2083,8 @@ function weekFeedHTML(){
 }
 function monthFeedHTML(){
   var now = new Date(), y = now.getFullYear(), m0 = now.getMonth();
-  var chunks = monthChunks(y, m0);
+  /* v22 — 목요일이 이 달에 속하는 주(own)만 이 달의 주차. 5주차가 없는 달은 idx 5가 own이 아니거나 아예 없어서 5주차 그룹이 안 떠요 */
+  var chunks = monthChunks(y, m0).filter(function(c){ return c.own; });
   var curI = chunkIdxOf(todayStr(), y, m0);
   var fc = effCat();
   var allMonthly = S.chores.filter(function(c){ return c.monthly && (!fc || c.catId === fc); });
@@ -2083,15 +2097,15 @@ function monthFeedHTML(){
       '<br><br><button class="btn primary sm" data-act="addMonthly">월간 루틴 추가</button></div>';
   }
   var groups = chunks.map(function(c){
-    return { key: String(c.idx), title: c.idx + '주차', rng: fmtShort(c.start) + ' – ' + fmtShort(c.end), cur: c.idx === curI, last: c.last, items: [] };
+    /* own 주의 범위는 월~일 한 주 (합쳐진 5주차 묶음도 첫 주인 목요일 주만) */
+    return { key: String(c.idx), title: c.idx + '주차', rng: fmtShort(c.start) + ' – ' + fmtShort(addDaysStr(c.start, 6)), cur: c.idx === curI, items: [] };
   });
-  var every = { key: 'every', title: '매주', rng: '주차 상관없이', cur: false, last: false, items: [] };
+  var every = { key: 'every', title: '매주', rng: '주차 상관없이', cur: false, items: [] };
   members.forEach(function(ch){
     var ws = monthlyWeeksOf(ch);
     if (!ws.length){ every.items.push(ch); return; }
-    groups.forEach(function(g){
-      var hit = ws.indexOf(g.key) >= 0 || (g.last && ws.indexOf('last') >= 0);
-      if (hit && g.items.indexOf(ch) < 0) g.items.push(ch);
+    groups.forEach(function(g, gi){
+      if (monthlyInChunk(ch, chunks[gi]) && g.items.indexOf(ch) < 0) g.items.push(ch);
     });
   });
   var active = groups.concat([every]).filter(function(g){ return g.items.length > 0; });
@@ -2109,7 +2123,6 @@ function monthFeedHTML(){
     var isFold = folded.has('mwk:' + g.key);
     h += '<div class="mhead" data-act="foldKey" data-fkey="mwk:' + g.key + '" style="cursor:pointer"><span class="mt">' + g.title + '</span><span class="mr">' + g.rng + '</span>';
     if (g.cur) h += '<span class="todaytag">이번 주</span>';
-    if (g.last) h += '<span class="todaytag lasttag">마지막</span>';
     h += '<span class="mcnt">' + doneN + '/' + g.items.length + '</span>';
     h += '<button class="cfol' + (isFold ? ' folded' : '') + '" data-act="foldKey" data-fkey="mwk:' + g.key + '" aria-label="' + esc(g.title) + ' 접기" aria-expanded="' + (!isFold) + '">' + ico('chevDown', 13, '', 2.3) + '</button>';
     h += '</div>';
@@ -2124,7 +2137,7 @@ function monthFeedHTML(){
       h += '</div>';
     }
   });
-  h += '<p class="plannote">주차는 월요일~일요일 기준이에요. 체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요. 홀수달·짝수달 루틴은 그 달에만 여기에 모여요.</p>';
+  h += '<p class="plannote">주차는 월요일~일요일 기준이에요. 5주차는 5주차가 있는 달에만 떠요. 체크는 새 달이 되면 자동으로 풀리고, 주차 배치는 그대로 남아요. 홀수달·짝수달 루틴은 그 달에만 여기에 모여요.</p>';
   return h;
 }
 
@@ -2231,18 +2244,64 @@ function weekBodyHTML(sec, mon, to){
   });
   return h + '</div>';
 }
-/* ---------- v11: 이번 주 '안 한 할 일' (오늘보다 앞선 요일의 미완료) ---------- */
+/* ---------- v11: '안 한 할 일' — v22: 주간 루틴 제외·월간 루틴만, 이번 달 안에서만 유지 ---------- */
+function missedMonthlyDone(ch, ym){
+  return (ch.history || []).some(function(d){ return d.slice(0, 7) === ym; });
+}
+/* 지난 주차 월간 루틴 부제: 월간 · (홀수달/짝수달) · N주차 · 요일 */
+function missedPastMeta(ch, c, wd){
+  var parts = ['월간'];
+  var pw = parityWord(ch);
+  if (pw) parts.push(pw);
+  parts.push(c.idx + '주차');
+  parts.push(wd && wd !== 'x' ? (WD_LONG[parseInt(wd, 10)] || '') : '요일 미정');
+  return parts.join(' · ');
+}
 function missedWeekItems(){
   if (weekShift !== 0) return [];
-  var wr = shownWeek(), mon = wr[0], to = wr[1], today = todayStr();
-  var out = [];
-  weekSections().forEach(function(sec){
-    if (!sec.ds || sec.ds >= today) return;   /* 오늘·미래 요일은 여기에 넣지 않아요 */
-    sec.items.forEach(function(it){
-      if (doneInRange(it.ch, mon, to)) return;
-      out.push({ sec: sec, it: it });
+  var today = todayStr(), now = new Date();
+  var y = now.getFullYear(), m0 = now.getMonth(), ym = today.slice(0, 7), curMonth = m0 + 1;
+  var mon = weekRange(today)[0], curChunk = weekChunk(mon);
+  var out = [], seen = {};
+
+  /* 1) 이번 주 앞선 요일(오늘보다 전)의 월간 루틴 — 주간 루틴은 안 한 할 일에서 빼요
+        단, 이번 주가 지난 달 주차면(예: 1/1~1/3은 12월 5주차) 지난 달 루틴이므로 새 달엔 넣지 않아요 */
+  if (curChunk && chunkMonth1to12(curChunk) === curMonth){
+    weekSections().forEach(function(sec){
+      if (!sec.ds || sec.ds >= today) return;   /* 오늘·미래 요일은 여기에 넣지 않아요 */
+      sec.items.forEach(function(it){
+        if (it.kind !== 'monthly') return;      /* v22 — 주간 루틴 제외 */
+        if (seen[it.ch.id] || missedMonthlyDone(it.ch, ym)) return;   /* 이번 달에 이미 한 월간 루틴은 빼요 */
+        seen[it.ch.id] = 1;
+        out.push({ kind: 'weekday', wd: sec.wd, ds: sec.ds, ch: it.ch, it: it, meta: weekKindMeta(it),
+          doneDs: sec.ds.slice(0, 7) === ym ? sec.ds : today });
+      });
     });
-  });
+  }
+
+  /* 2) 이번 달 지난 주차의 월간 루틴 — 이번 달 안에서만 유지 (새 달이 되면 초기화) */
+  var past = monthChunks(y, m0).filter(function(c){ return c.own && addDaysStr(c.start, 6) < mon; });
+  if (past.length){
+    var thisWeek = {};
+    S.chores.forEach(function(ch){
+      if (ch.monthly && !ch.daily && curChunk && monthlyInChunk(ch, curChunk)) thisWeek[ch.id] = 1;   /* 이번 주 목록에 있는 월간 루틴은 중복으로 넣지 않음 */
+    });
+    S.chores.forEach(function(ch){
+      if (!ch.monthly || ch.daily || ch.weekend) return;
+      if (!matchesMonthParity(ch, curMonth)) return;
+      if (seen[ch.id] || thisWeek[ch.id] || missedMonthlyDone(ch, ym)) return;
+      var hit = null;
+      for (var i = past.length - 1; i >= 0; i--){
+        if (monthlyInChunk(ch, past[i])){ hit = past[i]; break; }   /* 가장 최근 지난 주차 하나만 */
+      }
+      if (!hit) return;
+      seen[ch.id] = 1;
+      var wd = dayKeyOf(ch);
+      var sched = wd === 'x' ? '' : weekDayDate(hit.start, wd);
+      out.push({ kind: 'past', wd: wd, ds: sched || '', chunk: hit, ch: ch, meta: missedPastMeta(ch, hit, wd),
+        doneDs: (sched && sched.slice(0, 7) === ym && sched <= today) ? sched : today });
+    });
+  }
   return out;
 }
 function missedBlockHTML(){
@@ -2251,37 +2310,51 @@ function missedBlockHTML(){
   if (!list.length){
     return '<div class="missed" data-miss="1">' +
       '<div class="misshd"><span class="mic ok">' + ico('check', 11, '', 2.6) + '</span>' +
-      '<span class="mtitle">안 한 할 일</span><span class="mrange">이번 주는 다 했어요</span></div>' +
-      '<div class="missempty">' + ico('check', 14, '', 2.6) + '<span>이번 주 안 한 할 일 없어요 · 오늘 것만 보면 돼요</span></div></div>';
+      '<span class="mtitle">안 한 할 일</span><span class="mrange">이번 달은 다 했어요</span></div>' +
+      '<div class="missempty">' + ico('check', 14, '', 2.6) + '<span>이번 달 안 한 월간 루틴 없어요 · 오늘 것만 보면 돼요</span></div></div>';
   }
-  var f = list[0], l = list[list.length - 1];
-  var fw = WD_KO[parseInt(f.sec.wd, 10)] || '', lw = WD_KO[parseInt(l.sec.wd, 10)] || '';
-  var rng = fw === lw ? fw : fw + '~' + lw;
-  /* v18 — 같은 요일(같은 날짜)끼리 묶어 요일별 박스로 */
+  /* 이번 주 앞선 요일은 요일별 박스로, 지난 주차 월간 루틴은 주차별 박스로 묶어요 */
   var groups = [], gmap = {};
   list.forEach(function(x){
-    var k = x.sec.wd + '|' + x.sec.ds;
-    if (!gmap[k]){ gmap[k] = { wd: x.sec.wd, ds: x.sec.ds, items: [] }; groups.push(gmap[k]); }
+    var k = x.kind === 'past' ? ('past|' + x.chunk.idx) : ('wd|' + x.wd + '|' + x.ds);
+    if (!gmap[k]){ gmap[k] = { kind: x.kind, wd: x.wd, ds: x.ds, chunk: x.chunk || null, items: [] }; groups.push(gmap[k]); }
     gmap[k].items.push(x);
   });
+  var wdItems = list.filter(function(x){ return x.kind === 'weekday'; });
+  var hasPast = list.some(function(x){ return x.kind === 'past'; });
+  var rp = [];
+  if (wdItems.length){
+    var fw = WD_KO[parseInt(wdItems[0].wd, 10)] || '', lw = WD_KO[parseInt(wdItems[wdItems.length - 1].wd, 10)] || '';
+    rp.push(fw === lw ? fw : fw + '~' + lw);
+  }
+  if (hasPast) rp.push('지난 주차');
+  var rng = rp.join(' · ');
   var h = '<div class="missed" data-miss="1">';
   h += '<div class="misshd"><span class="mic">' + ico('clock', 11, '', 2.2) + '</span>' +
     '<span class="mtitle">안 한 할 일</span><span class="mcnt2">' + list.length + '</span>' +
-    '<span class="mrange">' + rng + '</span>' +
+    '<span class="mrange">' + esc(rng) + '</span>' +
     '<button type="button" class="cfol' + (missFold ? ' folded' : '') + '" data-act="missFold" aria-expanded="' + (missFold ? 'false' : 'true') + '" aria-label="안 한 할 일 접기">' + ico('chevDown', 14, '', 2.2) + '</button></div>';
   h += '<div class="missgroups"' + (missFold ? ' hidden' : '') + '>';
   groups.forEach(function(g){
-    var gname = g.wd === 'x' ? '요일 미정' : (WD_LONG[parseInt(g.wd, 10)] || '');
-    h += '<div class="misscard" data-wd="' + g.wd + '" data-d="' + g.ds + '">' +
-      '<div class="missdayhd"><span class="wd">' + gname + '</span>' +
-      (g.ds ? '<span class="dt">· ' + fmtShort(g.ds) + '</span>' : '') +
+    var gname, dtxt;
+    if (g.kind === 'past'){
+      var cm = parseYmd(addDaysStr(g.chunk.start, 3)).getMonth() + 1;
+      gname = cm + '월 ' + g.chunk.idx + '주차';
+      dtxt = '· ' + fmtShort(g.chunk.start) + '–' + fmtShort(addDaysStr(g.chunk.start, 6));
+    } else {
+      gname = g.wd === 'x' ? '요일 미정' : (WD_LONG[parseInt(g.wd, 10)] || '');
+      dtxt = g.ds ? '· ' + fmtShort(g.ds) : '';
+    }
+    h += '<div class="misscard" data-kind="' + g.kind + '" data-wd="' + g.wd + '" data-d="' + g.ds + '"' + (g.kind === 'past' ? ' data-wk="' + g.chunk.idx + '"' : '') + '>' +
+      '<div class="missdayhd"><span class="wd">' + esc(gname) + '</span>' +
+      (dtxt ? '<span class="dt">' + dtxt + '</span>' : '') +
       '<span class="dcnt">' + g.items.length + '</span></div>' +
       '<ul class="misslist">';
     g.items.forEach(function(x){
-      var ch = x.it.ch, kmeta = weekKindMeta(x.it);
+      var ch = x.ch;
       h += '<li>' +
-        '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.sec.ds + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
-        '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (kmeta ? '<div class="m">' + esc(kmeta) + '</div>' : '') + '</button></div>' +
+        '<button type="button" class="cb" data-act="missDone" data-id="' + ch.id + '" data-d="' + x.doneDs + '" aria-label="완료로 기록" aria-pressed="false">' + CB_CHECK + '</button>' +
+        '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>' + (x.meta ? '<div class="m">' + esc(x.meta) + '</div>' : '') + '</button></div>' +
         whoSlotHTML(ch.who) + '</li>';
     });
     h += '</ul></div>';
@@ -2400,24 +2473,22 @@ var asEdit = null;     /* { id, field: 'wd' | 'who' } — 그 자리 배분 열�
 
 function asWhoName(w){ return AS_WHO[w] ? AS_WHO[w].label : '미지정'; }
 function asWhoColor(w){ return AS_WHO[w] ? AS_WHO[w].dot : '#C9B79E'; }
-function asWeeks(){ var d = new Date(); return monthChunks(d.getFullYear(), d.getMonth()); }
-function asWeekLabel(w){ return w.last ? '마지막주' : w.idx + '주차'; }
-function asRange(w){ return fmtShort(w.start) + '~' + fmtShort(w.end); }
+function asWeeks(){ var d = new Date(); return monthChunks(d.getFullYear(), d.getMonth()).filter(function(w){ return w.own; }); }   /* v22 — 목요일이 이 달에 속하는 주만 (5주차는 5주차가 있는 달에만) */
+function asWeekLabel(w){ return w.idx + '주차'; }   /* v22 — '마지막주' 대신 5주차 */
+function asRange(w){ return fmtShort(w.start) + '~' + fmtShort(addDaysStr(w.start, 6)); }
 function asCurWeek(){
   if (!asWeek) return null;
   var ws = asWeeks();
   for (var i = 0; i < ws.length; i++){ if (ws[i].idx === asWeek) return ws[i]; }
   return null;
 }
-function asThisWeek(w){ var t = todayStr(); return t >= w.start && t <= w.end; }
+function asThisWeek(w){ var t = todayStr(); return t >= w.start && t <= addDaysStr(w.start, 6); }
 function asWeekShort(ch){
   var ws = monthlyWeeksOf(ch);
   var core;
   if (!ws.length) core = '매주';
   else {
-    var ord = ['1', '2', '3', '4', 'last'];
-    core = ws.slice().sort(function(a, b){ return ord.indexOf(a) - ord.indexOf(b); })
-      .map(function(w){ return w === 'last' ? '막' : w; }).join('·') + '주';
+    core = ws.slice().sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); }).join('·') + '주';
   }
   /* v21 — 홀수달·짝수달이면 앞에 '홀수달' · '짝수달' */
   var pw = parityWord(ch);
@@ -3577,18 +3648,19 @@ function openAddRoutine(catId, preset, keep){
   openSheet(h);
   if (!keep) setTimeout(function(){ var i = document.getElementById('nrName'); if (i) try { i.focus(); } catch (e) {} }, 90);
 }
-/* v21 — 반복하는 달 · 주차 선택에 따른 안내 문구 */
+/* v21 — 반복하는 달 · 주차 선택에 따른 안내 문구 (v22 — 5주차는 5주차가 있는 달에만) */
 function wkHintText(parity, ws){
-  if (parity !== 'odd' && parity !== 'even') return '여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, 주차는 <b>월요일~일요일</b> 기준이에요.';
+  var note5 = '5주차는 5주차가 있는 달에만 떠요.';
+  if (parity !== 'odd' && parity !== 'even') return '여러 개 고를 수 있어요. <b>매주</b>는 모든 주차에 나오고, ' + note5 + ' 주차는 <b>월요일~일요일</b> 기준이에요.';
   var wk = monthlyWeeksLabel({ monthlyWeeks: Array.isArray(ws) ? ws : [], monthParity: '' });
   var mon = parity === 'odd' ? '홀수달(1·3·5·7·9·11월)' : '짝수달(2·4·6·8·10·12월)';
-  return mon + ' ' + wk + '에 ‘이번 주 · 오늘’에 나와요.';
+  return mon + ' ' + wk + '에 ‘이번 주 · 오늘’에 나와요. ' + note5;
 }
 function monthPickHTML(ws, parity, act, id){
-  ws = Array.isArray(ws) ? ws : [];
+  ws = monthlyWeeksOf({ monthlyWeeks: ws });   /* v22 — 예전 'last'도 '5'로 읽어 5주차 칩이 켜지게 */
   parity = (parity === 'odd' || parity === 'even') ? parity : '';
   var every = !ws.length;
-  var defs = [['every', '매주'], ['1', '1주차'], ['2', '2주차'], ['3', '3주차'], ['4', '4주차'], ['last', '마지막주']];
+  var defs = [['every', '매주'], ['1', '1주차'], ['2', '2주차'], ['3', '3주차'], ['4', '4주차'], ['5', '5주차']];
   var idAttr = id ? ' data-id="' + id + '"' : '';
   var parAct = act === 'newWeek' ? 'newParity' : 'editParity';
   var h = '<div class="wkpick">';
@@ -4309,7 +4381,7 @@ document.addEventListener('click', function(e){
       var ech = find(id);
       if (!ech) break;
       var ew = t.getAttribute('data-week');
-      var wl = Array.isArray(ech.monthlyWeeks) ? ech.monthlyWeeks.slice() : [];
+      var wl = monthlyWeeksOf(ech);   /* v22 — 예전 'last'는 '5'로 정리해 둔 값에서 시작 */
       if (ew === 'every') wl = [];
       else { var wi = wl.indexOf(ew); if (wi >= 0) wl.splice(wi, 1); else wl.push(ew); }
       ech.monthlyWeeks = wl;
