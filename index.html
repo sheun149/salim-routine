@@ -862,6 +862,85 @@ button.rsdot2:active{transform:scale(.9)}
 .aslbar{display:flex;align-items:center;gap:8px;margin:12px 15px 0}
 .aslbar .wkinfo{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
 .aslbar .wkinfo b{color:#5F6B45}
+
+/* ═══════════════ v23 — 장기 루틴 (2-A 전용 '장기' 탭 6탭 · 장기 설정 시트) ═══════════════ */
+.tone-q{background:#EFF1E2;color:#5F6B45}
+.tone-h{background:#FBF0E7;color:#B2673F}
+.tone-y{background:#E7F2F0;color:#3F7E75}
+.dot-q{background:#6F7C4E}
+.dot-h{background:#C0703F}
+.dot-y{background:#4E8C82}
+/* 2-A 상단 요약 바 */
+.ltsum{display:flex;margin:9px 15px 0;background:#fff;border:1px solid #F3ECE0;border-radius:14px;padding:9px 2px;
+  box-shadow:0 1px 2px rgba(96,72,44,.05),0 12px 22px -26px rgba(96,72,44,.7)}
+.ltsum .cell{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.ltsum .cell + .cell::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:1px;background:var(--hair)}
+.ltsum .k{font-size:9.2px;font-weight:700;color:#A89680;letter-spacing:-.01em;white-space:nowrap}
+.ltsum .v{display:flex;align-items:baseline;gap:2px;font-size:15px;font-weight:800;line-height:1.15;color:#3B2D1D;font-variant-numeric:tabular-nums}
+.ltsum .v em{font-style:normal;font-size:9.4px;font-weight:700;color:#B4A691}
+.ltsum .cell.now .v{color:var(--clay)}
+.ltsum .cell.next .v{color:#6F7C4E}
+.ltsum .cell.late .v{color:var(--brick)}
+/* 접이식 흰 카드 그룹 */
+.ltgrp{margin-top:7px;background:#fff;border:1px solid #F3ECE0;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(96,72,44,.04)}
+.ltgrp:first-child{margin-top:0}
+.ltghead{display:flex;align-items:center;gap:6px;width:100%;padding:10px 10px 10px 13px;text-align:left;background:none;border:0;color:inherit}
+.ltghead .pdot{width:7px;height:7px;border-radius:50%;flex:none}
+.ltghead .gt{font-size:12.8px;font-weight:800;color:#33291D;letter-spacing:-.03em;white-space:nowrap}
+.ltghead .gper{font-size:8.8px;font-weight:800;border-radius:6px;padding:2.5px 6px;letter-spacing:-.01em;white-space:nowrap;flex:none;line-height:1.15}
+.ltghead .gcnt{font-size:9.8px;font-weight:700;color:#AC9B85;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ltghead .cfol{margin-left:auto;width:22px;height:22px;border-radius:7px;color:#C2B29B;display:grid;place-items:center;flex:none}
+.ltghead .cfol svg{transition:transform .18s}
+.ltghead .cfol.folded svg{transform:rotate(-90deg)}
+/* 장기 항목 행 */
+.ltrow{display:grid;grid-template-columns:21px minmax(0,1fr) auto auto;align-items:center;column-gap:8px;
+  padding:8px 12px 8px 13px;border-top:1px dashed var(--hair);min-height:47px}
+.ltghead + .ltrow{border-top:0}
+.ltrow .cb{width:21px;height:21px;border-radius:50%;border:1.5px solid #E4DACA;background:#FFFDF9;padding:0;flex:none;display:grid;place-items:center}
+.ltrow .cb svg{opacity:0;transition:opacity .12s}
+.ltrow.done .cb{background:#6F7C4E;border-color:#6F7C4E;box-shadow:0 4px 8px -6px rgba(95,107,69,.9)}
+.ltrow.done .cb svg{opacity:1}
+.ltrow .tx{min-width:0}
+.ltrow .tx .t{font-size:13.1px;font-weight:600;letter-spacing:-.03em;color:var(--ink);line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltrow .tx .m{display:flex;align-items:center;gap:5px;margin-top:2.5px;min-width:0;font-size:9.3px;font-weight:500;color:var(--mute);
+  letter-spacing:-.005em;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap;overflow:hidden}
+.ltrow .tx .m .ltper{flex:none;font-size:8.4px;font-weight:800;border-radius:5px;padding:2px 5px;letter-spacing:-.01em;line-height:1.15}
+.ltrow .tx .m .mtxt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ltrow.done .tx .t{color:#BCAF9D;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#E6DDCE}
+.ltrow.done .tx .m .mtxt{color:#CDC2B1}
+.sect .ltgrp{margin-top:0}
+/* 상세·추가 시트: 루틴 종류 4버튼 + 장기 설정 박스 */
+.seg.four button{font-size:11.6px;gap:4px}
+.seg button.on[data-type="long"] svg{color:#4E8C82}
+.ltpick{margin-top:9px;padding:11px 12px 12px;background:#FBF6ED;border:1px solid #F0E7D8;border-radius:13px}
+.ltpick .lth{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.02em;color:#B2673F;margin-bottom:7px}
+.ltpick .lth svg{flex:none}
+.ltpick .lth span{font-weight:500;color:#A89680;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ltpick .lth.mid{margin-top:10px}
+.ltchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.ltchips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ltchip{height:34px;border-radius:10px;border:1px solid #EBDCC6;background:#fff;color:#7A6446;font-size:11px;font-weight:700;
+  letter-spacing:-.025em;white-space:nowrap;padding:0 3px;display:flex;align-items:center;justify-content:center;gap:3px}
+.ltchip small{font-size:9px;font-weight:600;letter-spacing:-.01em;opacity:.9}
+.ltchip.on{background:#6F7C4E;border-color:#6F7C4E;color:#fff;box-shadow:0 2px 6px -2px rgba(95,107,69,.5)}
+.ltchip.on small{color:rgba(255,255,255,.88)}
+.ltmonths{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.mchip{height:32px;border-radius:10px;border:1px solid #EFE4D2;background:#fff;color:#9C8B74;font-size:10.4px;font-weight:800;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0}
+.mchip.on{background:#6F7C4E;border-color:#6F7C4E;color:#fff;box-shadow:0 2px 6px -2px rgba(95,107,69,.5)}
+.ltpick .hint{margin-top:8px;font-size:9.5px;color:#A89680;font-weight:500;line-height:1.6;letter-spacing:-.01em}
+.ltpick .hint b{color:#5F6B45;font-weight:800}
+.ltpick .ldays{display:flex;align-items:center;gap:8px}
+.ltpick .ldays input{width:96px;flex:0 0 96px;border:1px solid #EFE4D2;border-radius:11px;padding:10px 12px;font-size:16px;font-weight:600;color:var(--ink);background:#fff;outline:none;text-align:center;font-variant-numeric:tabular-nums}
+.ltpick .ldays input:focus{border-color:#C9D0AE;box-shadow:0 0 0 3px rgba(95,107,69,.10)}
+.ltpick .ldays span{font-size:10.5px;font-weight:600;color:#A89680;white-space:nowrap}
+@media (max-width:374px){
+  .ltrow .tx .t{font-size:12.6px}
+  .ltrow{column-gap:7px;padding-left:12px;padding-right:11px}
+  .ltchip{font-size:10.4px}
+  .ltchip small{font-size:8.4px}
+  .seg.four button{font-size:10.8px;gap:3px}
+}
 </style>
 </head>
 <body>
@@ -918,6 +997,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v20 — 상세 시트 완료 기록을 한 줄 4버튼으로(오늘 · 어제 · 그제 · 날짜 지정) · 큰 '오늘 완료로 기록' 버튼 제거 · 오늘이 주 액션(세이지)
    - v21 — 월간 루틴에 '반복하는 달'(매달 · 홀수달 · 짝수달) 선택: 월간 주차 줄 위에 칩 1줄 · 오늘/이번 주/이번 달/담당자별/통계에 반영
    - v22 — 월간 '마지막주'를 진짜 '5주차'로(5주차가 있는 달에만 · 목요일이 이 달에 속하는 주 기준) · '안 한 할 일'은 월간 루틴만(주간 제외 · 이번 달 지난 주차까지)
+   - v23 — 장기 루틴(2-A 전용 '장기' 탭 6탭): 분기(3개월)·반기(6개월)·연간(1년) · 정해진 달에 / 완료일 기준 D-day · 요약 바(이번 달·다음 달·기한 지남) · 오늘 화면 장기 섹션 · 밀린 살림·현황 12개월 연동
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -1042,6 +1122,241 @@ function nextParityMonthLabel(ch, fromMonth1to12){
   }
   return '';
 }
+
+/* ---------- v23 — 장기 루틴 (분기·반기·연간 / 정해진 달 · 완료일 기준 D-day) ---------- */
+var LONG_PERIODS = [
+  { key: 'quarter', title: '분기', short: '3개월', tone: 'q', word: '분기마다', defMonths: [1, 4, 7, 10], defCycle: 90 },
+  { key: 'half', title: '반기', short: '6개월', tone: 'h', word: '반기마다', defMonths: [1, 7], defCycle: 180 },
+  { key: 'year', title: '연간', short: '1년', tone: 'y', word: '1년마다', defMonths: [10], defCycle: 365 }
+];
+function longPeriodMeta(p){
+  for (var i = 0; i < LONG_PERIODS.length; i++){ if (LONG_PERIODS[i].key === p) return LONG_PERIODS[i]; }
+  return LONG_PERIODS[0];
+}
+function normalizeMonthList(arr, fallback){
+  var out = [];
+  (Array.isArray(arr) ? arr : []).forEach(function(x){
+    var n = parseInt(x, 10);
+    if (n >= 1 && n <= 12 && out.indexOf(n) < 0) out.push(n);
+  });
+  out.sort(function(a, b){ return a - b; });
+  return out.length ? out : fallback.slice();
+}
+function makeLongTerm(period, mode){
+  var pm = longPeriodMeta(period);
+  return { period: pm.key, mode: mode === 'dday' ? 'dday' : 'months', months: pm.defMonths.slice(), cycleDays: pm.defCycle };
+}
+/* 저장된 longTerm을 안전하게 정리한 새 객체 (원본은 건드리지 않음) */
+function normalizeLongTermObj(lt){
+  lt = (lt && typeof lt === 'object') ? lt : {};
+  var pm = longPeriodMeta(lt.period);
+  var mode = lt.mode === 'dday' ? 'dday' : 'months';
+  var months = normalizeMonthList(lt.months, pm.defMonths);
+  var cyc = parseInt(lt.cycleDays, 10);
+  if (!(cyc > 0)) cyc = pm.defCycle;
+  return { period: pm.key, mode: mode, months: months, cycleDays: cyc };
+}
+function longTermOf(ch){ return normalizeLongTermObj(ch && ch.longTerm); }
+function longMetaText(ch){
+  var lt = longTermOf(ch), last = lastDone(ch);
+  var base = lt.mode === 'dday' ? ('완료일 +' + lt.cycleDays + '일') : (lt.months.join('·') + '월');
+  return base + ' · ' + (last ? '마지막 ' + fmtShort(last) : '기록 없음');
+}
+/* 장기 항목 하나의 상태 — 상태 배지 · 요약 바 버킷 · 오늘 화면 노출 여부(dueNow)
+   · months: 정해진 달에 각각 한 번. 현재 달이 예정 달이면 '이번 달 예정'(완료하면 완료).
+     예정 달이 아니면 가장 최근 지난 예정 달 기준 — 그 달 이후에 완료 기록이 있으면 완료된 것으로 보고 다음 예정 달을 말해요.
+     완료 기록이 전혀 없으면 '기록 없음'(신규 등록을 기한 지남으로 오판하지 않음).
+     그 달 이후 완료가 없고 기록이 있으면 그 달 마지막 날 기준 'N일 지남'.
+   · dday: 마지막 완료일 + cycleDays. 완료일에는 '오늘', 지나면 'N일 지남', 아니면 D-N */
+function longInfo(ch){
+  var lt = longTermOf(ch), pm = longPeriodMeta(lt.period);
+  var today = todayStr(), hist = (ch.history || []);
+  var y = parseInt(today.slice(0, 4), 10), curM = parseInt(today.slice(5, 7), 10), curYm = today.slice(0, 7);
+  var doneToday = hist.indexOf(today) >= 0;
+  var status, bucket = '', nextDate = null, checked = false, overDays = 0, dueNow = false;
+  if (lt.mode === 'months'){
+    var inCur = lt.months.indexOf(curM) >= 0;
+    var doneThisMonth = hist.some(function(d){ return d.slice(0, 7) === curYm; });
+    checked = doneToday || (inCur && doneThisMonth);
+    var prevM = null, prevY = y;
+    for (var i = lt.months.length - 1; i >= 0; i--){ if (lt.months[i] < curM){ prevM = lt.months[i]; break; } }
+    if (prevM === null){ prevM = lt.months[lt.months.length - 1]; prevY = y - 1; }
+    var nextM = null, nextY = y;
+    for (var j = 0; j < lt.months.length; j++){ if (lt.months[j] > curM){ nextM = lt.months[j]; break; } }
+    if (nextM === null){ nextM = lt.months[0]; nextY = y + 1; }
+    var prevStart = prevY + '-' + pad2(prevM) + '-01';
+    var prevEnd = ymd2(prevY, prevM - 1, daysInMonth(prevY, prevM - 1));
+    var doneSincePrev = hist.some(function(d){ return d >= prevStart; });
+    var nmY = curM === 12 ? y + 1 : y, nmM = curM === 12 ? 1 : curM + 1;
+    var lastD = hist.length ? (parseInt(hist[hist.length - 1].slice(8, 10), 10) || 1) : 1;
+    if (doneToday) status = { key: 'done', label: '완료', tone: 'done', done: true };
+    else if (inCur && doneThisMonth) status = { key: 'done', label: '완료', tone: 'done', done: true };
+    else if (inCur){ status = { key: 'this', label: '이번 달 예정', tone: 'd1', done: false }; bucket = 'this'; }
+    else if (!hist.length) status = { key: 'never', label: '기록 없음', tone: 'plain', done: false };
+    else if (!doneSincePrev){ overDays = Math.max(1, dayDiff(prevEnd, today)); status = { key: 'over', label: overDays + '일 지남', tone: 'late', done: false, over: true }; bucket = 'late'; }
+    else { status = { key: 'soon', label: nextM + '월 예정', tone: 'month', done: false }; if (nextY === nmY && nextM === nmM) bucket = 'next'; }
+    if (status.key === 'over') nextDate = prevEnd;
+    else if (status.key === 'this') nextDate = today;
+    else if (status.key === 'done' || status.key === 'soon'){
+      nextDate = ymd2(nextY, nextM - 1, Math.min(lastD, daysInMonth(nextY, nextM - 1)));
+    }
+    dueNow = (status.key === 'over' || status.key === 'this' || (status.key === 'done' && doneToday));
+  } else {
+    var cycDays = lt.cycleDays;
+    var last = hist.length ? hist[hist.length - 1] : null;
+    checked = doneToday;
+    var ndY = curM === 12 ? y + 1 : y, ndM = curM === 12 ? 1 : curM + 1;
+    if (doneToday){ status = { key: 'done', label: '완료', tone: 'done', done: true }; nextDate = addDaysStr(today, cycDays); }
+    else if (!last){ status = { key: 'never', label: '기록 없음', tone: 'plain', done: false }; nextDate = null; }
+    else {
+      nextDate = addDaysStr(last, cycDays);
+      var diff = dayDiff(today, nextDate);
+      if (diff < 0){ overDays = -diff; status = { key: 'over', label: overDays + '일 지남', tone: 'late', done: false, over: true }; bucket = 'late'; }
+      else if (diff === 0) status = { key: 'today', label: '오늘', tone: 'today', done: false };
+      else if (diff === 1) status = { key: 'soon', label: 'D-1', tone: 'd1', done: false };
+      else if (diff === 2) status = { key: 'soon', label: 'D-2', tone: 'd2', done: false };
+      else status = { key: 'soon', label: 'D-' + diff, tone: 'd3', done: false };
+    }
+    if (status.key !== 'done' && status.key !== 'over' && status.key !== 'never' && nextDate){
+      var np = parseYmd(nextDate);
+      if (np.getFullYear() === y && np.getMonth() + 1 === curM) bucket = 'this';
+      else if (np.getFullYear() === ndY && np.getMonth() + 1 === ndM) bucket = 'next';
+    }
+    dueNow = ((status.key === 'done' && doneToday) || status.key === 'over' || status.key === 'today');
+  }
+  return { lt: lt, pm: pm, status: status, bucket: bucket, nextDate: nextDate, checked: checked, doneToday: doneToday, overDays: overDays, dueNow: dueNow };
+}
+/* 장기 설정 박스 (상세 시트 'edit' · 살림 추가 시트 'new' 공용) */
+function longHintHTML(lt){
+  lt = normalizeLongTermObj(lt);
+  var pm = longPeriodMeta(lt.period);
+  if (lt.mode === 'dday') return '완료일로부터 <b>' + lt.cycleDays + '일</b> 뒤에 다시 떠요.';
+  return pm.word + ' <b>' + lt.months.join('·') + '월</b>에 한 번 떠요. 달을 누르면 원하는 달로 바꿀 수 있어요.';
+}
+/* 루틴 종류 '장기' 선택 시 한 줄 안내 — 기준 방식(months/dday)에 따라 달라져요 */
+function longKindHintText(lt){
+  if (normalizeLongTermObj(lt).mode === 'dday') return '완료한 날 기준으로 <b>주기마다</b> 다시 떠요 · 요일은 정하지 않아요';
+  return '정해진 <b>달마다</b> 한 번씩 떠요 · 요일은 정하지 않아요';
+}
+function longPickHTML(lt, ctx, chId){
+  lt = normalizeLongTermObj(lt);
+  var edit = ctx === 'edit';
+  var idAttr = edit ? ' data-id="' + chId + '"' : '';
+  var pAct = edit ? 'elPeriod' : 'nlPeriod';
+  var mAct = edit ? 'elMode' : 'nlMode';
+  var moAct = edit ? 'elMonth' : 'nlMonth';
+  var h = '<div class="ltpick" data-ltpick="' + ctx + '">';
+  h += '<div class="lth">' + ico('clock', 12) + ' 장기 주기 <span>반복 간격</span></div>';
+  h += '<div class="ltchips" role="group" aria-label="장기 주기">';
+  LONG_PERIODS.forEach(function(p){
+    var on = p.key === lt.period;
+    h += '<button type="button" class="ltchip' + (on ? ' on' : '') + '" data-act="' + pAct + '" data-v="' + p.key + '"' + idAttr + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + p.title + ' <small>(' + p.short + ')</small></button>';
+  });
+  h += '</div>';
+  h += '<div class="lth mid">' + ico('refresh', 12) + ' 기준 방식 <span>언제 다시 뜰지</span></div>';
+  h += '<div class="ltchips two" role="group" aria-label="기준 방식">';
+  [['months', '정해진 달에'], ['dday', '완료일 기준 D-day']].forEach(function(d){
+    var on = d[0] === lt.mode;
+    h += '<button type="button" class="ltchip' + (on ? ' on' : '') + '" data-act="' + mAct + '" data-v="' + d[0] + '"' + idAttr + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + '</button>';
+  });
+  h += '</div>';
+  if (lt.mode === 'months'){
+    h += '<div class="lth mid">' + ico('calendar', 12) + ' 실행하는 달 <span>눌러서 바꿀 수 있어요</span></div>';
+    h += '<div class="ltmonths" role="group" aria-label="실행하는 달">';
+    for (var m = 1; m <= 12; m++){
+      var on2 = lt.months.indexOf(m) >= 0;
+      h += '<button type="button" class="mchip' + (on2 ? ' on' : '') + '" data-act="' + moAct + '" data-m="' + m + '"' + idAttr + ' aria-pressed="' + (on2 ? 'true' : 'false') + '">' + m + '월</button>';
+    }
+    h += '</div>';
+  } else {
+    var inpId = edit ? 'elLongCycle' : 'nrLongCycle';
+    h += '<div class="lth mid">' + ico('refresh', 12) + ' 반복 간격 <span>완료한 날부터 계산해요</span></div>';
+    h += '<div class="ldays"><input type="number" min="1" inputmode="numeric" id="' + inpId + '"' + (edit ? ' data-id="' + chId + '"' : '') + ' value="' + lt.cycleDays + '" aria-label="며칠마다"><span>일마다</span></div>';
+  }
+  h += '<p class="hint" id="ltHint">' + longHintHTML(lt) + '</p>';
+  h += '</div>';
+  return h;
+}
+/* 장기 항목 행 (장기 탭 · 오늘 화면 공용) — [체크] [제목 · 주기배지+메타] [담당자] [상태] */
+function longRowHTML(ch, li){
+  li = li || longInfo(ch);
+  var pm = li.pm, st = li.status;
+  var h = '<div class="ltrow' + (li.checked ? ' done' : '') + '" data-long-id="' + ch.id + '" data-period="' + pm.key + '">';
+  h += '<button type="button" class="cb" data-act="longToggle" data-id="' + ch.id + '" aria-label="' + (li.checked ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (li.checked ? 'true' : 'false') + '">' + CB_CHECK + '</button>';
+  h += '<div class="tx"><button type="button" class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div>';
+  h += '<div class="m"><span class="ltper tone-' + pm.tone + '">' + pm.short + '</span><span class="mtxt">' + esc(longMetaText(ch)) + '</span></div></button></div>';
+  h += whoSlotHTML(ch.who);
+  h += '<span class="st ' + st.tone + '">' + esc(st.label) + '</span>';
+  h += '</div>';
+  return h;
+}
+/* 전용 '장기' 탭 — 요약 바(이번 달·다음 달·기한 지남) + 분기·반기·연간 3개 접이식 흰 카드 */
+function longFeedHTML(){
+  var fc = effCat();
+  var items = S.chores.filter(function(c){ return c.long && (!fc || c.catId === fc); });
+  if (!items.length){
+    var anyLong = S.chores.some(function(c){ return c.long; });
+    return '<div class="emptybox"><b>' + (anyLong ? '이 카테고리에 장기 루틴이 없어요' : '장기 루틴이 아직 없어요') + '</b>' +
+      (anyLong ? '다른 카테고리를 골라 보세요.' : '에어컨 필터 세척·매트리스 청소처럼 몇 달에 한 번 하는 살림을 모아 둬요.') +
+      '<br><br><button class="btn primary sm" data-act="addLong">장기 루틴 추가</button></div>';
+  }
+  var info = items.map(function(ch){ return { ch: ch, li: longInfo(ch) }; });
+  var nThis = 0, nNext = 0, nLate = 0;
+  info.forEach(function(x){
+    if (x.li.bucket === 'this') nThis++;
+    else if (x.li.bucket === 'next') nNext++;
+    else if (x.li.bucket === 'late') nLate++;
+  });
+  var h = '<div class="ltsum" aria-label="장기 살림 요약">';
+  h += '<div class="cell now"><span class="k">이번 달 예정</span><span class="v">' + nThis + '<em>개</em></span></div>';
+  h += '<div class="cell next"><span class="k">다음 달 예정</span><span class="v">' + nNext + '<em>개</em></span></div>';
+  h += '<div class="cell late"><span class="k">기한 지남</span><span class="v">' + nLate + '<em>개</em></span></div>';
+  h += '</div>';
+  h += '<div class="ltfeed" style="margin-top:9px">';
+  LONG_PERIODS.forEach(function(pm){
+    var group = info.filter(function(x){ return x.li.lt.period === pm.key; });
+    if (!group.length) return;
+    var fkey = 'lt:' + pm.key, isFold = folded.has(fkey);
+    h += '<section class="ltgrp" data-ltgrp="' + pm.key + '">';
+    h += '<button type="button" class="ltghead" data-act="foldKey" data-fkey="' + fkey + '" aria-expanded="' + (!isFold) + '">';
+    h += '<span class="pdot dot-' + pm.tone + '"></span><span class="gt">' + pm.title + '</span>';
+    h += '<span class="gper tone-' + pm.tone + '">' + pm.short + '</span>';
+    h += '<span class="gcnt">' + group.length + '개</span>';
+    h += '<span class="cfol' + (isFold ? ' folded' : '') + '">' + ico('chevDown', 14, '', 2.2) + '</span></button>';
+    if (!isFold) group.forEach(function(x){ h += longRowHTML(x.ch, x.li); });
+    h += '</section>';
+  });
+  h += '</div>';
+  return h;
+}
+/* 오늘 화면에 돌는 장기 항목 — 이번 달 예정(예정 달) · 기한 도래 · 오늘 완료 */
+function todayLongList(){
+  if (!S || !Array.isArray(S.chores)) return [];
+  return S.chores.filter(function(ch){ return ch.long && longInfo(ch).dueNow; });
+}
+/* 장기 행 완료 토글 — months: 예정 달이면 이번 달 기록을 통째로 토글, 아니면 오늘 기록 토글 / dday: 오늘 기록 토글 */
+function toggleLongDone(id){
+  var ch = find(id);
+  if (!ch || !ch.long) return;
+  var t = todayStr(), lt = longTermOf(ch);
+  if (lt.mode === 'months'){
+    var ym = t.slice(0, 7), curM = parseInt(t.slice(5, 7), 10);
+    if (lt.months.indexOf(curM) >= 0){
+      var inMonth = ch.history.filter(function(d){ return d.slice(0, 7) === ym; });
+      if (inMonth.length) ch.history = ch.history.filter(function(d){ return d.slice(0, 7) !== ym; });
+      else { ch.history.push(t); ch.history.sort(); }
+    } else {
+      var i = ch.history.indexOf(t);
+      if (i >= 0) ch.history.splice(i, 1); else { ch.history.push(t); ch.history.sort(); }
+    }
+  } else {
+    var j = ch.history.indexOf(t);
+    if (j >= 0) ch.history.splice(j, 1); else { ch.history.push(t); ch.history.sort(); }
+  }
+  buzz(8);
+  touchMotion();
+}
+
 function monthlyInChunk(ch, c){
   if (!c) return false;
   /* v22 — 목요일이 이웃 달에 속한 주(그 달 주차로 안 세는 주)는 이 달 루틴이 아니에요 */
@@ -1245,6 +1560,19 @@ function normalizeData(){
     }
     /* v21 — 반복하는 달: 'odd' | 'even'이 아니면 매달('')로 정리 */
     c.monthParity = (c.monthParity === 'odd' || c.monthParity === 'even') ? c.monthParity : '';
+    /* v23 — 장기 루틴: daily·weekend·monthly와 상호 배타 · longTerm 항상 유효하게 정리
+       dday 모드이면 ch.cycleDays를 longTerm.cycleDays로 동기화해 기존 dueOf()/statusOf()와 일관되게 */
+    if (c.long === true){
+      var beforeL = JSON.stringify([c.daily, c.weekend, c.monthly, c.cycleDays, c.wd, c.monthlyWeeks, c.monthParity, c.longTerm]);
+      c.daily = false; c.weekend = false; c.monthly = false;
+      c.longTerm = normalizeLongTermObj(c.longTerm);
+      c.cycleDays = c.longTerm.mode === 'dday' ? c.longTerm.cycleDays : 0;
+      c.wd = ''; c.monthlyWeeks = []; c.monthParity = '';
+      if (beforeL !== JSON.stringify([c.daily, c.weekend, c.monthly, c.cycleDays, c.wd, c.monthlyWeeks, c.monthParity, c.longTerm])) normChanged = true;
+    } else {
+      if (c.long !== false) c.long = false;
+      if (c.longTerm !== undefined){ delete c.longTerm; normChanged = true; }
+    }
     if (!c.catId) c.catId = (S.cats[0] || {}).id || '';
   });
   var migrated = false;
@@ -1276,6 +1604,7 @@ function lastDone(ch){ return ch.history.length ? ch.history[ch.history.length -
 
 function statusOf(ch){
   var today = todayStr();
+  if (ch.long){ var lss = longInfo(ch).status; return { key: lss.over ? 'over' : lss.key, label: lss.label, over: !!lss.over }; }
   if (ch.history.indexOf(today) >= 0) return { key: 'done', label: '오늘 완료' };
   if (!ch.cycleDays) return { key: 'soon', label: '주기 없음' };
   if (!ch.history.length) return { key: 'never', label: '기록 없음' };
@@ -1305,6 +1634,13 @@ function buildTodayPlan(){
   var today = todayStr(), pre = today.slice(0, 7), weekend = isWeekend(today), curChunk = chunkOfToday();
   var ids = [], done = 0, overdue = 0;
   S.chores.forEach(function(ch){
+    /* v23 — 장기 루틴: 이번 달 예정·기한 도래 항목만 오늘 몫 */
+    if (ch.long){
+      var li = longInfo(ch);
+      if (li.status.over) overdue++;
+      if (li.dueNow){ ids.push(ch.id); if (li.checked) done++; }
+      return;
+    }
     var st = statusOf(ch);
     var doneToday = st.key === 'done';
     var doneThisMonth = ch.history.some(function(d){ return d.slice(0, 7) === pre; });
@@ -1753,7 +2089,7 @@ function switchView(v){
 }
 
 /* ---------- 탭/칩 ---------- */
-var PLAN_TABS = [['all', '전체'], ['daily', '매일'], ['week', '주간'], ['month', '월간'], ['assignee', '담당자별']];
+var PLAN_TABS = [['all', '전체'], ['daily', '매일'], ['week', '주간'], ['month', '월간'], ['long', '장기'], ['assignee', '담당자별']];
 function tabsHTML(items){
   var h = '<div class="tabs" role="tablist">';
   items.forEach(function(x){
@@ -1787,12 +2123,16 @@ function buildUnifiedSummary(){
   var tTotal = sec ? sec.items.length : 0, tDone = sec ? sec.done : 0;
   var uTotal = uns ? uns.items.length : 0, uDone = uns ? uns.done : 0;
   var miss = missedWeekItems().length;
-  var total = miss + tTotal + uTotal + dailies.length;
-  var done = tDone + uDone + dDone;
+  /* v23 — 장기 루틴: 이번 달 예정·기한 도래 항목을 오늘 몫으로 함께 셈 (없으면 v22와 완전히 동일) */
+  var longs = todayLongList();
+  var lDone = 0;
+  longs.forEach(function(c){ if (longInfo(c).checked) lDone++; });
+  var total = miss + tTotal + uTotal + dailies.length + longs.length;
+  var done = tDone + uDone + dDone + lDone;
   return { total: total, done: done, remaining: Math.max(0, total - done), overdue: 0,
     percent: total ? Math.round(done / total * 100) : 0,
     dDone: dDone, dTotal: dailies.length, tDone: tDone, tTotal: tTotal,
-    uDone: uDone, uTotal: uTotal, missN: miss };
+    uDone: uDone, uTotal: uTotal, missN: miss, lTotal: longs.length, lDone: lDone };
 }
 
 function perCatDue(){
@@ -1870,6 +2210,10 @@ function bannerHTML(sum){
 /* 행 하나의 상태 (배지) */
 function dueState(ch){
   var today = todayStr();
+  if (ch.long){
+    var li = longInfo(ch);
+    return { done: li.checked, label: li.status.label, tone: li.status.tone, kind: 'long', over: !!li.status.over };
+  }
   if (ch.daily){
     var dd = ch.history.indexOf(today) >= 0;
     return { done: dd, label: dd ? '완료' : '오늘', tone: dd ? 'done' : 'today', kind: 'daily' };
@@ -1898,6 +2242,7 @@ function dueState(ch){
 }
 function rowFlag(ch, st){
   if (st.done) return '';
+  if (st.kind === 'long'){ if (st.over) return 'over'; if (longInfo(ch).status.key === 'today') return 'today'; return ''; }
   if (st.kind !== 'cycle') return '';
   var d = dueOf(ch);
   if (d.over) return 'over';
@@ -1905,6 +2250,7 @@ function rowFlag(ch, st){
   return '';
 }
 function metaOf(ch, st){
+  if (ch.long) return longPeriodMeta(longTermOf(ch).period).short + ' · ' + longMetaText(ch);
   var parts = [];
   if (st.kind === 'daily') parts.push('매일');
   else if (st.kind === 'weekend') parts.push('주간');
@@ -1932,7 +2278,7 @@ function rowHTML(ch, opt){
   else if (opt.slot) h += gripHTML('data-grip', ch.id, 'gripBars');
   else if (opt.blk) h += gripHTML('data-blk', ch.id, 'gripDots');
   else h += '<span class="grip" aria-hidden="true"></span>';
-  h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="' + (st.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (st.done ? 'true' : 'false') + '">';
+  h += '<button class="cb" data-act="' + (ch.long ? 'longToggle' : 'toggle') + '" data-id="' + ch.id + '" aria-label="' + (st.done ? '완료 취소' : '완료로 기록') + '" aria-pressed="' + (st.done ? 'true' : 'false') + '">';
   h += '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
   h += '<div class="tx">' + (flag ? '<i class="dotmark ' + flag + '" aria-hidden="true"></i>' : '');
   h += '<button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + esc(meta) + '</div></button></div>';
@@ -2447,6 +2793,18 @@ function renderToday(){
     h += secHeadHTML(dKey, '매일 할 일<span class="seckd">자정에 새로</span>', sum.dDone + '/' + sum.dTotal, dOpen);
     if (dOpen) h += dailyListHTML();
     h += '</div>';
+    /* 4) v23 — 장기 할 일 (이번 달 예정 · 기한 도래 · 오늘 완료한 것만) */
+    if (sum.lTotal > 0){
+      var lKey = 'tsec:long', lOpen = !folded.has(lKey);
+      h += '<div class="sect" id="sec-long">';
+      h += secHeadHTML(lKey, '장기 할 일<span class="skind">이번 달 · 기한</span>', sum.lDone + '/' + sum.lTotal, lOpen);
+      if (lOpen){
+        h += '<div class="ltgrp">';
+        todayLongList().forEach(function(c){ h += longRowHTML(c); });
+        h += '</div>';
+      }
+      h += '</div>';
+    }
   }
   h += doneNoteHTML(sum);
   h += '</div>';
@@ -2497,7 +2855,7 @@ function asWeekShort(ch){
 /* 담당자별 표에 올리는 항목: 매일은 따로, 주간은 매주, 월간은 해당 주차만 */
 function asCellItems(w, wd, who){
   return S.chores.filter(function(ch){
-    if (ch.daily) return false;
+    if (ch.daily || ch.long) return false;
     if (!ch.weekend && !ch.monthly) return false;
     if (who && ch.who !== who) return false;
     if (dayKeyOf(ch) !== wd) return false;
@@ -2505,17 +2863,17 @@ function asCellItems(w, wd, who){
     return monthlyInChunk(ch, w);
   });
 }
-function asDailyItems(who){ return S.chores.filter(function(ch){ return ch.daily && (!who || ch.who === who); }); }
-function asWeeklyItems(who){ return S.chores.filter(function(ch){ return !ch.daily && ch.weekend && (!who || ch.who === who); }); }
+function asDailyItems(who){ return S.chores.filter(function(ch){ return ch.daily && !ch.long && (!who || ch.who === who); }); }
+function asWeeklyItems(who){ return S.chores.filter(function(ch){ return !ch.daily && !ch.long && ch.weekend && (!who || ch.who === who); }); }
 function asMonthlyItems(w, who){
   return S.chores.filter(function(ch){
-    return !ch.daily && !ch.weekend && ch.monthly && (!who || ch.who === who) && monthlyInChunk(ch, w);
+    return !ch.daily && !ch.long && !ch.weekend && ch.monthly && (!who || ch.who === who) && monthlyInChunk(ch, w);
   });
 }
 /* v14 — 요일이 아직 없는 주간·월간 루틴: 어느 날에도 들어가지 못한 것 (주차와 상관없이 모두) */
 function asUnassignedItems(who){
   return S.chores.filter(function(ch){
-    return !ch.daily && (ch.weekend || ch.monthly) && dayKeyOf(ch) === 'x' && (!who || ch.who === who);
+    return !ch.daily && !ch.long && (ch.weekend || ch.monthly) && dayKeyOf(ch) === 'x' && (!who || ch.who === who);
   });
 }
 function asTotal(who){
@@ -2672,7 +3030,7 @@ function asWeekBarHTML(cur){
 /* ── 요일별 배분 (고른 주차의 개수 · 주간/월간 비중) ── */
 function asDayItems(wd, who, week){
   return S.chores.filter(function(ch){
-    if (ch.daily) return false;
+    if (ch.daily || ch.long) return false;
     if (!ch.weekend && !ch.monthly) return false;
     if (who && ch.who !== who) return false;
     if (dayKeyOf(ch) !== wd) return false;
@@ -2956,11 +3314,14 @@ function renderPlan(){
   h += '<div class="feed">';
   if (scope === 'week') h += weekFeedHTML();
   else if (scope === 'month') h += monthFeedHTML();
+  else if (scope === 'long') h += longFeedHTML();
   else if (scope === 'all') h += allFeedHTML();
   else h += dailyFeedHTML();
   h += '</div>';
   if (selMode) h += selBarHTML();
-  h += '<p class="footnote">여기서 정한 매일 · 주간 · 월간 루틴이 <b>오늘</b> 탭에 모여요.</p>';
+  h += '<p class="footnote">' + (scope === 'long'
+    ? '장기 살림은 정해진 달(또는 완료일 기준 D-day)에 <b>오늘</b> · <b>이번 달</b> 화면에 떠요.'
+    : '여기서 정한 매일 · 주간 · 월간 루틴이 <b>오늘</b> 탭에 모여요.') + '</p>';
   el.innerHTML = h;
 }
 
@@ -3202,10 +3563,22 @@ var rsView = { y: 0, m: 0, year: 0 };   /* 현황 달력이 보고 있는 기간
 var detailPickDate = '';                 /* v19 — '날짜 지정'으로 고른 날짜(시트를 열 때마다 비움) */
 (function(){ var t0 = new Date(); rsView.y = t0.getFullYear(); rsView.m = t0.getMonth(); rsView.year = t0.getFullYear(); })();
 
-/* 종류 — 매일(주기 포함): 이번 달 날짜 / 주간: 이번 달 주차 / 월간: 올해 달 */
-function rsKindOf(ch){ return ch.monthly ? 'monthly' : ch.weekend ? 'weekend' : 'daily'; }
+/* 종류 — 매일(주기 포함): 이번 달 날짜 / 주간: 이번 달 주차 / 월간: 올해 달 / v23 장기: 올해 1~12월 */
+function rsKindOf(ch){ return ch.long ? 'long' : ch.monthly ? 'monthly' : ch.weekend ? 'weekend' : 'daily'; }
 function rsModel(ch){
   var kind = rsKindOf(ch), today = todayStr(), hist = ch.history || [], slots = [], i, doneN = 0;
+  if (kind === 'long'){
+    /* v23 — 장기: 연간 1~12월 동그라미. months 모드는 예정 달 외 'off' 빈 테두리, dday 모드는 12개월 전체 표시 */
+    var lt = longTermOf(ch), curMk = today.slice(0, 7);
+    for (i = 1; i <= 12; i++){
+      var lmk = rsView.year + '-' + pad2(i);
+      var lhit = hist.some(function(x){ return x.slice(0, 7) === lmk; });
+      if (lhit) doneN++;
+      var loff = (lt.mode === 'months') && lt.months.indexOf(i) < 0;
+      slots.push({ label: i, key: lmk, done: lhit, future: lmk > curMk, off: loff });
+    }
+    return { kind: kind, title: rsView.year + '년', unit: '개월', doneLabel: '그 달에 함', cols: 6, slots: slots, offLegend: lt.mode === 'months' };
+  }
   if (kind === 'monthly'){
     var curM = today.slice(0, 7);
     for (i = 1; i <= 12; i++){
@@ -3255,17 +3628,18 @@ function rsDotsHTML(model, chId){
 }
 function rsDotsCardHTML(ch){
   var model = rsModel(ch);
+  var yearKind = (model.kind === 'monthly' || model.kind === 'long');
   var h = '<div class="rsnav inside">';
-  h += '<button type="button" data-act="histDotPrev" data-id="' + ch.id + '" aria-label="' + (model.kind === 'monthly' ? '이전 해' : '이전 달') + '">' + ico('chevLeft', 14) + '</button>';
+  h += '<button type="button" data-act="histDotPrev" data-id="' + ch.id + '" aria-label="' + (yearKind ? '이전 해' : '이전 달') + '">' + ico('chevLeft', 14) + '</button>';
   h += '<span class="m">' + model.title + '</span>';
-  h += '<button type="button" data-act="histDotNext" data-id="' + ch.id + '" aria-label="' + (model.kind === 'monthly' ? '다음 해' : '다음 달') + '">' + ico('chevRight', 14) + '</button>';
+  h += '<button type="button" data-act="histDotNext" data-id="' + ch.id + '" aria-label="' + (yearKind ? '다음 해' : '다음 달') + '">' + ico('chevRight', 14) + '</button>';
   h += '</div>';
   h += '<div class="rsgridwrap">' + rsDotsHTML(model, ch.id) + '</div>';
   h += '<div class="rsleg2"><span><i class="on"></i>' + model.doneLabel + '</span><span><i></i>안 함</span><span><i class="fu"></i>예정</span>' +
-    (model.kind === 'monthly' ? '<span><i class="of"></i>반복 안 하는 달</span>' : '') + '</div>';
+    ((model.kind === 'monthly' || (model.kind === 'long' && model.offLegend)) ? '<span><i class="of"></i>반복 안 하는 달</span>' : '') + '</div>';
   h += model.kind === 'daily'
     ? '<p class="rshint"><b>동그라미를 누르면</b> 그 날 완료를 바로 바꿀 수 있어요</p>'
-    : '<p class="rshint">동그라미는 그 ' + (model.kind === 'monthly' ? '달' : '주') + '의 완료 여부예요</p>';
+    : '<p class="rshint">동그라미는 그 ' + (yearKind ? '달' : '주') + '의 완료 여부예요</p>';
   return h;
 }
 /* v19 — 기록한 날짜가 보이게 현황 달을 그 달로 맞춤 */
@@ -3358,19 +3732,31 @@ function detailHTML(ch){
   var last = lastDone(ch);
   var next = (last && ch.cycleDays) ? addDaysStr(last, ch.cycleDays) : null;
   var statTxt;
-  if (last){
+  if (ch.long){
+    /* v23 — 장기 루틴 상태 요약 */
+    var lli = longInfo(ch), lst = lli.status;
+    if (!last){
+      statTxt = '아직 완료 기록이 없어요. 오늘 했다면 아래 버튼을 눌러 기록하세요.';
+      if (lst.key === 'this') statTxt += '<br>이번 달(' + (parseInt(todayStr().slice(5, 7), 10)) + '월)에 하는 장기 살림이에요 · <b class="warn">' + esc(lst.label) + '</b>';
+      else if (lli.nextDate) statTxt += '<br>다음 예정 <b>' + fmtK(lli.nextDate) + '</b> · ' + esc(lst.label);
+    } else {
+      statTxt = '마지막 완료 <b>' + fmtK(last) + '</b> · ' + dayDiff(last, todayStr()) + '일 전';
+      statTxt += '<br>다음 예정 ' + (lli.nextDate ? '<b>' + fmtK(lli.nextDate) + '</b> · ' : '') + (lst.over ? '<b class="warn">' + esc(lst.label) + '</b>' : esc(lst.label));
+    }
+  } else if (last){
     statTxt = '마지막 완료 <b>' + fmtK(last) + '</b> · ' + dayDiff(last, todayStr()) + '일 전';
     if (next) statTxt += '<br>다음 예정 ' + fmtK(next) + ' · ' + (st.over ? '<b class="warn">' + esc(st.label) + '</b>' : esc(st.label));
   } else {
     statTxt = '아직 완료 기록이 없어요. 오늘 했다면 아래 버튼을 눌러 기록하세요.';
   }
   var opts = S.cats.map(function(c){ return '<option value="' + c.id + '"' + (c.id === ch.catId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
-  var kind = ch.daily ? 'daily' : ch.monthly ? 'monthly' : ch.weekend ? 'weekly' : '';
+  var kind = ch.long ? 'long' : ch.daily ? 'daily' : ch.monthly ? 'monthly' : ch.weekend ? 'weekly' : '';
   var wd = dayKeyOf(ch);
   var kindHint = {
     daily: '요일 없이 <b>매일</b> 오늘 화면에 나와요',
     weekly: '고른 <b>요일마다</b> 한 번씩 나와요',
-    monthly: '고른 <b>주차</b>의 그 요일에 나와요'
+    monthly: '고른 <b>주차</b>의 그 요일에 나와요',
+    long: longKindHintText(ch.longTerm)
   }[kind] || '종류를 고르면 오늘 · 이번 주 화면에 나와요';
 
   /* 상단: 이름 · 상태 요약 · 오늘 완료 · 완료 기록(v11 2안 그대로) */
@@ -3385,14 +3771,15 @@ function detailHTML(ch){
 
   /* 루틴 종류 — 1줄 세그먼트 */
   h += '<div class="field"><label>루틴 종류 <span class="lblopt">하나만 골라요</span></label>';
-  h += '<div class="seg" role="group" aria-label="루틴 종류">';
-  [['daily', 'sun', '매일'], ['weekly', 'cup', '주간'], ['monthly', 'calendar', '월간']].forEach(function(d){
+  h += '<div class="seg four" role="group" aria-label="루틴 종류">';
+  [['daily', 'sun', '매일'], ['weekly', 'cup', '주간'], ['monthly', 'calendar', '월간'], ['long', 'clock', '장기']].forEach(function(d){
     var on = kind === d[0];
     h += '<button type="button" data-act="ruType" data-id="' + ch.id + '" data-v="' + d[0] + '" data-type="' + d[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
       ico(d[1], 13) + '<span>' + d[2] + '</span></button>';
   });
   h += '</div><div class="seghint">' + kindHint + '</div>';
   if (ch.monthly) h += monthPickHTML(ch.monthlyWeeks, monthParityOf(ch), 'editWeek', ch.id);
+  if (ch.long) h += longPickHTML(longTermOf(ch), 'edit', ch.id);
   h += '</div>';
 
   /* 담당자 — 1줄 버튼 */
@@ -3404,21 +3791,23 @@ function detailHTML(ch){
   });
   h += '</div></div>';
 
-  /* 요일 — 깔끔한 버튼 (개수·목록 없음) */
-  h += '<div class="field"><label>요일</label><div class="wdbtn' + (kind === 'daily' ? ' dis' : '') + '" role="group" aria-label="요일">';
-  ['1', '2', '3', '4', '5', '6', '0'].forEach(function(w){
-    var on = wd === w && kind !== 'daily';
-    h += '<button type="button" class="' + (on ? 'on' : '') + '" data-act="ruWd" data-id="' + ch.id + '" data-v="' + w + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (kind === 'daily' ? ' tabindex="-1"' : '') + '>' + WD_KO[parseInt(w, 10)] + '</button>';
-  });
-  h += '</div>' + (kind === 'daily'
-    ? '<div class="wdhint">매일 루틴은 요일 없이 매일 나와요</div>'
-    : '<div class="wdhint">' + (wd !== 'x' ? WD_LONG[parseInt(wd, 10)] + '에 한 번' : '요일을 골라 주세요') + '</div>');
-  h += '</div>';
+  /* 요일 — 깔끔한 버튼 (개수·목록 없음) · v23 장기는 요일 없이 숨김 */
+  if (kind !== 'long'){
+    h += '<div class="field"><label>요일</label><div class="wdbtn' + (kind === 'daily' ? ' dis' : '') + '" role="group" aria-label="요일">';
+    ['1', '2', '3', '4', '5', '6', '0'].forEach(function(w){
+      var on = wd === w && kind !== 'daily';
+      h += '<button type="button" class="' + (on ? 'on' : '') + '" data-act="ruWd" data-id="' + ch.id + '" data-v="' + w + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (kind === 'daily' ? ' tabindex="-1"' : '') + '>' + WD_KO[parseInt(w, 10)] + '</button>';
+    });
+    h += '</div>' + (kind === 'daily'
+      ? '<div class="wdhint">매일 루틴은 요일 없이 매일 나와요</div>'
+      : '<div class="wdhint">' + (wd !== 'x' ? WD_LONG[parseInt(wd, 10)] + '에 한 번' : '요일을 골라 주세요') + '</div>');
+    h += '</div>';
+  }
 
   /* 나머지 설정 */
   h += '<div class="field"><label>이름</label><input type="text" maxlength="40" data-edit="name" data-id="' + ch.id + '" value="' + esc(ch.name) + '"></div>';
   h += '<div class="field"><label>카테고리</label><select data-edit="catId" data-id="' + ch.id + '">' + opts + '</select></div>';
-  h += '<div class="field"><label>주기' + (ch.monthly ? ' <span class="lblopt">월간 루틴은 주차로 정해요</span>' : '') + '</label><div class="inline"><input type="number" min="0" inputmode="numeric" data-edit="cycleDays" data-id="' + ch.id + '" value="' + (ch.cycleDays || 0) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
+  if (kind !== 'long') h += '<div class="field"><label>주기' + (ch.monthly ? ' <span class="lblopt">월간 루틴은 주차로 정해요</span>' : '') + '</label><div class="inline"><input type="number" min="0" inputmode="numeric" data-edit="cycleDays" data-id="' + ch.id + '" value="' + (ch.cycleDays || 0) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
   h += '<div class="field"><label>살림 방법 · 메모</label><textarea data-edit="method" data-id="' + ch.id + '" rows="3" placeholder="청소 순서, 쓰는 세제, 주의할 점">' + esc(ch.method || '') + '</textarea></div>';
   h += '<div class="field"><label>참고 영상 링크 <span class="lblopt">선택</span></label>' + videoFieldHTML(ch) + '</div>';
   if (ch.grp){
@@ -3428,7 +3817,9 @@ function detailHTML(ch){
   h += '</div>';
 
   h += '<button class="btn ghost danger full" data-act="delChore" data-id="' + ch.id + '">' + ico('trash', 14) + ' 이 살림 삭제</button>';
-  h += '<p class="sfoot">바꾸면 바로 저장돼요 · 요일 개수와 목록은 <b>담당자별 배분</b> 탭에서 봐요</p>';
+  h += '<p class="sfoot">' + (ch.long
+    ? '바꾸면 바로 저장돼요 · 장기 살림은 <b>오늘</b> · <b>이번 달</b> 화면에 떠요'
+    : '바꾸면 바로 저장돼요 · 요일 개수와 목록은 <b>담당자별 배분</b> 탭에서 봐요') + '</p>';
   return h;
 }
 function videoFieldHTML(ch){
@@ -3493,9 +3884,18 @@ function startDetailUndo(){
 
 function openOverdue(){
   var today = todayStr();
-  var list = S.chores.filter(function(c){ return !c.monthly && statusOf(c).over; })
-    .map(function(c){ return { c: c, d: -dayDiff(today, addDaysStr(c.history[c.history.length - 1], c.cycleDays)) }; })
-    .sort(function(a, b){ return b.d - a.d; });
+  var list = [];
+  S.chores.forEach(function(c){
+    if (c.monthly) return;
+    if (c.long){
+      /* v23 — 장기: months는 지난 예정 달 미완료(기록 없음 신규 제외), dday는 완료일+cycleDays 지난 것 */
+      var li = longInfo(c);
+      if (li.status.key === 'over') list.push({ c: c, d: li.overDays, extra: '장기 · ' + longMetaText(c) });
+      return;
+    }
+    if (statusOf(c).over) list.push({ c: c, d: Math.max(1, -dayDiff(today, addDaysStr(c.history[c.history.length - 1], c.cycleDays))) });
+  });
+  list.sort(function(a, b){ return b.d - a.d; });
   var rows;
   if (!list.length){
     rows = '<div class="emptylist" style="padding:22px 0">주기가 지난 항목이 없어요. 잘 지키고 계세요.</div>';
@@ -3503,7 +3903,7 @@ function openOverdue(){
     rows = list.map(function(x){
       return '<button class="overrow" data-act="openOver" data-id="' + x.c.id + '">' +
         '<span style="color:#C2563C;display:flex">' + ico('alert', 16) + '</span>' +
-        '<span class="t"><b>' + esc(x.c.name) + '</b><span>' + esc(catNameOf(x.c.catId)) + ' · 마지막 ' + (lastDone(x.c) ? fmtShort(lastDone(x.c)) : '기록 없음') + '</span></span>' +
+        '<span class="t"><b>' + esc(x.c.name) + '</b><span>' + esc(catNameOf(x.c.catId)) + ' · ' + (x.extra ? esc(x.extra) : '마지막 ' + (lastDone(x.c) ? fmtShort(lastDone(x.c)) : '기록 없음')) + '</span></span>' +
         '<span class="st late">' + x.d + '일 지남</span></button>';
     }).join('');
   }
@@ -3544,6 +3944,7 @@ function submitPrompt(){
 /* ---------- 루틴 추가 / 카테고리 시트 ---------- */
 /* v14 — 살림 추가도 상세 시트 '루틴 설정'과 같은 버튼 형식 (종류 1줄 · 담당자 1줄 · 요일 7버튼) */
 var newKind = '', newWho = '', newWd = '';
+var newLong = null;   /* v23 — 살림 추가 시트의 장기 설정 초안 */
 var nrDraft = null;
 function nrVal(id){ var el = document.getElementById(id); return el ? el.value : ''; }
 function nrSnapshot(){
@@ -3554,7 +3955,8 @@ function nrKindHintText(){
   return {
     daily: '요일 없이 <b>매일</b> 오늘 화면에 나와요',
     weekly: '고른 <b>요일마다</b> 한 번씩 나와요',
-    monthly: '고른 <b>주차</b>의 그 요일에 나와요'
+    monthly: '고른 <b>주차</b>의 그 요일에 나와요',
+    long: longKindHintText(newLong)
   }[newKind] || '종류를 고르면 <b>오늘 · 이번 주</b> 화면에 나와요';
 }
 function nrWdHintText(){
@@ -3584,6 +3986,15 @@ function nrApplyKind(){
   }
   var hint = document.getElementById('nrWdHint');
   if (hint) hint.innerHTML = nrWdHintText();
+  /* v23 — 장기: 장기 설정 박스 표시 · 일반 주기(일마다)·요일 입력 숨김 */
+  var cf = document.getElementById('nrCycleField'); if (cf) cf.classList.toggle('hide', newKind === 'long');
+  var wf = document.getElementById('nrWdField'); if (wf) wf.classList.toggle('hide', newKind === 'long');
+  var lb = document.getElementById('nrLongBox');
+  if (lb){
+    if (newKind === 'long' && !newLong) newLong = makeLongTerm('quarter', 'months');
+    lb.classList.toggle('hide', newKind !== 'long');
+    lb.innerHTML = longPickHTML(newLong || makeLongTerm('quarter', 'months'), 'new', null);
+  }
 }
 function nrApplyWho(){
   document.querySelectorAll('#sheetRoot .btngrp button[data-act="nrWhoPick"]').forEach(function(b){
@@ -3608,24 +4019,27 @@ function nrApplyWd(){
 function openAddRoutine(catId, preset, keep){
   if (!keep){
     newWeeks = []; newParity = ''; newWho = ''; newWd = ''; nrDraft = null;
-    newKind = preset === 'daily' ? 'daily' : preset === 'weekend' ? 'weekly' : preset === 'monthly' ? 'monthly' : '';
+    newLong = makeLongTerm('quarter', 'months');
+    newKind = preset === 'daily' ? 'daily' : preset === 'weekend' ? 'weekly' : preset === 'monthly' ? 'monthly' : preset === 'long' ? 'long' : '';
   }
+  if (!newLong) newLong = makeLongTerm('quarter', 'months');
   var d = nrDraft || {};
   var curCat = d.catId || catId || (S.cats[0] || {}).id || '';
   var opts = S.cats.map(function(c){ return '<option value="' + c.id + '"' + (curCat === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('');
   var h = '<div class="shead"><h2>살림 추가</h2><button class="x" data-act="closeSheet" aria-label="닫기">' + ico('close', 17) + '</button></div>';
   h += '<div class="field"><label>이름</label><input id="nrName" type="text" maxlength="40" placeholder="예: 전자레인지 닦기" value="' + esc(d.name || '') + '"></div>';
   h += '<div class="field"><label>카테고리</label><select id="nrCat">' + opts + '</select></div>';
-  h += '<div class="field"><label>주기</label><div class="inline"><input id="nrCycle" type="number" min="0" inputmode="numeric" value="' + esc(d.cycle === undefined || d.cycle === null || d.cycle === '' ? '7' : d.cycle) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
+  h += '<div class="field' + (newKind === 'long' ? ' hide' : '') + '" id="nrCycleField"><label>주기</label><div class="inline"><input id="nrCycle" type="number" min="0" inputmode="numeric" value="' + esc(d.cycle === undefined || d.cycle === null || d.cycle === '' ? '7' : d.cycle) + '"><span>일마다 (0이면 주기 없음)</span></div></div>';
   h += '<div class="field"><label>루틴 종류 <span class="lblopt">하나만 골라요</span></label>';
-  h += '<div class="seg" role="group" aria-label="루틴 종류">';
-  [['daily', 'sun', '매일'], ['weekly', 'cup', '주간'], ['monthly', 'calendar', '월간']].forEach(function(x){
+  h += '<div class="seg four" role="group" aria-label="루틴 종류">';
+  [['daily', 'sun', '매일'], ['weekly', 'cup', '주간'], ['monthly', 'calendar', '월간'], ['long', 'clock', '장기']].forEach(function(x){
     var on = newKind === x[0];
     h += '<button type="button" data-act="nrType" data-v="' + x[0] + '" data-type="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
       ico(x[1], 13) + '<span>' + x[2] + '</span></button>';
   });
   h += '</div><div class="seghint" id="nrKindHint">' + nrKindHintText() + '</div>';
   h += '<div id="nrWeeks" class="' + (newKind === 'monthly' ? '' : 'hide') + '">' + monthPickHTML(newWeeks, newParity, 'newWeek', null) + '</div>';
+  h += '<div id="nrLongBox" class="' + (newKind === 'long' ? '' : 'hide') + '">' + longPickHTML(newLong, 'new', null) + '</div>';
   h += '</div>';
   h += '<div class="field"><label>담당자</label><div class="btngrp" role="group" aria-label="담당자">';
   [['me', '아내'], ['husband', '남편'], ['both', '함께'], ['', '미지정']].forEach(function(x){
@@ -3634,7 +4048,7 @@ function openAddRoutine(catId, preset, keep){
       (x[0] ? '<i style="background:' + (on ? 'currentColor' : WHO_COLOR[x[0]]) + '"></i>' : '') + x[1] + '</button>';
   });
   h += '</div></div>';
-  h += '<div class="field"><label>요일</label><div id="nrWdBox" class="wdbtn' + (newKind === 'daily' ? ' dis' : '') + '" role="group" aria-label="요일">';
+  h += '<div class="field' + (newKind === 'long' ? ' hide' : '') + '" id="nrWdField"><label>요일</label><div id="nrWdBox" class="wdbtn' + (newKind === 'daily' ? ' dis' : '') + '" role="group" aria-label="요일">';
   ['1', '2', '3', '4', '5', '6', '0'].forEach(function(w){
     var on = newWd === w && newKind !== 'daily';
     h += '<button type="button" class="' + (on ? 'on' : '') + '" data-act="nrWdPick" data-v="' + w + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (newKind === 'daily' ? ' tabindex="-1"' : '') + '>' + WD_KO[parseInt(w, 10)] + '</button>';
@@ -3713,6 +4127,15 @@ function saveNewRoutine(){
   ch.monthlyWeeks = ch.monthly ? newWeeks.slice() : [];
   /* v21 — 반복하는 달 */
   ch.monthParity = ch.monthly ? (newParity === 'odd' || newParity === 'even' ? newParity : '') : '';
+  /* v23 — 장기 루틴 */
+  ch.long = newKind === 'long';
+  if (ch.long){
+    var ltNew = normalizeLongTermObj(newLong);
+    ch.daily = false; ch.weekend = false; ch.monthly = false;
+    ch.longTerm = ltNew;
+    ch.cycleDays = ltNew.mode === 'dday' ? ltNew.cycleDays : 0;
+    ch.wd = ''; ch.monthlyWeeks = []; ch.monthParity = '';
+  }
   S.chores.push(ch);
   save(); render(); closeSheet(); toast('살림을 추가했어요');
   setTimeout(function(){
@@ -3736,7 +4159,7 @@ function openCatSheet(catId){
       var st = dueState(ch);
       h += '<div class="row' + (st.done ? ' done' : '') + '">';
       h += '<button class="cb" data-act="toggle" data-id="' + ch.id + '" aria-label="완료로 기록"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.4L19 7"/></svg></button>';
-      h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + (ch.cycleDays ? ch.cycleDays + '일 주기' : '주기 없음') + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음') + '</div></button></div>';
+      h += '<div class="tx"><button class="tt" data-act="open" data-id="' + ch.id + '"><div class="t">' + esc(ch.name) + '</div><div class="m">' + (ch.long ? longPeriodMeta(longTermOf(ch).period).short + ' · ' + esc(longMetaText(ch)) : (ch.cycleDays ? ch.cycleDays + '일 주기' : '주기 없음') + ' · ' + (lastDone(ch) ? fmtShort(lastDone(ch)) + ' 완료' : '기록 없음')) + '</div></button></div>';
       h += '<span style="display:flex;align-items:center">';
       h += '<span class="tool" role="button" tabindex="0" data-act="chUp" data-id="' + ch.id + '"' + (i === 0 ? ' style="opacity:.3" aria-disabled="true"' : '') + ' aria-label="위로">' + ico('chevUp', 12) + '</span>';
       h += '<span class="tool" role="button" tabindex="0" data-act="chDn" data-id="' + ch.id + '"' + (i === list.length - 1 ? ' style="opacity:.3" aria-disabled="true"' : '') + ' aria-label="아래로">' + ico('chevDown', 12) + '</span>';
@@ -3802,9 +4225,16 @@ function asChangeChore(id, field, val){
 /* 상세 시트 — 루틴 종류 하나만 */
 function setRoutineType(ch, v){
   if (!ch) return;
-  if (v === 'daily'){ ch.daily = true; ch.weekend = false; ch.monthly = false; }
-  else if (v === 'weekly'){ ch.daily = false; ch.weekend = true; ch.monthly = false; }
-  else if (v === 'monthly'){ ch.daily = false; ch.weekend = false; ch.monthly = true; }
+  if (v === 'daily'){ ch.daily = true; ch.weekend = false; ch.monthly = false; ch.long = false; delete ch.longTerm; }
+  else if (v === 'weekly'){ ch.daily = false; ch.weekend = true; ch.monthly = false; ch.long = false; delete ch.longTerm; }
+  else if (v === 'monthly'){ ch.daily = false; ch.weekend = false; ch.monthly = true; ch.long = false; delete ch.longTerm; }
+  else if (v === 'long'){
+    /* v23 — 장기로 전환: 다른 종류와 상호 배타 · longTerm 보장 · dday면 cycleDays 동기화 */
+    ch.daily = false; ch.weekend = false; ch.monthly = false; ch.long = true;
+    ch.wd = ''; ch.monthlyWeeks = []; ch.monthParity = ''; ch.grp = '';
+    ch.longTerm = longTermOf(ch);
+    ch.cycleDays = ch.longTerm.mode === 'dday' ? ch.longTerm.cycleDays : 0;
+  }
   else return;
   save(); render(); refreshDetail();
 }
@@ -4324,6 +4754,72 @@ document.addEventListener('click', function(e){
     case 'addDaily': openAddRoutine(null, 'daily'); break;
     case 'addMonthly': openAddRoutine(null, 'monthly'); break;
     case 'addWeekend': openAddRoutine(null, 'weekend'); break;
+    /* v23 — 장기 루틴 */
+    case 'addLong': openAddRoutine(null, 'long'); break;
+    case 'longToggle': toggleLongDone(id); break;
+    case 'nlPeriod': {
+      if (newLong){
+        var nlp = longPeriodMeta(t.getAttribute('data-v'));
+        newLong = makeLongTerm(nlp.key, newLong.mode);
+      }
+      var nlb = document.getElementById('nrLongBox'); if (nlb) nlb.innerHTML = longPickHTML(newLong || makeLongTerm('quarter', 'months'), 'new', null);
+      break;
+    }
+    case 'nlMode': {
+      if (newLong){
+        newLong.mode = t.getAttribute('data-v') === 'dday' ? 'dday' : 'months';
+        if (newLong.mode === 'dday' && !(newLong.cycleDays > 0)) newLong.cycleDays = longPeriodMeta(newLong.period).defCycle;
+      }
+      var nlm = document.getElementById('nrLongBox'); if (nlm) nlm.innerHTML = longPickHTML(newLong || makeLongTerm('quarter', 'months'), 'new', null);
+      var nkh = document.getElementById('nrKindHint'); if (nkh) nkh.innerHTML = nrKindHintText();
+      break;
+    }
+    case 'nlMonth': {
+      var nlmv = parseInt(t.getAttribute('data-m'), 10);
+      if (newLong && nlmv >= 1 && nlmv <= 12){
+        var nlmi = newLong.months.indexOf(nlmv);
+        if (nlmi >= 0){
+          if (newLong.months.length <= 1){ toast('최소 한 달은 골라야 해요'); break; }
+          newLong.months.splice(nlmi, 1);
+        } else newLong.months.push(nlmv);
+        newLong.months.sort(function(a, b){ return a - b; });
+      }
+      var nlb2 = document.getElementById('nrLongBox'); if (nlb2) nlb2.innerHTML = longPickHTML(newLong || makeLongTerm('quarter', 'months'), 'new', null);
+      break;
+    }
+    case 'elPeriod': {
+      var echL = find(id); if (!echL || !echL.long) break;
+      var elp = longPeriodMeta(t.getAttribute('data-v'));
+      echL.longTerm = makeLongTerm(elp.key, longTermOf(echL).mode);
+      echL.cycleDays = echL.longTerm.mode === 'dday' ? echL.longTerm.cycleDays : 0;
+      save(); render(); refreshDetail();
+      break;
+    }
+    case 'elMode': {
+      var echM = find(id); if (!echM || !echM.long) break;
+      var elm = longTermOf(echM);
+      elm.mode = t.getAttribute('data-v') === 'dday' ? 'dday' : 'months';
+      if (elm.mode === 'dday' && !(elm.cycleDays > 0)) elm.cycleDays = longPeriodMeta(elm.period).defCycle;
+      echM.longTerm = elm;
+      echM.cycleDays = elm.mode === 'dday' ? elm.cycleDays : 0;
+      save(); render(); refreshDetail();
+      break;
+    }
+    case 'elMonth': {
+      var echMo = find(id); if (!echMo || !echMo.long) break;
+      var elmv = parseInt(t.getAttribute('data-m'), 10);
+      if (!(elmv >= 1 && elmv <= 12)) break;
+      var elm2 = longTermOf(echMo);
+      var elmi = elm2.months.indexOf(elmv);
+      if (elmi >= 0){
+        if (elm2.months.length <= 1){ toast('최소 한 달은 골라야 해요'); break; }
+        elm2.months.splice(elmi, 1);
+      } else elm2.months.push(elmv);
+      elm2.months.sort(function(a, b){ return a - b; });
+      echMo.longTerm = elm2;
+      save(); render(); refreshDetail();
+      break;
+    }
     case 'goPlan': {
       var gs = t.getAttribute('data-scope') || 'all';
       if (PLAN_TABS.map(function(x){ return x[0]; }).indexOf(gs) < 0) gs = 'all';
@@ -4496,7 +4992,8 @@ document.addEventListener('click', function(e){
     case 'histDotNext': {
       var pch = find(id), step = act === 'histDotNext' ? 1 : -1;
       if (!pch) break;
-      if (rsKindOf(pch) === 'monthly'){ rsView.year += step; }
+      var prk = rsKindOf(pch);
+      if (prk === 'monthly' || prk === 'long'){ rsView.year += step; }
       else {
         rsView.m += step;
         if (rsView.m < 0){ rsView.m = 11; rsView.y--; }
@@ -4590,6 +5087,22 @@ document.addEventListener('keydown', function(e){
 });
 
 document.addEventListener('input', function(e){
+  /* v23 — 장기 D-day '며칠마다' 입력 (살림 추가 시트 · 상세 시트) */
+  if (e.target && (e.target.id === 'nrLongCycle' || e.target.id === 'elLongCycle')){
+    var ln = Math.max(1, parseInt(e.target.value || '1', 10) || 1);
+    if (e.target.id === 'nrLongCycle'){
+      if (newLong){ newLong.cycleDays = ln; var lh1 = document.getElementById('ltHint'); if (lh1) lh1.innerHTML = longHintHTML(newLong); }
+    } else {
+      var elc = find(detailId);
+      if (elc && elc.long){
+        var elt = longTermOf(elc); elt.cycleDays = ln; elc.longTerm = elt;
+        if (elt.mode === 'dday') elc.cycleDays = ln;
+        save(); render();
+        var lh2 = document.getElementById('ltHint'); if (lh2) lh2.innerHTML = longHintHTML(elt);
+      }
+    }
+    return;
+  }
   var el = e.target.closest ? e.target.closest('[data-edit]') : null;
   if (!el) return;
   var f = el.getAttribute('data-edit');
@@ -4613,6 +5126,24 @@ document.addEventListener('input', function(e){
 });
 
 document.addEventListener('change', function(e){
+  /* v23 — 장기 D-day '며칠마다' 입력 확정: 1 이상으로 정리 */
+  if (e.target && (e.target.id === 'nrLongCycle' || e.target.id === 'elLongCycle')){
+    var lcv = Math.max(1, parseInt(e.target.value || '1', 10) || 1);
+    e.target.value = lcv;
+    if (e.target.id === 'nrLongCycle' && newLong){
+      newLong.cycleDays = lcv;
+      var lh3 = document.getElementById('ltHint'); if (lh3) lh3.innerHTML = longHintHTML(newLong);
+    } else if (e.target.id === 'elLongCycle'){
+      var elc2 = find(detailId);
+      if (elc2 && elc2.long){
+        var elt2 = longTermOf(elc2); elt2.cycleDays = lcv; elc2.longTerm = elt2;
+        if (elt2.mode === 'dday') elc2.cycleDays = lcv;
+        save(); render();
+        var lh4 = document.getElementById('ltHint'); if (lh4) lh4.innerHTML = longHintHTML(elt2);
+      }
+    }
+    return;
+  }
   /* v19 — '날짜 지정'으로 고른 날짜에 기록 */
   if (e.target && e.target.id === 'histPick'){
     var hp = find(detailId), hv = e.target.value;
