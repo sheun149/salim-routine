@@ -998,6 +998,7 @@ button.rsdot2:active{transform:scale(.9)}
    - v21 — 월간 루틴에 '반복하는 달'(매달 · 홀수달 · 짝수달) 선택: 월간 주차 줄 위에 칩 1줄 · 오늘/이번 주/이번 달/담당자별/통계에 반영
    - v22 — 월간 '마지막주'를 진짜 '5주차'로(5주차가 있는 달에만 · 목요일이 이 달에 속하는 주 기준) · '안 한 할 일'은 월간 루틴만(주간 제외 · 이번 달 지난 주차까지)
    - v23 — 장기 루틴(2-A 전용 '장기' 탭 6탭): 분기(3개월)·반기(6개월)·연간(1년) · 정해진 달에 / 완료일 기준 D-day · 요약 바(이번 달·다음 달·기한 지남) · 오늘 화면 장기 섹션 · 밀린 살림·현황 12개월 연동
+   - v24 — 오늘 화면에서 '장기 할 일' 섹션을 '매일 할 일' 위로 올림(안 한 할 일 → 오늘 요일 → 요일 미정 → 장기 할 일 → 매일 할 일)
    - v13 — 상세 시트: 루틴 종류 1줄 · 루틴 설정 바로 펼침 · 담당자 1줄 버튼 · 요일 버튼
    - 가족 공유: Supabase REST(routines: id, data, updated_at)
    ============================================================ */
@@ -2787,13 +2788,7 @@ function renderToday(){
       if (uOpen) h += weekBodyHTML(uns, mon, to);
       h += '</div>';
     }
-    /* 3) 매일 할 일 */
-    var dKey = 'tsec:daily', dOpen = !folded.has(dKey);
-    h += '<div class="sect" id="sec-daily">';
-    h += secHeadHTML(dKey, '매일 할 일<span class="seckd">자정에 새로</span>', sum.dDone + '/' + sum.dTotal, dOpen);
-    if (dOpen) h += dailyListHTML();
-    h += '</div>';
-    /* 4) v23 — 장기 할 일 (이번 달 예정 · 기한 도래 · 오늘 완료한 것만) */
+    /* 3) v23 — 장기 할 일 (이번 달 예정 · 기한 도래 · 오늘 완료한 것만) · v24: 매일 할 일 위로 */
     if (sum.lTotal > 0){
       var lKey = 'tsec:long', lOpen = !folded.has(lKey);
       h += '<div class="sect" id="sec-long">';
@@ -2805,6 +2800,12 @@ function renderToday(){
       }
       h += '</div>';
     }
+    /* 4) 매일 할 일 */
+    var dKey = 'tsec:daily', dOpen = !folded.has(dKey);
+    h += '<div class="sect" id="sec-daily">';
+    h += secHeadHTML(dKey, '매일 할 일<span class="seckd">자정에 새로</span>', sum.dDone + '/' + sum.dTotal, dOpen);
+    if (dOpen) h += dailyListHTML();
+    h += '</div>';
   }
   h += doneNoteHTML(sum);
   h += '</div>';
